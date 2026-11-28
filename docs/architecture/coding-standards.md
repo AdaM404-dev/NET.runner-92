@@ -126,6 +126,19 @@ Assets/NETRunner/<Feature>/
   builds.
 - A test's expected value comes from the specification, never copied from
   the code's own output.
+- **A test is never changed to make it pass.** Write it with care first,
+  from the specification (the issue, the system note, what Samuel
+  described), so that it is a good test before any code depends on it.
+  Once it is written, it stays as it is. When it fails, the code is wrong:
+  change the code and run the test again, trying another solution each
+  time, until it passes. Getting a green run by editing the test is not
+  allowed in any form: no changed expected value, wider tolerance, removed
+  assertion, deleted test, `[Ignore]`, `[Explicit]` or `Assert.Pass`.
+- If you believe a test itself is wrong, stop and tell Samuel why. Only he
+  decides that a test changes, and the pull request says so.
+- A test that fails only sometimes is a bug in the code or the test setup.
+  Find the cause and report it; a re-run that passes is recorded as such,
+  never used to hide the failure.
 - Tests do not save scenes and write files only under `Logs/`.
 - A PlayMode test that builds its own objects runs in whatever scene an
   earlier test left loaded, often the hospital. Switch the hospital off by

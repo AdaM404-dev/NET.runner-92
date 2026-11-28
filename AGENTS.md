@@ -204,6 +204,10 @@ gets fixed.
     PlayMode test of its main behaviour;
   - expected values come from the specification, never from the code's own
     output;
+  - a test is written with care first and never changed to make it pass:
+    when it fails, change the code and try again, another solution each
+    time, until it passes. If the test itself looks wrong, stop and ask
+    Samuel; only he decides that a test changes;
   - tests do not save scenes and write files only under `Logs/`.
 - **Bringing old code to the standard** (#41–#45) follows the steps in the
   standard's section 8: pin today's behaviour with a test, move the rules,
