@@ -33,6 +33,11 @@ On Low, four of the five views average 36–43 FPS; the South checkpoint is
 at 27.6 FPS. Details under Results and on
 [#36](https://github.com/AdaM404-dev/NET.runner-92/issues/36#issuecomment-7185936806).
 
+2026-11-28: alpha test 8 ([#86](https://github.com/AdaM404-dev/NET.runner-92/issues/86))
+meets the Low target on the test machine. Every view on Low averages
+38.7–59.1 FPS, and the slowest P95 frame is 26.5 ms, under the 33.3 ms of
+30 FPS. Details under Results.
+
 ## What the scene contains
 
 Counted in `Assets/NETRunner92/Scenes/Hospital_Exploration.unity` on
@@ -162,8 +167,14 @@ Notes:
      - Part B (`perf/phase11-baked-lighting`): the full bake of the 245
        static lamps into lightmaps and light probes (#79). 23 lamps stay
        live; the fog's GI dimmer is 0.1. On the laptop after Part A: Low
-       +4–12%, Medium +16–30%, High +23–47%. The merge waits for AdaM404 and
-       the screenshot review. Glass unchanged.
+       +4–12%, Medium +16–30%, High +23–47%. Glass unchanged.
+     - Merged 2026-11-26 by Samuel (PRs #78, #80, #81). Alpha test 8 is
+       built from `main` at `476d8d9`; `run-benchmarks.bat` is down to Low,
+       Medium and High, and the release notes ask testers to look for
+       lighting faults (leaks, blotches, seams).
+     - **Alpha test 8 on the test machine (2026-11-27, #86):** the Low
+       target is met in every view, the P95 frame included (Results).
+       Whether #36 is done is Samuel's call.
    - **After alpha test 6 (2026-11-26):** step 2 next: the lights out of
      the fog on Medium. Dropped:
      cheaper particles (they cost nothing measurable) and FSR 1 on Low (it
@@ -177,6 +188,47 @@ Notes:
      showed it turned the far end of long corridors dark.
 
 ## Results
+
+### Alpha test 8 (Phase 11), Windows test machine (2026-11-27, [#86](https://github.com/AdaM404-dev/NET.runner-92/issues/86))
+
+Intel UHD Graphics 630 (driver 31.0.101.2135), Direct3D 11, 1920×1080 in a
+window; the three runs of `run-benchmarks.bat`. Built from `main` at
+`476d8d9`: the free cuts (PR #80) and the lighting bake (PR #81, #79).
+
+| View | Low (alpha test 7) | P95 frame on Low (alpha test 7) | Medium (alpha test 7) | High (alpha test 7) |
+| --- | --- | --- | --- | --- |
+| South checkpoint | 38.7 FPS (33.4) | 26.5 ms (34.0) | 21.1 FPS (17.1) | 9.3 FPS (6.8) |
+| Reception | 58.9 FPS (47.0) | 17.6 ms (24.8) | 24.6 FPS (20.4) | 11.9 FPS (8.1) |
+| Ward | 53.5 FPS (40.6) | 19.6 ms (27.8) | 26.1 FPS (18.7) | 11.5 FPS (7.4) |
+| Surgery | 59.1 FPS (46.2) | 17.5 ms (25.5) | 28.3 FPS (20.5) | 12.4 FPS (8.2) |
+| Research | 57.2 FPS (46.4) | 18.0 ms (24.4) | 25.8 FPS (20.4) | 10.9 FPS (8.2) |
+
+- **The #36 target is met.** Every view on Low averages more than 30 FPS,
+  and every P95 frame is under 33.3 ms. The slowest is the South
+  checkpoint at 26.5 ms; in alpha test 7 it was the only view over, at
+  34.0 ms.
+- **Against alpha test 7:** Low +16–32%, Medium +21–40%, High +33–55%.
+  The laptop's numbers for the two parts together predicted about
+  +19–39%, +30–52% and +38–69%. The UHD 630 gains a little less, in the
+  same order.
+- **Still limited by the GPU:** the P95 GPU time is within 0.5 ms of the
+  P95 frame in every view.
+- **Medium averages 21–28 FPS on this machine.** That is not a target
+  here: Medium's target is 60 FPS on a separate graphics card.
+- **The paused frame** costs 1.5 ms of GPU time, as in alpha test 7. The
+  benchmark measures it without a frame cap (about 530 FPS). In the game
+  the pause runs at 30 FPS, which is about 4–5% of the GPU.
+- **Checks by hand (Samuel, Task Manager → Performance → GPU):** about
+  100% while playing, at a higher frame rate than before; about 25–50% in
+  the main menu, in the pause and when alt-tabbed, as in alpha test 7.
+  That graph adds up the GPU use of every program, the desktop and Task
+  Manager included. The game stops entirely while its window is not in
+  focus (`runInBackground` off), so the load while alt-tabbed is not the
+  game's. The GPU column in Task Manager's Processes tab shows the game's
+  own share.
+- **Not reported yet:** the preset that Restore defaults picks, the
+  lighting walk (#79), and whether the game stays running after Exit
+  (#67).
 
 ### Alpha test 7 (Phase 11), Windows test machine (2026-11-26, [#77](https://github.com/AdaM404-dev/NET.runner-92/issues/77))
 
