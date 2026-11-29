@@ -96,6 +96,12 @@ link to them.
 - Never push directly to `main`. Open a pull request (`gh pr create`) that
   fills in `.github/pull_request_template.md`. If it carries out an issue,
   it says `Closes #<number>`.
+- After a pull request is merged, delete its branch on GitHub and
+  locally, then update `main` (section 1): `gh pr merge <n> --merge
+  --delete-branch`, or `git push origin --delete <branch>` and
+  `git branch -d <branch>`. Only `main` and branches with an open pull
+  request or unmerged work stay. Never delete a branch that is not merged
+  into `main`, or another person's, without asking them first.
 - Keep commits small, one vertical slice each. Record each commit in
   `agent.md`'s work log.
 - Stage files by name, never with `git add -A` or `git add .` (section 7
