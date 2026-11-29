@@ -46,6 +46,11 @@ limit and report the load, and the player camera skips three unused HDRP
 features. On the laptop a limit cuts the card's power from about 50–55 W
 to 7–12 W. Details under Results.
 
+2026-11-29, later: round 4 is merged (PR #89). Samuel found the load under
+50% at the 60 FPS limit. Round 5 measured each remaining feature at that
+limit: screen-space reflections cost about a fifth of the power on Medium
+and showed on no floor, so the player camera now draws them on High only.
+
 ## What the scene contains
 
 Counted in `Assets/NETRunner92/Scenes/Hospital_Exploration.unity` on
@@ -75,7 +80,7 @@ their launch option, then quit.
 
 | Option | Does | Writes |
 | --- | --- | --- |
-| `-net92-benchmark` | 5 fixed views (south checkpoint, reception, ward, surgery, research); 4.5 s each after a warm-up | one CSV: graphics card, resolution and quality level in the first line, then per view: samples, average FPS, P95 frame ms, P95 GPU ms, draw calls, triangles |
+| `-net92-benchmark` | 5 fixed views (south checkpoint, reception, ward, surgery, research); 4.5 s each after a warm-up | one CSV: graphics card, resolution and quality level in the first line, then per view: samples, average FPS, P95 frame ms, P95 GPU ms, draw calls, triangles, GPU load (`GpuBusyPct`), and the processor's average work per frame on the main and render threads (`CpuMainMs`, `CpuRenderMs`) |
 | `-net92-route-benchmark` | walks the whole route from the forecourt to level 4 and back (about 3 minutes) | a folder with `route_performance.csv` (per segment), `route_frames.csv` (every frame), `route_audio.csv`, `route_checks.txt` |
 | `-net92-output <path>` | where to write (a file for the views, a folder for the route) | default: Unity's `persistentDataPath` |
 | `-net92-quality Low\|Medium\|High` | quality level for this run only, not saved ([[systems/quality-settings]]) | |
@@ -127,6 +132,12 @@ Notes:
   `Core` since #45.
 - The draw-call column has stayed empty in release builds (Northline saw
   the same); triangles and GPU time are recorded.
+- `CpuMainMs` and `CpuRenderMs` (since 2026-11-29) are Unity's frame
+  timing counters `cpuMainThreadFrameTime` and `cpuRenderThreadFrameTime`,
+  averaged per view: active work only, without waiting for the frame
+  limit, VSync, Present or the other thread. So they mean the same with
+  and without a limit. Triangles count every pass that draws geometry
+  (depth, GBuffer, motion vectors, shadows), not only what is on screen.
 - The benchmark turns VSync off and does not cap the frame rate.
 
 ## Plan (#36)
@@ -207,8 +218,20 @@ Notes:
      them (`SkippedFeaturesTests` guards this). The CCTV camera now really
      culls near detail beyond 24 m; Unity never saved the builder's setting.
    - Screen-space reflections on Medium: Samuel decides after alpha test 9.
+     (He decided earlier, after round 5's measurement: item 7.)
    - Not in this round: a lower render scale, forward rendering, mesh LOD
      at the South checkpoint, Direct3D 12.
+   - Merged 2026-11-29 (PR #89). Samuel then found the load under 50% at
+     the 60 FPS limit, and higher again above it.
+7. **Round 5, what each feature costs at the 60 FPS limit (Samuel,
+   2026-11-29; #36).** One run per feature on Medium at 60 FPS, measured
+   by the card's power, because at a limit the busy percentage stays near a
+   third whatever the frame costs. Branch `perf/phase11-medium-without-ssr`:
+   - Screen-space reflections only on High (`Core/Scripts/ReflectionRule.cs`,
+     applied in `PreferencesRuntime.ApplyToCamera`). No menu switch: on
+     Medium they changed nothing visible.
+   - Fog stays: its saving is close to the noise, and it is the hospital's
+     look. Ambient occlusion was already off on Medium.
 
 ## Results
 
@@ -250,6 +273,85 @@ builds carry the processor columns of PR #92, run back to back:
   smeared less while turning is not measured.
 - **On Windows** (Direct3D 11) Low and Medium have no motion vectors, so
   the UHD 630's Low target gains nothing; High does.
+
+### The processor's share, from the round 4 runs (2026-11-29)
+
+Worked out from round 4's CSVs, which had no processor columns yet. In the
+laptop's unlimited runs on Low the GPU was idle 16–35% of the time
+(`GpuBusyPct` 65–84%), so the processor set the pace and the frame time
+is about its work per frame. On Medium and High the GPU was 98–99% busy.
+
+| View (laptop, Low, no limit) | Frame time | `GpuBusyPct` | Triangles |
+| --- | --- | --- | --- |
+| South checkpoint | 4.1 ms | 65% | 1.88 M |
+| Ward | 2.6 ms | 80% | 0.41 M |
+| Reception | 2.3 ms | 84% | 0.37 M |
+| Surgery | 2.1 ms | 70% | 0.26 M |
+| Research | 1.8 ms | 65% | 0.10 M |
+| Paused | 0.3 ms | 40% | |
+
+- **The processor is not a limit.** 2–4 ms is 11–25% of a frame at 60 FPS
+  and 6–12% at 30 FPS. In alpha test 8 the UHD 630 machine (Core
+  i5-10500) was limited by its GPU in every view (frame within 0.4 ms of
+  GPU time). So the GPU Resident Drawer and static batching wait.
+- **The South checkpoint costs the processor twice as much** as the other
+  views, with about five times the geometry in sight.
+- **The same views draw twice the triangles whenever motion vectors are
+  on.** On the laptop (Vulkan) every level draws 1.88 M at the South
+  checkpoint; on the UHD 630 (Direct3D 11) Low and Medium drew 0.94 M and
+  High 1.88 M. Motion vectors are on exactly in those runs: for STP below
+  100% render scale, which Vulkan has and Direct3D 11 does not, and for
+  ambient occlusion on High (`MotionVectorRule`). The hospital importer
+  gives its 7,040 static meshes the motion vector mode *Force No Motion*
+  (`World/Editor/HospitalImporter.cs`), which HDRP draws in the object
+  motion vector pass to write zero motion; *Camera Motion Only* is not
+  drawn there. It would also tell STP and TAA that the walls do not move
+  while the camera turns, which can smear them. The first part is
+  confirmed and fixed: see "Static meshes: camera motion only" above.
+
+The view benchmark writes `CpuMainMs` and `CpuRenderMs` since this check,
+so alpha test 9 measures the processor directly. The first run with them
+(same laptop, Low, 1920×1080 fullscreen, 2026-11-29) confirms the estimate:
+
+| View | `CpuMainMs` no limit | `CpuRenderMs` no limit | `CpuMainMs` at 30 FPS |
+| --- | --- | --- | --- |
+| South checkpoint | 3.05 | 0.95 | 3.61 |
+| Ward | 1.85 | 0.57 | 2.91 |
+| Reception | 1.62 | 0.48 | 2.87 |
+| Surgery | 1.51 | 0.46 | 2.72 |
+| Research | 1.26 | 0.42 | 2.63 |
+| Paused | 0.25 | 0.02 | 1.32 |
+
+At the limit the same work takes a little longer, as the processor lowers
+its clock when it has little to do.
+
+### Round 5, Samuel's laptop (2026-11-29)
+
+Linux player of PR #89 at `69eccd1`, the same code as `main` at `e6c3027`. RTX 4050 Laptop GPU, Vulkan,
+1920×1080 fullscreen, the view benchmark with `-net92-frame-limit 60`, one
+run each. Power and clock are the median of `nvidia-smi` samples above
+idle.
+
+| Run | GPU power | GPU clock | `GpuBusyPct` per view |
+| --- | --- | --- | --- |
+| Medium | 12.8 W | 1020 MHz | 33.4–34.3% |
+| Medium without screen-space reflections | **10.4 W (−19%)** | 975 MHz | 31.2–34.3% |
+| Medium without volumetric fog | 11.2 W (−12%) | 1005 MHz | 32.3–34.7% |
+| Medium without ambient occlusion | 12.7 W | 1028 MHz | 32.4–34.9% |
+| High without screen-space reflections | 15.0 W | 1305 MHz | 33.5–35.8% |
+
+- **At a limit the busy percentage does not move.** The driver lowers the
+  clock until the card is about a third busy, so the saving shows in the
+  power and the clock. Round 4 measured Medium at 60 FPS at 11.7–12.8 W
+  across runs, so about 1 W is noise.
+- **Screen-space reflections** are the one clear saving. The five views
+  with and without them differ in 0.19–0.39% of pixels by more than 2%,
+  the same as the rain and dust between any two runs; the amplified
+  difference shows only edges and dust, no reflections on the floors.
+  Places outside the five views, such as standing water, were not checked.
+- **Volumetric fog** is near the noise.
+- **Ambient occlusion** is already off on Medium (`QualityPreset.For`), so
+  that run measured nothing. Its cost on High is not measured.
 
 ### Round 4, Samuel's laptop (2026-11-29)
 

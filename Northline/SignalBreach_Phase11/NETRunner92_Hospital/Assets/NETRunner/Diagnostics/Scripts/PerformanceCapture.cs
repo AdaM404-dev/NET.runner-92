@@ -22,10 +22,31 @@ namespace NetRunner.Diagnostics
     /// results, for comparing how a change looks. It runs without a frame
     /// limit unless <c>-net92-frame-limit 30</c> gives one; each view's
     /// <c>GpuBusyPct</c> then shows how busy the graphics card stays at that
-    /// limit, as Task Manager would (#36 round 4).
+    /// limit, as Task Manager would (#36 round 4). <c>CpuMainMs</c> and
+    /// <c>CpuRenderMs</c> are the processor's active work per frame on the
+    /// main and render threads, without the time either waits for the frame
+    /// limit, VSync or the other thread (Unity's frame timing counters).
     /// </summary>
     public sealed class PerformanceCapture : MonoBehaviour
     {
+        // The processor's work per frame in one view, written as "main;render" in ms.
+        private sealed class ProcessorTimes
+        {
+            public List<double> Main { get; } = new List<double>();
+
+            public List<double> Render { get; } = new List<double>();
+
+            public override string ToString()
+            {
+                return FormattableString.Invariant($"{MeanOrNotMeasured(Main):F2};{MeanOrNotMeasured(Render):F2}");
+            }
+
+            private static double MeanOrNotMeasured(List<double> times)
+            {
+                return times.Count == 0 ? NotMeasured : SampleStatistics.Mean(times);
+            }
+        }
+
         private const string BenchmarkOption = "-net92-benchmark";
         private const string OutputOption = "-net92-output";
         private const string ScreenshotsOption = "-net92-screenshots";
@@ -124,7 +145,7 @@ namespace NetRunner.Diagnostics
             var results = new List<string>
             {
                 $"{SystemInfo.graphicsDeviceName}; {SystemInfo.graphicsDeviceType}; {width}x{height}; {quality}; {mode}; {switches}; limit: {limit}",
-                "Zone;Samples;AvgFPS;P95FrameMs;P95GPUms;MeanDrawCalls;MeanTriangles;GpuBusyPct"
+                "Zone;Samples;AvgFPS;P95FrameMs;P95GPUms;MeanDrawCalls;MeanTriangles;GpuBusyPct;CpuMainMs;CpuRenderMs"
             };
             using var draws = ProfilerRecorder.StartNew(ProfilerCategory.Render, "Draw Calls Count");
             using var triangles = ProfilerRecorder.StartNew(ProfilerCategory.Render, "Triangles Count");
@@ -145,6 +166,7 @@ namespace NetRunner.Diagnostics
 
                 var frame = new List<double>();
                 var gpu = new List<double>();
+                var cpu = new ProcessorTimes();
                 var draw = new List<double>();
                 var tris = new List<double>();
                 float start = Time.realtimeSinceStartup;
@@ -162,9 +184,9 @@ namespace NetRunner.Diagnostics
                     }
 
                     frame.Add(Time.unscaledDeltaTime * MillisecondsPerSecond);
-                    if (FrameTimingManager.GetLatestTimings(1, timings) > 0 && timings[0].gpuFrameTime > 0)
+                    if (FrameTimingManager.GetLatestTimings(1, timings) > 0)
                     {
-                        gpu.Add(timings[0].gpuFrameTime);
+                        AddTimes(timings[0], gpu, cpu);
                     }
 
                     if (draws.Valid && draws.LastValue > 0)
@@ -186,7 +208,7 @@ namespace NetRunner.Diagnostics
 
                 double busy = GpuBusyPercent(gpu, frame.Count, Time.realtimeSinceStartup - start);
                 results.Add(FormattableString.Invariant(
-                    $"{label};{frame.Count};{MillisecondsPerSecond / SampleStatistics.Mean(frame):F1};{SampleStatistics.Percentile(frame, Percentile):F2};{SampleStatistics.Percentile(gpu, Percentile):F2};{SampleStatistics.Mean(draw):F0};{SampleStatistics.Mean(tris):F0};{busy:F1}"));
+                    $"{label};{frame.Count};{MillisecondsPerSecond / SampleStatistics.Mean(frame):F1};{SampleStatistics.Percentile(frame, Percentile):F2};{SampleStatistics.Percentile(gpu, Percentile):F2};{SampleStatistics.Mean(draw):F0};{SampleStatistics.Mean(tris):F0};{busy:F1};{cpu}"));
                 if (renderRequest == null && LaunchArguments.Has(Environment.GetCommandLineArgs(), ScreenshotsOption))
                 {
                     // Taken at the end of this frame, before the next view moves the player.
@@ -231,6 +253,7 @@ namespace NetRunner.Diagnostics
 
             var frame = new List<double>();
             var gpu = new List<double>();
+            var cpu = new ProcessorTimes();
             var timings = new FrameTiming[1];
             float start = Time.realtimeSinceStartup;
             float end = start + SampleSeconds;
@@ -240,9 +263,9 @@ namespace NetRunner.Diagnostics
                 FrameTimingManager.CaptureFrameTimings();
                 yield return null;
                 frame.Add(Time.unscaledDeltaTime * MillisecondsPerSecond);
-                if (FrameTimingManager.GetLatestTimings(1, timings) > 0 && timings[0].gpuFrameTime > 0)
+                if (FrameTimingManager.GetLatestTimings(1, timings) > 0)
                 {
-                    gpu.Add(timings[0].gpuFrameTime);
+                    AddTimes(timings[0], gpu, cpu);
                 }
             }
 
@@ -251,7 +274,7 @@ namespace NetRunner.Diagnostics
             Destroy(view.gameObject);
             Destroy(panel);
             results.Add(FormattableString.Invariant(
-                $"{PausedLabel};{frame.Count};{MillisecondsPerSecond / SampleStatistics.Mean(frame):F1};{SampleStatistics.Percentile(frame, Percentile):F2};{SampleStatistics.Percentile(gpu, Percentile):F2};{NotMeasured};{NotMeasured};{busy:F1}"));
+                $"{PausedLabel};{frame.Count};{MillisecondsPerSecond / SampleStatistics.Mean(frame):F1};{SampleStatistics.Percentile(frame, Percentile):F2};{SampleStatistics.Percentile(gpu, Percentile):F2};{NotMeasured};{NotMeasured};{busy:F1};{cpu}"));
         }
 
         private void CountCameraRender(ScriptableRenderContext context, Camera camera)
@@ -299,6 +322,25 @@ namespace NetRunner.Diagnostics
             if (Application.targetFrameRate != frameLimit)
             {
                 Application.targetFrameRate = frameLimit;
+            }
+        }
+
+        // A counter the platform does not report stays at 0 and is left out.
+        private static void AddTimes(FrameTiming timing, List<double> gpu, ProcessorTimes cpu)
+        {
+            if (timing.gpuFrameTime > 0)
+            {
+                gpu.Add(timing.gpuFrameTime);
+            }
+
+            if (timing.cpuMainThreadFrameTime > 0)
+            {
+                cpu.Main.Add(timing.cpuMainThreadFrameTime);
+            }
+
+            if (timing.cpuRenderThreadFrameTime > 0)
+            {
+                cpu.Render.Add(timing.cpuRenderThreadFrameTime);
             }
         }
 

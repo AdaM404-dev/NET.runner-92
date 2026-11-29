@@ -81,6 +81,10 @@ The game stops the GPU computing what nobody sees ([#36](https://github.com/AdaM
   skip shadowmask, subsurface scattering and transmission. No light is
   Mixed and no material uses them; `SkippedFeaturesTests` fails if new art
   does. The CCTV camera culls near detail beyond 24 m at runtime.
+- **Screen-space reflections only on High** (#36 round 5,
+  `Core/Scripts/ReflectionRule.cs`): on Medium they cost about a fifth of
+  the GPU's power at 60 FPS and showed on no floor in the five benchmark
+  views. Low's pipeline has none. There is no menu switch.
 - **Baked lighting** ([#79](https://github.com/AdaM404-dev/NET.runner-92/issues/79)):
   the 245 lamps whose light never changes are baked into lightmaps and
   light probes, so only 23 lamps are lit live (17 pulsing, the 4
@@ -185,6 +189,11 @@ timestamps. The CSVs and screenshots are under `Logs/OcclusionUmbra/`.
 
 - EditMode and PlayMode tests: Unity's Test Runner, or headless with
   `-runTests -testPlatform EditMode|PlayMode`.
+  A PlayMode run reads its settings from an empty folder under
+  `Logs/Tests/`, never from the player's own profile, which the editor and
+  the built game share (`Settings/Tests/PlayMode/FreshProfileForTestRuns.cs`).
+  So a profile saved while playing, such as High at 100% render scale,
+  cannot fail a test; every run starts on this machine's first-start defaults.
 - Run the hospital benchmark from the Windows player with
   `-net92-benchmark -net92-quality Medium -net92-profile <empty folder> -net92-output <csv>`.
   It loads the hospital from the menu, applies the selected quality, then
@@ -194,7 +203,10 @@ timestamps. The CSVs and screenshots are under `Logs/OcclusionUmbra/`.
   render mode, switches and `limit:`. The last column, `GpuBusyPct`, is
   the share of the measured time the GPU spent drawing (GPU time ÷ wall
   time, `Core/Scripts/GpuLoad.cs`): about 100% without a limit, and at a
-  limit the load Task Manager's Processes tab would show for the game. Offscreen mode renders into a texture when the window does not
+  limit the load Task Manager's Processes tab would show for the game.
+  `CpuMainMs` and `CpuRenderMs` follow: the processor's average active
+  work per frame on Unity's main and render threads, without the time
+  spent waiting for the limit, VSync or the other thread. Offscreen mode renders into a texture when the window does not
   render. An unavailable GPU timing or rendering counter is reported as `-1`.
 - The view benchmark can switch features off for one run with
   `-net92-without distant-lights,fill-lights,glass,particles,ssr` (every name is

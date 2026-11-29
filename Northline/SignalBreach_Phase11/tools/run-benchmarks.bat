@@ -7,6 +7,7 @@ rem and keep other programs (Task Manager too) closed: they share the GPU.
 rem Runs 1-3 measure Low, Medium and High without a frame limit (#36). Runs 4
 rem and 5 hold the game's limits (Low at 30 FPS, Medium at 60 FPS), so their
 rem GpuBusyPct column shows how busy the graphics card stays while playing.
+rem The CpuMainMs and CpuRenderMs columns show the processor's work per frame.
 rem Runs 6 and 7 measure Medium and High without screen-space reflections.
 rem Each run ends with the paused game's frame. A run's last argument takes
 rem extra options, such as -net92-without, when one feature's cost needs measuring.
