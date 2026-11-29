@@ -190,7 +190,10 @@ timestamps. The CSVs and screenshots are under `Logs/OcclusionUmbra/`.
   render mode, switches and `limit:`. The last column, `GpuBusyPct`, is
   the share of the measured time the GPU spent drawing (GPU time ÷ wall
   time, `Core/Scripts/GpuLoad.cs`): about 100% without a limit, and at a
-  limit the load Task Manager's Processes tab would show for the game. Offscreen mode renders into a texture when the window does not
+  limit the load Task Manager's Processes tab would show for the game.
+  `CpuMainMs` and `CpuRenderMs` follow: the processor's average active
+  work per frame on Unity's main and render threads, without the time
+  spent waiting for the limit, VSync or the other thread. Offscreen mode renders into a texture when the window does not
   render. An unavailable GPU timing or rendering counter is reported as `-1`.
 - The view benchmark can switch features off for one run with
   `-net92-without distant-lights,fill-lights,glass,particles,ssr` (every name is

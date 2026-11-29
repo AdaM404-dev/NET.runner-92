@@ -75,7 +75,7 @@ their launch option, then quit.
 
 | Option | Does | Writes |
 | --- | --- | --- |
-| `-net92-benchmark` | 5 fixed views (south checkpoint, reception, ward, surgery, research); 4.5 s each after a warm-up | one CSV: graphics card, resolution and quality level in the first line, then per view: samples, average FPS, P95 frame ms, P95 GPU ms, draw calls, triangles |
+| `-net92-benchmark` | 5 fixed views (south checkpoint, reception, ward, surgery, research); 4.5 s each after a warm-up | one CSV: graphics card, resolution and quality level in the first line, then per view: samples, average FPS, P95 frame ms, P95 GPU ms, draw calls, triangles, GPU load (`GpuBusyPct`), and the processor's average work per frame on the main and render threads (`CpuMainMs`, `CpuRenderMs`) |
 | `-net92-route-benchmark` | walks the whole route from the forecourt to level 4 and back (about 3 minutes) | a folder with `route_performance.csv` (per segment), `route_frames.csv` (every frame), `route_audio.csv`, `route_checks.txt` |
 | `-net92-output <path>` | where to write (a file for the views, a folder for the route) | default: Unity's `persistentDataPath` |
 | `-net92-quality Low\|Medium\|High` | quality level for this run only, not saved ([[systems/quality-settings]]) | |
@@ -127,6 +127,12 @@ Notes:
   `Core` since #45.
 - The draw-call column has stayed empty in release builds (Northline saw
   the same); triangles and GPU time are recorded.
+- `CpuMainMs` and `CpuRenderMs` (since 2026-11-29) are Unity's frame
+  timing counters `cpuMainThreadFrameTime` and `cpuRenderThreadFrameTime`,
+  averaged per view: active work only, without waiting for the frame
+  limit, VSync, Present or the other thread. So they mean the same with
+  and without a limit. Triangles count every pass that draws geometry
+  (depth, GBuffer, motion vectors, shadows), not only what is on screen.
 - The benchmark turns VSync off and does not cap the frame rate.
 
 ## Plan (#36)
@@ -211,6 +217,44 @@ Notes:
      at the South checkpoint, Direct3D 12.
 
 ## Results
+
+### The processor's share, from the round 4 runs (2026-11-29)
+
+Worked out from round 4's CSVs, which had no processor columns yet. In the
+laptop's unlimited runs on Low the GPU was idle 16–35% of the time
+(`GpuBusyPct` 65–84%), so the processor set the pace and the frame time
+is about its work per frame. On Medium and High the GPU was 98–99% busy.
+
+| View (laptop, Low, no limit) | Frame time | `GpuBusyPct` | Triangles |
+| --- | --- | --- | --- |
+| South checkpoint | 4.1 ms | 65% | 1.88 M |
+| Ward | 2.6 ms | 80% | 0.41 M |
+| Reception | 2.3 ms | 84% | 0.37 M |
+| Surgery | 2.1 ms | 70% | 0.26 M |
+| Research | 1.8 ms | 65% | 0.10 M |
+| Paused | 0.3 ms | 40% | |
+
+- **The processor is not a limit.** 2–4 ms is 11–25% of a frame at 60 FPS
+  and 6–12% at 30 FPS. In alpha test 8 the UHD 630 machine (Core
+  i5-10500) was limited by its GPU in every view (frame within 0.4 ms of
+  GPU time). So the GPU Resident Drawer and static batching wait.
+- **The South checkpoint costs the processor twice as much** as the other
+  views, with about five times the geometry in sight.
+- **The same views draw twice the triangles whenever motion vectors are
+  on.** On the laptop (Vulkan) every level draws 1.88 M at the South
+  checkpoint; on the UHD 630 (Direct3D 11) Low and Medium drew 0.94 M and
+  High 1.88 M. Motion vectors are on exactly in those runs: for STP below
+  100% render scale, which Vulkan has and Direct3D 11 does not, and for
+  ambient occlusion on High (`MotionVectorRule`). The hospital importer
+  gives its 7,040 static meshes the motion vector mode *Force No Motion*
+  (`World/Editor/HospitalImporter.cs`), which HDRP draws in the object
+  motion vector pass to write zero motion; *Camera Motion Only* is not
+  drawn there. It would also tell STP and TAA that the walls do not move
+  while the camera turns, which can smear them. Neither is confirmed by a
+  run yet.
+
+The view benchmark writes `CpuMainMs` and `CpuRenderMs` since this check,
+so alpha test 9 measures the processor directly.
 
 ### Round 4, Samuel's laptop (2026-11-29)
 
