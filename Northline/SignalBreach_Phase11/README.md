@@ -73,6 +73,10 @@ The game stops the GPU computing what nobody sees ([#36](https://github.com/AdaM
   (+12–24% on the laptop, pictures unchanged). Shadow maps of point and
   spot lights stop beyond the level's shadow distance, and the pause runs
   at the menu's 30 FPS limit (`FramePacing.LimitFor`).
+- **Unused features skipped** (#36 round 4): the player and CCTV cameras
+  skip shadowmask, subsurface scattering and transmission. No light is
+  Mixed and no material uses them; `SkippedFeaturesTests` fails if new art
+  does. The CCTV camera culls near detail beyond 24 m at runtime.
 - **Baked lighting** ([#79](https://github.com/AdaM404-dev/NET.runner-92/issues/79)):
   the 245 lamps whose light never changes are baked into lightmaps and
   light probes, so only 23 lamps are lit live (17 pulsing, the 4
@@ -117,7 +121,10 @@ that action.
 The main menu uses a 30 FPS software limit and renders no camera. New
 profiles and Restore Defaults use the Low preset on integrated graphics
 (Intel UHD/Iris, AMD Radeon Graphics; `Core/Scripts/GraphicsHardware.cs`)
-and Medium otherwise, with a 60 FPS gameplay limit (Samuel, 2026-11-26, #36). Existing profiles keep their
+and Medium otherwise (Samuel, 2026-11-26, #36). Their gameplay limit is
+30 FPS on integrated graphics, so a chip that cannot hold 60 FPS is not kept
+at full load, and 60 FPS otherwise (Samuel, 2026-11-28, #36 round 4;
+`PreferenceRules.FirstStartFrameLimit`). Existing profiles keep their
 saved quality and limit. When VSync is requested, the game uses hardware
 sync if the display can match the limit or runs slower, and uses software
 pacing otherwise. The F4 panel shows the active limit and VSync interval.
@@ -177,18 +184,24 @@ timestamps. The CSVs and screenshots are under `Logs/OcclusionUmbra/`.
 - Run the hospital benchmark from the Windows player with
   `-net92-benchmark -net92-quality Medium -net92-profile <empty folder> -net92-output <csv>`.
   It loads the hospital from the menu, applies the selected quality, then
-  measures five viewpoints with VSync and the FPS limit off. The first CSV
-  line identifies the GPU, graphics API, output resolution, quality and
-  render mode. Offscreen mode renders into a texture when the window does not
+  measures five viewpoints with VSync and the FPS limit off, or at a
+  limit with `-net92-frame-limit 30` (#36 round 4). The first CSV
+  line identifies the GPU, graphics API, output resolution, quality,
+  render mode, switches and `limit:`. The last column, `GpuBusyPct`, is
+  the share of the measured time the GPU spent drawing (GPU time ÷ wall
+  time, `Core/Scripts/GpuLoad.cs`): about 100% without a limit, and at a
+  limit the load Task Manager's Processes tab would show for the game. Offscreen mode renders into a texture when the window does not
   render. An unavailable GPU timing or rendering counter is reported as `-1`.
 - The view benchmark can switch features off for one run with
-  `-net92-without distant-lights,fill-lights,glass,particles` (every name is
-  in `Core/Scripts/RenderFeatureList.cs`) and choose the upscaler with
+  `-net92-without distant-lights,fill-lights,glass,particles,ssr` (every name is
+  in `Core/Scripts/RenderFeatureList.cs`; `ssr` is the screen-space
+  reflections of Medium and High) and choose the upscaler with
   `-net92-upscaler fsr1|catmull-rom`. The CSV's first line then ends with
   `without: …; upscaler: …`. Since the bake (#79) the fill lights are baked,
   so `fill-lights` no longer changes the frame. `tools/run-benchmarks.bat`
-  measures Low, Medium and High (three runs, about 5 minutes) and ships in
-  the alpha zip. A last row, `Paused`,
+  measures Low, Medium and High, then Low at 30 FPS and Medium at 60 FPS,
+  then Medium and High without `ssr` (seven runs, about 11 minutes), and
+  ships in the alpha zip. A last row, `Paused`,
   measures the pause menu's frozen frame (every frame, as no camera renders).
 - The route benchmark, `-net92-route-benchmark -net92-output <folder>`,
   in a build that starts in the hospital: walks from the south gate up the
