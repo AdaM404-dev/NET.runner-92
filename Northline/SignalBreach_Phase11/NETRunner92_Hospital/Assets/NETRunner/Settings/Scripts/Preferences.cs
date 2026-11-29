@@ -75,7 +75,14 @@ namespace NetRunner.Settings
         /// <summary>True when the game was started with -net92-quality: choices made this run are not saved.</summary>
         public bool QualityFixedAtLaunch => launchPreset != null;
 
-        private string SettingsPath => Path.Combine(profileOverride ?? LocalGameFiles.ProfileDirectory, SettingsFile);
+        /// <summary>
+        /// The folder the settings file is read from and written to: the profile
+        /// folder (<see cref="LocalGameFiles.ProfileDirectory"/>), or the one given
+        /// with <see cref="UseProfileDirectory"/>.
+        /// </summary>
+        public string ProfileDirectory => profileOverride ?? LocalGameFiles.ProfileDirectory;
+
+        private string SettingsPath => Path.Combine(ProfileDirectory, SettingsFile);
 
         /// <summary>
         /// Reads the settings file (defaults when it is missing, too large or
@@ -88,10 +95,21 @@ namespace NetRunner.Settings
             MenuShownChanged = null;
             MenuShown = false;
             PlayerCamera = null;
-            saved = ReadFile();
-            saved.Validate();
-            launchPreset = LaunchPreset(saved);
+            ReadSaved();
             Active = launchPreset ?? saved;
+        }
+
+        /// <summary>
+        /// Reads the settings file again, from the folder now in use, and puts it
+        /// in effect. Unlike <see cref="Load"/> it keeps the subscribers, so the
+        /// running game applies it at once. The PlayMode test runs use it to swap
+        /// the player's own profile for an empty folder under Logs/ after the
+        /// game has started.
+        /// </summary>
+        public void Reload()
+        {
+            ReadSaved();
+            Preview(launchPreset ?? saved);
         }
 
         /// <summary>Tells the runtime that a menu over the game opened or closed (<see cref="MenuShown"/>).</summary>
@@ -106,7 +124,7 @@ namespace NetRunner.Settings
             MenuShownChanged?.Invoke();
         }
 
-        /// <summary>Uses another folder for the settings file; for tests, which may write only under Logs/.</summary>
+        /// <summary>Uses another folder for the settings file; for tests, which may write only under Logs/. Null goes back to the profile folder.</summary>
         public void UseProfileDirectory(string directory)
         {
             profileOverride = directory;
@@ -192,6 +210,13 @@ namespace NetRunner.Settings
             var run = basis.Copy();
             run.SetPreset(QualityPreset.ForLevel(level));
             return run;
+        }
+
+        private void ReadSaved()
+        {
+            saved = ReadFile();
+            saved.Validate();
+            launchPreset = LaunchPreset(saved);
         }
 
         private GamePreferences ReadFile()

@@ -46,6 +46,11 @@ limit and report the load, and the player camera skips three unused HDRP
 features. On the laptop a limit cuts the card's power from about 50–55 W
 to 7–12 W. Details under Results.
 
+2026-11-29, later: round 4 is merged (PR #89). Samuel found the load under
+50% at the 60 FPS limit. Round 5 measured each remaining feature at that
+limit: screen-space reflections cost about a fifth of the power on Medium
+and showed on no floor, so the player camera now draws them on High only.
+
 ## What the scene contains
 
 Counted in `Assets/NETRunner92/Scenes/Hospital_Exploration.unity` on
@@ -213,8 +218,20 @@ Notes:
      them (`SkippedFeaturesTests` guards this). The CCTV camera now really
      culls near detail beyond 24 m; Unity never saved the builder's setting.
    - Screen-space reflections on Medium: Samuel decides after alpha test 9.
+     (He decided earlier, after round 5's measurement: item 7.)
    - Not in this round: a lower render scale, forward rendering, mesh LOD
      at the South checkpoint, Direct3D 12.
+   - Merged 2026-11-29 (PR #89). Samuel then found the load under 50% at
+     the 60 FPS limit, and higher again above it.
+7. **Round 5, what each feature costs at the 60 FPS limit (Samuel,
+   2026-11-29; #36).** One run per feature on Medium at 60 FPS, measured
+   by the card's power, because at a limit the busy percentage stays near a
+   third whatever the frame costs. Branch `perf/phase11-medium-without-ssr`:
+   - Screen-space reflections only on High (`Core/Scripts/ReflectionRule.cs`,
+     applied in `PreferencesRuntime.ApplyToCamera`). No menu switch: on
+     Medium they changed nothing visible.
+   - Fog stays: its saving is close to the noise, and it is the hospital's
+     look. Ambient occlusion was already off on Medium.
 
 ## Results
 
@@ -268,6 +285,34 @@ so alpha test 9 measures the processor directly. The first run with them
 
 At the limit the same work takes a little longer, as the processor lowers
 its clock when it has little to do.
+
+### Round 5, Samuel's laptop (2026-11-29)
+
+Linux player of PR #89 at `69eccd1`, the same code as `main` at `e6c3027`. RTX 4050 Laptop GPU, Vulkan,
+1920×1080 fullscreen, the view benchmark with `-net92-frame-limit 60`, one
+run each. Power and clock are the median of `nvidia-smi` samples above
+idle.
+
+| Run | GPU power | GPU clock | `GpuBusyPct` per view |
+| --- | --- | --- | --- |
+| Medium | 12.8 W | 1020 MHz | 33.4–34.3% |
+| Medium without screen-space reflections | **10.4 W (−19%)** | 975 MHz | 31.2–34.3% |
+| Medium without volumetric fog | 11.2 W (−12%) | 1005 MHz | 32.3–34.7% |
+| Medium without ambient occlusion | 12.7 W | 1028 MHz | 32.4–34.9% |
+| High without screen-space reflections | 15.0 W | 1305 MHz | 33.5–35.8% |
+
+- **At a limit the busy percentage does not move.** The driver lowers the
+  clock until the card is about a third busy, so the saving shows in the
+  power and the clock. Round 4 measured Medium at 60 FPS at 11.7–12.8 W
+  across runs, so about 1 W is noise.
+- **Screen-space reflections** are the one clear saving. The five views
+  with and without them differ in 0.19–0.39% of pixels by more than 2%,
+  the same as the rain and dust between any two runs; the amplified
+  difference shows only edges and dust, no reflections on the floors.
+  Places outside the five views, such as standing water, were not checked.
+- **Volumetric fog** is near the noise.
+- **Ambient occlusion** is already off on Medium (`QualityPreset.For`), so
+  that run measured nothing. Its cost on High is not measured.
 
 ### Round 4, Samuel's laptop (2026-11-29)
 
