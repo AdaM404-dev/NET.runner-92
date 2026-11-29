@@ -4,6 +4,23 @@ Newest entry first. One entry per session: what was built, what was learned,
 what was confusing. The authoritative record of changes is the work log in
 `agent.md`; this is the human-readable story.
 
+## 2026-11-29 — Round 5, smearing, and what to try next
+
+- Merged PRs #90–#95: screen-space reflections only on High (round 5:
+  −19% GPU power on Medium at 60 FPS, nothing visible), a fresh profile
+  for PlayMode tests, processor columns in the view benchmark, the
+  hospital's static meshes on camera motion only (the South checkpoint
+  drew its triangles twice), and the smearing check (`-net92-turn-check`)
+  that showed the old setting smeared while turning and the fix removes it.
+- Learned: the processor is not the limit (1.3–3.6 ms a frame on the
+  laptop); Force No Motion in HDRP still draws the renderer in the motion
+  vector pass.
+- Merged branches are now deleted on GitHub and locally (`AGENTS.md`
+  section 4); only `main` is left.
+- Research on what similar games do: five proposed decisions, #96–#100.
+  Occlusion portals in the doorways (#99) looks like the best next code
+  step; alpha test 9 comes first.
+
 ## 2026-11-26 — The GPU at 100%: from alpha test 5 to the baked hospital
 
 - Alpha tests 5 to 8 went out in one day for the Windows test machine
