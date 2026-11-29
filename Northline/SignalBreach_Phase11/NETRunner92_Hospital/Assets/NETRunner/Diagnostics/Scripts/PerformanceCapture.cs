@@ -64,15 +64,6 @@ namespace NetRunner.Diagnostics
         private const string PausedLabel = "Paused";
         private const int NotMeasured = -1;
 
-        private static readonly (string Label, Vector3 Position, float Yaw)[] Zones =
-        {
-            ("South checkpoint", new Vector3(0f, .05f, -36.4f), 0f),
-            ("Reception", new Vector3(-1f, .05f, -13.4f), 337f),
-            ("Ward", new Vector3(-24f, 4.24f, 0f), 90f),
-            ("Surgery", new Vector3(7f, 8.44f, 0f), 270f),
-            ("Research", new Vector3(6f, 12.64f, 0f), 90f)
-        };
-
         private Camera eyes;
         private int frameLimit = Uncapped;
         private int renderedFrames;
@@ -151,9 +142,9 @@ namespace NetRunner.Diagnostics
             using var triangles = ProfilerRecorder.StartNew(ProfilerCategory.Render, "Triangles Count");
             var timings = new FrameTiming[1];
 
-            for (int i = 0; i < Zones.Length; i++)
+            for (int i = 0; i < BenchmarkViews.All.Length; i++)
             {
-                var (label, position, yaw) = Zones[i];
+                var (label, position, yaw) = BenchmarkViews.All[i];
                 player.Warp(position, Quaternion.Euler(0f, yaw, 0f));
                 Physics.SyncTransforms();
                 float warmUntil = Time.realtimeSinceStartup + (i == 0 ? FirstWarmupSeconds : WarmupSeconds);

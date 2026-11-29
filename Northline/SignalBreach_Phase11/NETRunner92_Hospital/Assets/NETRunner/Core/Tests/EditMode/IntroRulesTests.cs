@@ -60,5 +60,11 @@ namespace NetRunner.Core.Tests
         {
             Assert.That(IntroRules.IsSkippedAtLaunch(new[] { "NETRunner92_Hospital.exe", option }), Is.True);
         }
+
+        [Test]
+        public void TheSmearingCheckSkipsTheIntro()
+        {
+            Assert.That(IntroRules.IsSkippedAtLaunch(new[] { "NETRunner92_Hospital.exe", "-net92-turn-check" }), Is.True);
+        }
     }
 }

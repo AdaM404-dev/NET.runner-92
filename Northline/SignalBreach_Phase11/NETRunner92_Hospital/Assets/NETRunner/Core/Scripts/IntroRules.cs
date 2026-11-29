@@ -22,6 +22,7 @@ namespace NetRunner.Core
         private static readonly string[] TestRuns =
         {
             "-net92-benchmark", "-net92-route-benchmark", "-net92-menu-check", "-net92-menu-reload-check", "-net92-input-check",
+            "-net92-turn-check",
         };
 
         /// <summary>Whether the game was started with the skip option or for a check or benchmark run.</summary>

@@ -208,6 +208,11 @@ timestamps. The CSVs and screenshots are under `Logs/OcclusionUmbra/`.
   work per frame on Unity's main and render threads, without the time
   spent waiting for the limit, VSync or the other thread. Offscreen mode renders into a texture when the window does not
   render. An unavailable GPU timing or rendering counter is reported as `-1`.
+- The smearing check, `-net92-turn-check -net92-quality Low -net92-profile <empty folder> -net92-output <folder>`,
+  turns the camera into each of the benchmark's five views and saves the
+  frame that arrives while turning and the frame at the same heading after
+  standing still; where they differ, the turn smeared the picture
+  (`Diagnostics/Scripts/TurnCapture.cs`).
 - The view benchmark can switch features off for one run with
   `-net92-without distant-lights,fill-lights,glass,particles,ssr` (every name is
   in `Core/Scripts/RenderFeatureList.cs`; `ssr` is the screen-space
