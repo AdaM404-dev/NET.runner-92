@@ -235,6 +235,45 @@ Notes:
 
 ## Results
 
+### Static meshes: camera motion only, Samuel's laptop (2026-11-29)
+
+The hospital importer gave the 7,040 meshes of the building and grounds the
+motion vector mode *Force No Motion*. HDRP draws such renderers a second
+time in the object motion vector pass, only to write zero motion, whenever
+motion vectors are on: on every level with Vulkan (STP below 100% render
+scale), and on High everywhere (ambient occlusion). They now use *Camera
+Motion Only* (`World/Editor/HospitalImporter.cs`; the existing scene was
+switched by `HospitalMotionVectors.Apply` without a rebuild, and
+`MotionVectorModeTests` keeps it so). Alpha test 6 had seen the same
+doubling go away when motion vectors were switched off.
+
+RTX 4050 laptop, Linux, Vulkan, 1920×1080 fullscreen, no limit; both
+builds carry the processor columns of PR #92, run back to back:
+
+| View | Triangles | Low | Medium | High |
+| --- | --- | --- | --- | --- |
+| South checkpoint | 1.88 → 0.97 M | +8.3% | +10.2% | +9.7% |
+| Reception | 0.37 → 0.25 M | −2.6% | −1.4% | +5.3% |
+| Ward | 0.41 → 0.26 M | +3.3% | +1.1% | +6.7% |
+| Surgery | 0.26 → 0.16 M | −1.0% | +0.8% | +3.4% |
+| Research | 0.10 → 0.05 M | +0.2% | +0.1% | +1.5% |
+
+- **The South checkpoint gains 8–10% on every level**, the view with the
+  most geometry; High gains 2–10% everywhere. The other views on Low and
+  Medium stay within run-to-run noise (about ±3%).
+- **Low at 30 FPS:** the South checkpoint's `GpuBusyPct` falls from 31% to
+  21%; the other views and the card's power (6.9 and 7.1 W) stay within
+  noise at that load.
+- **The processor** does a little less too: main thread −2 to −8% at the
+  South checkpoint, render thread up to −14% on High.
+- **Pictures** of the five views on Low and High: 0.03–0.43% of pixels
+  differ by more than 2% (rain, dust, and thin edges on Low, where STP's
+  history now has the walls' real motion). A before/after/difference
+  sheet was looked at. The benchmark's views stand still, so whether walls
+  smeared less while turning is not measured.
+- **On Windows** (Direct3D 11) Low and Medium have no motion vectors, so
+  the UHD 630's Low target gains nothing; High does.
+
 ### The processor's share, from the round 4 runs (2026-11-29)
 
 Worked out from round 4's CSVs, which had no processor columns yet. In the
@@ -267,8 +306,8 @@ is about its work per frame. On Medium and High the GPU was 98–99% busy.
   (`World/Editor/HospitalImporter.cs`), which HDRP draws in the object
   motion vector pass to write zero motion; *Camera Motion Only* is not
   drawn there. It would also tell STP and TAA that the walls do not move
-  while the camera turns, which can smear them. Neither is confirmed by a
-  run yet.
+  while the camera turns, which can smear them. The first part is
+  confirmed and fixed: see "Static meshes: camera motion only" above.
 
 The view benchmark writes `CpuMainMs` and `CpuRenderMs` since this check,
 so alpha test 9 measures the processor directly. The first run with them

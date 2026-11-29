@@ -67,7 +67,11 @@ The game stops the GPU computing what nobody sees ([#36](https://github.com/AdaM
 - **Dynamic resolution** runs only below a 100% render scale.
 - **Motion vectors** are drawn only when something reads them: TAA, STP,
   motion blur or ambient occlusion (`Core/Scripts/MotionVectorRule.cs`).
-  On Windows (Direct3D 11) they are off on Low and Medium.
+  On Windows (Direct3D 11) they are off on Low and Medium. The building
+  and grounds use the motion vector mode *Camera Motion Only*, so HDRP
+  draws them once while motion vectors are on; with *Force No Motion*,
+  which the importer set until 2026-11-29, it drew all 7,040 a second time
+  to write zero motion (`MotionVectorModeTests`; South checkpoint +8–10%).
 - **No colour pyramid:** HDRP built one every frame for refraction and
   distortion, which no material uses; the player camera now skips both
   (+12–24% on the laptop, pictures unchanged). Shadow maps of point and
