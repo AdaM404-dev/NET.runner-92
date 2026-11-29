@@ -234,6 +234,9 @@ namespace NetRunner.Settings
             SetFrameSetting(FrameSettingsField.Shadowmask, false);
             SetFrameSetting(FrameSettingsField.SubsurfaceScattering, false);
             SetFrameSetting(FrameSettingsField.Transmission, false);
+            // Screen-space reflections only on High: on Medium they cost a fifth of the GPU's
+            // power at 60 FPS and showed on no floor (#36 round 5).
+            SetFrameSetting(FrameSettingsField.SSR, ReflectionRule.IsOnFor(value.Quality));
             SetFrameSetting(FrameSettingsField.ShadowMaps, value.Shadows != 0);
             SetFrameSetting(FrameSettingsField.SSAO, value.AmbientOcclusionEnabled);
             SetFrameSetting(FrameSettingsField.Volumetrics, value.VolumetricsEnabled);
