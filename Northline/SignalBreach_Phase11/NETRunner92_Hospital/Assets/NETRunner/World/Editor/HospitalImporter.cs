@@ -172,7 +172,9 @@ namespace NetRunner.World.Editor
             item.gameObject.AddComponent<MeshFilter>().sharedMesh = mesh.Mesh;
             MeshRenderer renderer = item.gameObject.AddComponent<MeshRenderer>();
             renderer.sharedMaterials = mesh.Surfaces;
-            renderer.motionVectorGenerationMode = MotionVectorGenerationMode.ForceNoMotion;
+            // The building never moves: its motion comes from the camera alone. Force No
+            // Motion would draw it again only to write zero motion (#36, MotionVectorModeTests).
+            renderer.motionVectorGenerationMode = MotionVectorGenerationMode.Camera;
             renderer.lightProbeUsage = LightProbeUsage.Off;
             if (placement.Detail == FineDetail)
             {
