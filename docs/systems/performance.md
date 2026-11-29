@@ -254,7 +254,20 @@ is about its work per frame. On Medium and High the GPU was 98–99% busy.
   run yet.
 
 The view benchmark writes `CpuMainMs` and `CpuRenderMs` since this check,
-so alpha test 9 measures the processor directly.
+so alpha test 9 measures the processor directly. The first run with them
+(same laptop, Low, 1920×1080 fullscreen, 2026-11-29) confirms the estimate:
+
+| View | `CpuMainMs` no limit | `CpuRenderMs` no limit | `CpuMainMs` at 30 FPS |
+| --- | --- | --- | --- |
+| South checkpoint | 3.05 | 0.95 | 3.61 |
+| Ward | 1.85 | 0.57 | 2.91 |
+| Reception | 1.62 | 0.48 | 2.87 |
+| Surgery | 1.51 | 0.46 | 2.72 |
+| Research | 1.26 | 0.42 | 2.63 |
+| Paused | 0.25 | 0.02 | 1.32 |
+
+At the limit the same work takes a little longer, as the processor lowers
+its clock when it has little to do.
 
 ### Round 4, Samuel's laptop (2026-11-29)
 
