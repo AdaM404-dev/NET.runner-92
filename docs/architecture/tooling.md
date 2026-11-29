@@ -59,6 +59,13 @@ Notes from first use:
 - Tests live next to their code: `Assets/NETRunner/<Feature>/Tests/EditMode/`
   and `Tests/PlayMode/`, one test assembly each ([[architecture/overview]]).
   Screenshots saved by PlayMode tests go to `Logs/PlayModeTests/`.
+- **Phase 11: PlayMode runs use their own profile.** The editor and the
+  built game share the persistent data folder, so the tests used to read
+  the profile saved while playing the build. On 2026-11-29 Samuel's profile
+  (High, 100% render scale) failed `QualitySwitchTests`.
+  `Settings/Tests/PlayMode/FreshProfileForTestRuns.cs` (a `TestRunCallback`)
+  now points the game at an empty folder under `Logs/Tests/` when a PlayMode
+  run starts and back when it ends. No `-net92-profile` is needed.
 - `.claude/skills/unity-cli/` is the CLI's own reference, installed with
   `unity skill install claude-code --local`. Refresh it after upgrading the
   CLI with `unity skill refresh`.
