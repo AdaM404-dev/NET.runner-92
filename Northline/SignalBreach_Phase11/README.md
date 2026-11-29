@@ -77,6 +77,10 @@ The game stops the GPU computing what nobody sees ([#36](https://github.com/AdaM
   skip shadowmask, subsurface scattering and transmission. No light is
   Mixed and no material uses them; `SkippedFeaturesTests` fails if new art
   does. The CCTV camera culls near detail beyond 24 m at runtime.
+- **Screen-space reflections only on High** (#36 round 5,
+  `Core/Scripts/ReflectionRule.cs`): on Medium they cost about a fifth of
+  the GPU's power at 60 FPS and showed on no floor in the five benchmark
+  views. Low's pipeline has none. There is no menu switch.
 - **Baked lighting** ([#79](https://github.com/AdaM404-dev/NET.runner-92/issues/79)):
   the 245 lamps whose light never changes are baked into lightmaps and
   light probes, so only 23 lamps are lit live (17 pulsing, the 4
