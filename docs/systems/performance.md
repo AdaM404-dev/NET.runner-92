@@ -81,6 +81,7 @@ their launch option, then quit.
 | Option | Does | Writes |
 | --- | --- | --- |
 | `-net92-benchmark` | 5 fixed views (south checkpoint, reception, ward, surgery, research); 4.5 s each after a warm-up | one CSV: graphics card, resolution and quality level in the first line, then per view: samples, average FPS, P95 frame ms, P95 GPU ms, draw calls, triangles, GPU load (`GpuBusyPct`), and the processor's average work per frame on the main and render threads (`CpuMainMs`, `CpuRenderMs`) |
+| `-net92-turn-check` | the smearing check: in each of the 5 views, turns the camera into the view (60° at 120°/s, 2° a frame at a 60 FPS limit) and saves the frame that arrives while turning, then the frame at the same heading after 2 s standing still. Since 2026-11-29 (`TurnCapture`) | `<view>-turning.png` and `<view>-still.png` in the `-net92-output` folder |
 | `-net92-route-benchmark` | walks the whole route from the forecourt to level 4 and back (about 3 minutes) | a folder with `route_performance.csv` (per segment), `route_frames.csv` (every frame), `route_audio.csv`, `route_checks.txt` |
 | `-net92-output <path>` | where to write (a file for the views, a folder for the route) | default: Unity's `persistentDataPath` |
 | `-net92-quality Low\|Medium\|High` | quality level for this run only, not saved ([[systems/quality-settings]]) | |
@@ -235,6 +236,39 @@ Notes:
 
 ## Results
 
+### Smearing while turning, Samuel's laptop (2026-11-29)
+
+`-net92-turn-check` (`Diagnostics/Scripts/TurnCapture.cs`) on two Linux
+players of `main` at `5e23da8` plus the check: *after* as merged (Camera
+Motion Only), *before* with the scene's 7,040 static meshes set back to
+Force No Motion for this build only. RTX 4050, Vulkan, 1920×1080
+fullscreen, two rounds each; the rounds agree within 0.1 points. Figures
+are the mean difference between the turning frame and the still frame at
+the same heading (ImageMagick MAE, % of full scale), the mean of both
+rounds:
+
+| View | Low before | Low after | High before | High after |
+| --- | --- | --- | --- | --- |
+| South checkpoint | 0.59% | 0.50% | 0.80% | 0.41% |
+| Reception | 0.85% | 0.66% | 1.00% | 0.52% |
+| Ward | 0.63% | 0.56% | 0.93% | 0.30% |
+| Surgery | 0.59% | 0.52% | 0.87% | 0.29% |
+| Research | 2.17% | 2.15% | 2.38% | 2.00% |
+
+- **Force No Motion smeared the picture while turning.** It told STP (Low)
+  and TAA (High) that the walls did not move on screen, so the history of
+  the previous frames landed in the wrong place. In the turning frames
+  the Reception sign "NORTHLINE MEDICAL" and the emergency sign show a
+  double image and the ceiling lights smear; after the fix they match the
+  still frame (pictures looked at, 1:1 crops and difference sheets).
+- **High: the difference halves or better** (−48 to −68% outside
+  Research); pixels more than 25% off fall from 0.05–0.26% to 0–0.05%.
+- **Low: −11 to −22%.** STP renders at 50% and rebuilds detail over
+  several frames, so some softness while turning remains; the double
+  image of the sign is gone, its small print stays a little noisy.
+- **Research** differs by about 2% in both builds: something there changes
+  over time regardless of the turn.
+
 ### Static meshes: camera motion only, Samuel's laptop (2026-11-29)
 
 The hospital importer gave the 7,040 meshes of the building and grounds the
@@ -269,8 +303,7 @@ builds carry the processor columns of PR #92, run back to back:
 - **Pictures** of the five views on Low and High: 0.03–0.43% of pixels
   differ by more than 2% (rain, dust, and thin edges on Low, where STP's
   history now has the walls' real motion). A before/after/difference
-  sheet was looked at. The benchmark's views stand still, so whether walls
-  smeared less while turning is not measured.
+  sheet was looked at. The smearing while turning is measured below.
 - **On Windows** (Direct3D 11) Low and Medium have no motion vectors, so
   the UHD 630's Low target gains nothing; High does.
 
