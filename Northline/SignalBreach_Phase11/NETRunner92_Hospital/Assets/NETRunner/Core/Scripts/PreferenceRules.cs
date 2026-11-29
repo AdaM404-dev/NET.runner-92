@@ -15,6 +15,13 @@ namespace NetRunner.Core
 
         public const int DefaultFrameLimit = 60;
 
+        /// <summary>
+        /// The frame limit new profiles start with on integrated graphics: such
+        /// a chip cannot hold 60 FPS in the hospital, so it would always run at
+        /// full load (Samuel, 2026-11-28, #36 round 4).
+        /// </summary>
+        public const int IntegratedFrameLimit = 30;
+
         public const int MinimumWidth = 640;
         public const int MinimumHeight = 360;
         public const int MaximumWidth = 16384;
@@ -56,6 +63,12 @@ namespace NetRunner.Core
         public static float Bounded(float value, float minimum, float maximum, float fallback)
         {
             return float.IsNaN(value) || float.IsInfinity(value) ? fallback : Math.Clamp(value, minimum, maximum);
+        }
+
+        /// <summary>The frame limit a new profile starts with: <see cref="IntegratedFrameLimit"/> on integrated graphics, otherwise <see cref="DefaultFrameLimit"/>.</summary>
+        public static int FirstStartFrameLimit(bool integrated)
+        {
+            return integrated ? IntegratedFrameLimit : DefaultFrameLimit;
         }
 
         /// <summary>The frame limit if the menu offers it, otherwise the default.</summary>

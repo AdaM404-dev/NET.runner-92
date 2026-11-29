@@ -1,6 +1,7 @@
 using System;
 using NetRunner.Core;
 using UnityEngine;
+using UnityEngine.Rendering.HighDefinition;
 
 namespace NetRunner.Player
 {
@@ -10,6 +11,8 @@ namespace NetRunner.Player
     /// feeds' viewpoints and renders the selected one into a texture, at most
     /// <see cref="CctvFeeds.FramesPerSecond"/> times a second and only while
     /// it is watched. Which feed comes next is Core's <see cref="CctvFeeds"/>.
+    /// The camera leaves out small clutter beyond <see cref="NearDetailDistance"/>
+    /// and the features the hospital does not use.
     /// </summary>
     public sealed class SecurityCctv : MonoBehaviour
     {
@@ -38,6 +41,19 @@ namespace NetRunner.Player
         private const int FeedWidth = 576;
         private const int FeedHeight = 288;
         private const int DepthBits = 24;
+
+        /// <summary>How far the feed camera draws the near-detail layer's small clutter, in metres.</summary>
+        public const float NearDetailDistance = 24f;
+
+        private const int LayerCount = 32;
+
+        // As on the player camera: no light is Mixed, and no material scatters,
+        // lets light through, receives decals, refracts or distorts (#36 round 4).
+        private static readonly FrameSettingsField[] UnusedFeatures =
+        {
+            FrameSettingsField.Shadowmask, FrameSettingsField.SubsurfaceScattering, FrameSettingsField.Transmission,
+            FrameSettingsField.Decals, FrameSettingsField.Refraction, FrameSettingsField.Distortion,
+        };
 
         [SerializeField] private Camera feedCamera;
         [SerializeField] private Feed[] feeds;
@@ -135,6 +151,7 @@ namespace NetRunner.Player
                 };
                 surface.Create();
                 feedCamera.targetTexture = surface;
+                PrepareCamera();
             }
 
             Watching = true;
@@ -161,6 +178,31 @@ namespace NetRunner.Player
             if (feedCamera)
             {
                 feedCamera.enabled = false;
+            }
+        }
+
+        // Unity does not save a camera's layer cull distances, so they are set
+        // here and not by the CCTV builder (#36 round 4).
+        private void PrepareCamera()
+        {
+            int layer = LayerMask.NameToLayer(FirstPersonController.NearDetailLayer);
+            if (layer >= 0)
+            {
+                var distances = new float[LayerCount];
+                distances[layer] = NearDetailDistance;
+                feedCamera.layerCullDistances = distances;
+            }
+
+            if (!feedCamera.TryGetComponent(out HDAdditionalCameraData cameraData))
+            {
+                return;
+            }
+
+            cameraData.customRenderingSettings = true;
+            foreach (FrameSettingsField field in UnusedFeatures)
+            {
+                cameraData.renderingPathCustomFrameSettings.SetEnabled(field, false);
+                cameraData.renderingPathCustomFrameSettingsOverrideMask.mask[(uint)field] = true;
             }
         }
 

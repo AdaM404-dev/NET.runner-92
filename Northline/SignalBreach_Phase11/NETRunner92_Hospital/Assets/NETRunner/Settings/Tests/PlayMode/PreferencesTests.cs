@@ -37,9 +37,11 @@ namespace NetRunner.Settings.Tests
         }
 
         // Samuel's decision of 2026-11-26 (#36): Low with a 50% render scale on
-        // integrated graphics, Medium with 67% otherwise.
+        // integrated graphics, Medium with 67% otherwise. Samuel's decision of
+        // 2026-11-28 (#36 round 4): 30 FPS on integrated graphics, 60 otherwise;
+        // he approved changing this test from its earlier 60 FPS everywhere.
         [Test]
-        public void WithoutAFileTheDefaultsFitTheGraphicsWithASixtyFpsLimit()
+        public void WithoutAFileTheDefaultsFitTheGraphicsWithThirtyFpsOnIntegratedGraphics()
         {
             bool integrated = GraphicsHardware.IsIntegrated(SystemInfo.graphicsDeviceName);
             int preset = integrated ? QualityPreset.Low : QualityPreset.Medium;
@@ -49,7 +51,7 @@ namespace NetRunner.Settings.Tests
             Assert.That(preferences.Active.Preset, Is.EqualTo(preset));
             Assert.That(preferences.Active.Quality, Is.EqualTo(preset));
             Assert.That(preferences.Active.RenderScale, Is.EqualTo(integrated ? 50 : 67));
-            Assert.That(preferences.Active.FrameLimit, Is.EqualTo(60));
+            Assert.That(preferences.Active.FrameLimit, Is.EqualTo(integrated ? 30 : 60));
             Assert.That(preferences.Active.FieldOfView, Is.EqualTo(68f));
         }
 

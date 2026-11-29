@@ -11,17 +11,16 @@ namespace NetRunner.Player.Editor
     /// Builds the hospital's CCTV network for LATCH-07: one camera that
     /// renders the selected feed into the tablet, six security viewpoints and
     /// <see cref="SecurityCctv"/>. Moves the tablet onto the viewmodel layer,
-    /// which the CCTV camera leaves out, and stops the camera drawing small
-    /// clutter beyond 24 m and the expensive screen-space effects.
+    /// which the CCTV camera leaves out, and stops the camera drawing the
+    /// expensive screen-space effects. <see cref="SecurityCctv"/> itself stops
+    /// it drawing small clutter beyond 24 m, since Unity does not save that.
     /// </summary>
     public static class CctvNetworkBuilder
     {
-        private const int LayerCount = 32;
         private const float CameraDepth = -8f;
         private const float NearClip = .075f;
         private const float FarClip = 64f;
         private const float FieldOfView = 54f;
-        private const float NearDetailDistance = 24f;
 
         private static readonly FrameSettingsField[] SkippedEffects =
         {
@@ -84,9 +83,6 @@ namespace NetRunner.Player.Editor
             camera.farClipPlane = FarClip;
             camera.fieldOfView = FieldOfView;
             camera.cullingMask = ~(1 << HospitalLayers.Viewmodel);
-            var distances = new float[LayerCount];
-            distances[HospitalLayers.NearDetail] = NearDetailDistance;
-            camera.layerCullDistances = distances;
             HDAdditionalCameraData hd = camera.gameObject.AddComponent<HDAdditionalCameraData>();
             hd.antialiasing = HDAdditionalCameraData.AntialiasingMode.SubpixelMorphologicalAntiAliasing;
             hd.customRenderingSettings = true;

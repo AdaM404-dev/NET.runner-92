@@ -45,6 +45,12 @@ namespace NetRunner.Settings
         /// </summary>
         public static int FirstStartPreset => QualityPreset.FirstStartFor(GraphicsHardware.IsIntegrated(SystemInfo.graphicsDeviceName));
 
+        /// <summary>
+        /// The frame limit a new profile starts with, for this machine's graphics:
+        /// 30 FPS on integrated graphics, 60 otherwise (<see cref="PreferenceRules.FirstStartFrameLimit"/>).
+        /// </summary>
+        public static int FirstStartFrameLimit => PreferenceRules.FirstStartFrameLimit(GraphicsHardware.IsIntegrated(SystemInfo.graphicsDeviceName));
+
         /// <summary>The preferences in the settings file.</summary>
         public GamePreferences Saved => saved;
 
@@ -207,7 +213,7 @@ namespace NetRunner.Settings
                 Debug.LogWarning($"Northline settings defaults restored: {exception.Message}");
             }
 
-            return GamePreferences.CreateDefault(FirstStartPreset);
+            return GamePreferences.CreateDefault(FirstStartPreset, FirstStartFrameLimit);
         }
     }
 }

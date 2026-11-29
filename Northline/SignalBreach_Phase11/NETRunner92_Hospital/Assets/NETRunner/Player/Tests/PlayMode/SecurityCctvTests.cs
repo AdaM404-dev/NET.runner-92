@@ -1,5 +1,6 @@
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.Rendering.HighDefinition;
 
 namespace NetRunner.Player.Tests
 {
@@ -9,10 +10,24 @@ namespace NetRunner.Player.Tests
     /// it, opening shows the first camera, stepping past either end wraps
     /// round, and closing stops the feed camera. Behaviour from
     /// docs/systems/player.md and Northline/Documentation/cctv_unity.md.
+    /// The feed camera culls small clutter beyond 24 m and skips the features
+    /// the hospital does not use (#36 round 4, Samuel 2026-11-28).
     /// </summary>
     public sealed class SecurityCctvTests
     {
         private const int Views = 3;
+        private const string NearDetailLayer = "Near-detail geometry";
+        private const float NearDetailDistance = 24f;
+
+        private static readonly FrameSettingsField[] Unused =
+        {
+            FrameSettingsField.Shadowmask,
+            FrameSettingsField.SubsurfaceScattering,
+            FrameSettingsField.Transmission,
+            FrameSettingsField.Decals,
+            FrameSettingsField.Refraction,
+            FrameSettingsField.Distortion
+        };
 
         private TestWorld world;
         private SecurityCctv network;
@@ -100,6 +115,34 @@ namespace NetRunner.Player.Tests
 
             Assert.That(network.Watching, Is.False);
             Assert.That(network.FeedCamera.enabled, Is.False);
+        }
+
+        [Test]
+        public void OpeningCullsNearDetailBeyondTwentyFourMetres()
+        {
+            int layer = LayerMask.NameToLayer(NearDetailLayer);
+            network.Unlock();
+
+            network.Open();
+
+            Assert.That(layer, Is.GreaterThanOrEqualTo(0), "The project has no near-detail layer.");
+            Assert.That(network.FeedCamera.layerCullDistances[layer], Is.EqualTo(NearDetailDistance));
+        }
+
+        [Test]
+        public void OpeningSkipsTheFeaturesTheHospitalDoesNotUse()
+        {
+            var cameraData = network.FeedCamera.gameObject.AddComponent<HDAdditionalCameraData>();
+            network.Unlock();
+
+            network.Open();
+
+            Assert.That(cameraData.customRenderingSettings, Is.True);
+            foreach (FrameSettingsField field in Unused)
+            {
+                Assert.That(cameraData.renderingPathCustomFrameSettingsOverrideMask.mask[(uint)field], Is.True, $"{field} overridden");
+                Assert.That(cameraData.renderingPathCustomFrameSettings.IsEnabled(field), Is.False, $"{field} on");
+            }
         }
 
         private static SecurityCctv.Feed Feed(string label, Transform view)

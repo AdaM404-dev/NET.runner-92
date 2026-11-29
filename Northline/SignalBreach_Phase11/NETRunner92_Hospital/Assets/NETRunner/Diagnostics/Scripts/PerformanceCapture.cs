@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using NetRunner.Core;
 using NetRunner.Menu;
@@ -18,13 +19,17 @@ namespace NetRunner.Diagnostics
     /// with the features that <see cref="RenderFeatureSwitch"/> switches off
     /// for the run (<c>-net92-without</c>, <c>-net92-upscaler</c>). With
     /// <c>-net92-screenshots</c> it saves a picture of each view next to the
-    /// results, for comparing how a change looks.
+    /// results, for comparing how a change looks. It runs without a frame
+    /// limit unless <c>-net92-frame-limit 30</c> gives one; each view's
+    /// <c>GpuBusyPct</c> then shows how busy the graphics card stays at that
+    /// limit, as Task Manager would (#36 round 4).
     /// </summary>
     public sealed class PerformanceCapture : MonoBehaviour
     {
         private const string BenchmarkOption = "-net92-benchmark";
         private const string OutputOption = "-net92-output";
         private const string ScreenshotsOption = "-net92-screenshots";
+        private const string FrameLimitOption = "-net92-frame-limit";
         private const string DefaultFile = "performance.csv";
         private const int FailedExitCode = 2;
         private const int Uncapped = -1;
@@ -48,6 +53,7 @@ namespace NetRunner.Diagnostics
         };
 
         private Camera eyes;
+        private int frameLimit = Uncapped;
         private int renderedFrames;
         private RenderTexture target;
         private RenderPipeline.StandardRequest renderRequest;
@@ -93,9 +99,10 @@ namespace NetRunner.Diagnostics
             player.PauseInput(true);
             player.CaptureCursor(false);
             eyes = player.Eyes;
+            frameLimit = LaunchArguments.PositiveCountAfter(Environment.GetCommandLineArgs(), FrameLimitOption) ?? Uncapped;
             string switches = RenderFeatureSwitch.ApplyFromLaunchOptions(eyes);
             RenderPipelineManager.endCameraRendering += CountCameraRender;
-            Uncap();
+            HoldPacing();
             float deadline = Time.realtimeSinceStartup + WindowRenderTimeout;
             while (renderedFrames == 0 && Time.realtimeSinceStartup < deadline)
             {
@@ -113,10 +120,11 @@ namespace NetRunner.Diagnostics
             int width = target ? target.width : Screen.width;
             int height = target ? target.height : Screen.height;
             string quality = QualitySettings.names[QualitySettings.GetQualityLevel()];
+            string limit = frameLimit == Uncapped ? "none" : frameLimit.ToString(CultureInfo.InvariantCulture);
             var results = new List<string>
             {
-                $"{SystemInfo.graphicsDeviceName}; {SystemInfo.graphicsDeviceType}; {width}x{height}; {quality}; {mode}; {switches}",
-                "Zone;Samples;AvgFPS;P95FrameMs;P95GPUms;MeanDrawCalls;MeanTriangles"
+                $"{SystemInfo.graphicsDeviceName}; {SystemInfo.graphicsDeviceType}; {width}x{height}; {quality}; {mode}; {switches}; limit: {limit}",
+                "Zone;Samples;AvgFPS;P95FrameMs;P95GPUms;MeanDrawCalls;MeanTriangles;GpuBusyPct"
             };
             using var draws = ProfilerRecorder.StartNew(ProfilerCategory.Render, "Draw Calls Count");
             using var triangles = ProfilerRecorder.StartNew(ProfilerCategory.Render, "Triangles Count");
@@ -130,7 +138,7 @@ namespace NetRunner.Diagnostics
                 float warmUntil = Time.realtimeSinceStartup + (i == 0 ? FirstWarmupSeconds : WarmupSeconds);
                 while (Time.realtimeSinceStartup < warmUntil)
                 {
-                    Uncap();
+                    HoldPacing();
                     RenderOffscreen();
                     yield return null;
                 }
@@ -139,11 +147,12 @@ namespace NetRunner.Diagnostics
                 var gpu = new List<double>();
                 var draw = new List<double>();
                 var tris = new List<double>();
-                float end = Time.realtimeSinceStartup + SampleSeconds;
+                float start = Time.realtimeSinceStartup;
+                float end = start + SampleSeconds;
                 while (Time.realtimeSinceStartup < end)
                 {
                     int before = renderedFrames;
-                    Uncap();
+                    HoldPacing();
                     FrameTimingManager.CaptureFrameTimings();
                     RenderOffscreen();
                     yield return null;
@@ -175,8 +184,9 @@ namespace NetRunner.Diagnostics
                     yield break;
                 }
 
+                double busy = GpuBusyPercent(gpu, frame.Count, Time.realtimeSinceStartup - start);
                 results.Add(FormattableString.Invariant(
-                    $"{label};{frame.Count};{MillisecondsPerSecond / SampleStatistics.Mean(frame):F1};{SampleStatistics.Percentile(frame, Percentile):F2};{SampleStatistics.Percentile(gpu, Percentile):F2};{SampleStatistics.Mean(draw):F0};{SampleStatistics.Mean(tris):F0}"));
+                    $"{label};{frame.Count};{MillisecondsPerSecond / SampleStatistics.Mean(frame):F1};{SampleStatistics.Percentile(frame, Percentile):F2};{SampleStatistics.Percentile(gpu, Percentile):F2};{SampleStatistics.Mean(draw):F0};{SampleStatistics.Mean(tris):F0};{busy:F1}"));
                 if (renderRequest == null && LaunchArguments.Has(Environment.GetCommandLineArgs(), ScreenshotsOption))
                 {
                     // Taken at the end of this frame, before the next view moves the player.
@@ -215,17 +225,18 @@ namespace NetRunner.Diagnostics
             float warmUntil = Time.realtimeSinceStartup + WarmupSeconds;
             while (Time.realtimeSinceStartup < warmUntil)
             {
-                Uncap();
+                HoldPacing();
                 yield return null;
             }
 
             var frame = new List<double>();
             var gpu = new List<double>();
             var timings = new FrameTiming[1];
-            float end = Time.realtimeSinceStartup + SampleSeconds;
+            float start = Time.realtimeSinceStartup;
+            float end = start + SampleSeconds;
             while (Time.realtimeSinceStartup < end)
             {
-                Uncap();
+                HoldPacing();
                 FrameTimingManager.CaptureFrameTimings();
                 yield return null;
                 frame.Add(Time.unscaledDeltaTime * MillisecondsPerSecond);
@@ -235,11 +246,12 @@ namespace NetRunner.Diagnostics
                 }
             }
 
+            double busy = GpuBusyPercent(gpu, frame.Count, Time.realtimeSinceStartup - start);
             view.Thaw();
             Destroy(view.gameObject);
             Destroy(panel);
             results.Add(FormattableString.Invariant(
-                $"{PausedLabel};{frame.Count};{MillisecondsPerSecond / SampleStatistics.Mean(frame):F1};{SampleStatistics.Percentile(frame, Percentile):F2};{SampleStatistics.Percentile(gpu, Percentile):F2};{NotMeasured};{NotMeasured}"));
+                $"{PausedLabel};{frame.Count};{MillisecondsPerSecond / SampleStatistics.Mean(frame):F1};{SampleStatistics.Percentile(frame, Percentile):F2};{SampleStatistics.Percentile(gpu, Percentile):F2};{NotMeasured};{NotMeasured};{busy:F1}"));
         }
 
         private void CountCameraRender(ScriptableRenderContext context, Camera camera)
@@ -275,7 +287,8 @@ namespace NetRunner.Diagnostics
             }
         }
 
-        private static void Uncap()
+        // No VSync and the run's frame limit: none unless -net92-frame-limit gives one.
+        private void HoldPacing()
         {
             // A display refresh change can cause PreferencesRuntime to reapply pacing.
             if (QualitySettings.vSyncCount != 0)
@@ -283,10 +296,16 @@ namespace NetRunner.Diagnostics
                 QualitySettings.vSyncCount = 0;
             }
 
-            if (Application.targetFrameRate != Uncapped)
+            if (Application.targetFrameRate != frameLimit)
             {
-                Application.targetFrameRate = Uncapped;
+                Application.targetFrameRate = frameLimit;
             }
+        }
+
+        // Frames without a GPU timing count at the mean of those with one.
+        private static double GpuBusyPercent(List<double> gpu, int frames, double seconds)
+        {
+            return gpu.Count == 0 ? NotMeasured : GpuLoad.BusyPercent(SampleStatistics.Mean(gpu) * frames, seconds);
         }
 
         // Beside the results file: views-low.csv gives views-low-Reception.png.
@@ -328,7 +347,6 @@ namespace NetRunner.Diagnostics
             Debug.LogError("NET92 BENCHMARK FAILED | " + message);
             Application.Quit(FailedExitCode);
         }
-
     }
 }
 

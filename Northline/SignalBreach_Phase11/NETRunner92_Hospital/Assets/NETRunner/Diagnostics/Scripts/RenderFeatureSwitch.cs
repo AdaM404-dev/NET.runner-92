@@ -124,6 +124,7 @@ namespace NetRunner.Diagnostics
             SwitchOff(cameraData, FrameSettingsField.SSAO, (features & RenderFeature.AmbientOcclusion) != 0);
             SwitchOff(cameraData, FrameSettingsField.TransparentObjects, (features & RenderFeature.TransparentObjects) != 0);
             SwitchOff(cameraData, FrameSettingsField.Decals, (features & RenderFeature.Decals) != 0);
+            SwitchOff(cameraData, FrameSettingsField.SSR, (features & RenderFeature.ScreenSpaceReflections) != 0);
 
             foreach (Light light in lights)
             {

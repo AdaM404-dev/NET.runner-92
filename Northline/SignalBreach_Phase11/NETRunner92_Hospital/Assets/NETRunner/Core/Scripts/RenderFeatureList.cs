@@ -26,7 +26,8 @@ namespace NetRunner.Core
             (RenderFeature.Decals, "decals"),
             (RenderFeature.FillLights, "fill-lights"),
             (RenderFeature.Glass, "glass"),
-            (RenderFeature.Particles, "particles")
+            (RenderFeature.Particles, "particles"),
+            (RenderFeature.ScreenSpaceReflections, "ssr")
         };
 
         /// <summary>
