@@ -87,6 +87,24 @@ namespace NetRunner.Core.Tests
             Assert.That(RenderFeatureList.Format(features), Is.EqualTo("distant-lights,fill-lights,glass,particles"));
         }
 
+        // Round 4 (#36): screen-space reflections, measured before Samuel decides about Medium.
+        [Test]
+        public void SsrSwitchesOffScreenSpaceReflections()
+        {
+            RenderFeature features = RenderFeatureList.Parse("SSR", out IReadOnlyList<string> unknown);
+
+            Assert.That(features, Is.EqualTo(RenderFeature.ScreenSpaceReflections));
+            Assert.That(unknown, Is.Empty);
+        }
+
+        [Test]
+        public void ScreenSpaceReflectionsAreWrittenAfterTheRoundThreeFeatures()
+        {
+            RenderFeature features = RenderFeature.ScreenSpaceReflections | RenderFeature.Particles | RenderFeature.Shadows;
+
+            Assert.That(RenderFeatureList.Format(features), Is.EqualTo("shadows,particles,ssr"));
+        }
+
         [Test]
         public void NoFeaturesAreWrittenAsNone()
         {

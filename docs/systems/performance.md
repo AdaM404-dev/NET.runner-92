@@ -38,6 +38,14 @@ meets the Low target on the test machine. Every view on Low averages
 38.7–59.1 FPS, and the slowest P95 frame is 26.5 ms, under the 33.3 ms of
 30 FPS. Details under Results.
 
+2026-11-29: round 4 targets the **GPU load while playing**, which sat near
+100% on integrated and dedicated graphics. The load is roughly GPU time per
+frame × FPS, and a card below the frame limit is always at 100%. So new
+profiles start at 30 FPS on integrated graphics, the benchmark can hold a
+limit and report the load, and the player camera skips three unused HDRP
+features. On the laptop a limit cuts the card's power from about 50–55 W
+to 7–12 W. Details under Results.
+
 ## What the scene contains
 
 Counted in `Assets/NETRunner92/Scenes/Hospital_Exploration.unity` on
@@ -186,8 +194,60 @@ Notes:
      (`FogLights`). New profiles start on Low on integrated graphics, on
      Medium otherwise (`GraphicsHardware`). No light fade: screenshots
      showed it turned the far end of long corridors dark.
+6. **Round 4, the GPU load while playing (Samuel, 2026-11-28; #36).** The
+   goal is a lower load, not only more FPS. Branch `perf/phase11-gpu-usage`:
+   - The view benchmark holds a limit with `-net92-frame-limit <n>` and
+     writes `GpuBusyPct` (GPU time ÷ wall time, `Core/Scripts/GpuLoad.cs`);
+     `-net92-without ssr` measures screen-space reflections.
+     `run-benchmarks.bat` has seven runs for alpha test 9.
+   - New profiles and Restore defaults start at 30 FPS on integrated
+     graphics, 60 otherwise. Saved profiles keep their limit.
+   - The player camera and the CCTV camera skip shadowmask, subsurface
+     scattering and transmission: no light is Mixed and no material uses
+     them (`SkippedFeaturesTests` guards this). The CCTV camera now really
+     culls near detail beyond 24 m; Unity never saved the builder's setting.
+   - Screen-space reflections on Medium: Samuel decides after alpha test 9.
+   - Not in this round: a lower render scale, forward rendering, mesh LOD
+     at the South checkpoint, Direct3D 12.
 
 ## Results
+
+### Round 4, Samuel's laptop (2026-11-29)
+
+Linux players of `perf/phase11-gpu-usage`. "Before" is the same code
+without the three skipped camera features. RTX 4050 Laptop GPU, Vulkan,
+1920×1080 fullscreen. Power is the median of `nvidia-smi` samples above
+idle during each run.
+
+| Run | GPU power | GPU clock | `GpuBusyPct` per view |
+| --- | --- | --- | --- |
+| Low, no limit | 49–52 W | 2625 MHz | 61–84% (240–565 FPS; partly held by the CPU) |
+| Medium, no limit | 55 W | 2400 MHz | 89–99% |
+| High, no limit | 55 W | 2300 MHz | 99% |
+| **Low at 30 FPS** | **6.8 W** | 500–540 MHz | 17–32% |
+| **Medium at 60 FPS** | **11.7–12.8 W** | 1000 MHz | 34–35% |
+
+- **The limit is what lowers the load.** Without one, the card runs flat
+  out on every level. At the game's limits it draws 75–88% less power.
+- **Task Manager's percentage understates that.** At a limit the driver
+  lowers the clock to a fifth, so each frame takes longer and the load
+  stays at 20–35%, while the power falls from 55 W to 7–12 W.
+- **The three skipped features:** nothing measurable on this card. High
+  +0.7 to +2.4% FPS. Medium −9 to +9%, which is noise from view to view.
+  Low −4 to +1%, partly limited by the CPU. The pictures are identical
+  within run-to-run noise: 0.05–0.45% of pixels differ by more than 2%,
+  which is rain and dust. The shadowmask buffer is memory traffic, which
+  costs most on integrated chips, so alpha test 9 against alpha test 8
+  shows what they save on the UHD 630.
+- **Screen-space reflections** cost a lot more. Without them:
+
+  | View | Medium | High |
+  | --- | --- | --- |
+  | South checkpoint | +2.8% | +15.6% |
+  | Reception | +12.6% | +19.9% |
+  | Ward | +8.9% | +12.7% |
+  | Surgery | +9.3% | +17.0% |
+  | Research | +13.4% | +27.2% |
 
 ### Alpha test 8 (Phase 11), Windows test machine (2026-11-27, [#86](https://github.com/AdaM404-dev/NET.runner-92/issues/86))
 

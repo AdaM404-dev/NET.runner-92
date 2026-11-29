@@ -22,7 +22,7 @@ namespace NetRunner.Player
     public sealed class FirstPersonController : MonoBehaviour
     {
         // Objects on this layer, set up by HospitalOptimization, are culled beyond detailCullDistance.
-        private const string NearDetailLayer = "Near-detail geometry";
+        internal const string NearDetailLayer = "Near-detail geometry";
         private const int LayerCount = 32;
 
         [SerializeField] private Camera eyes;

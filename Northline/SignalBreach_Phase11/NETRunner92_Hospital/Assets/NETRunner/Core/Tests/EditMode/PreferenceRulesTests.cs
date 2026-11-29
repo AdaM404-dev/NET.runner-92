@@ -30,6 +30,27 @@ namespace NetRunner.Core.Tests
             Assert.That(PreferenceRules.FrameLimit(75), Is.EqualTo(60));
         }
 
+        // Samuel's decision of 2026-11-28 (#36 round 4): integrated graphics start
+        // at 30 FPS, so the UHD 630 is not kept at full load; other cards at 60.
+        [Test]
+        public void IntegratedGraphicsStartAtThirtyFramesPerSecond()
+        {
+            Assert.That(PreferenceRules.FirstStartFrameLimit(true), Is.EqualTo(30));
+        }
+
+        [Test]
+        public void OtherGraphicsStartAtSixtyFramesPerSecond()
+        {
+            Assert.That(PreferenceRules.FirstStartFrameLimit(false), Is.EqualTo(60));
+        }
+
+        [Test]
+        public void BothStartingLimitsAreOfferedInTheMenu()
+        {
+            Assert.That(PreferenceRules.FrameLimits, Does.Contain(PreferenceRules.FirstStartFrameLimit(true)));
+            Assert.That(PreferenceRules.FrameLimits, Does.Contain(PreferenceRules.FirstStartFrameLimit(false)));
+        }
+
         [Test]
         public void WindowsSmallerThanSixHundredFortyByThreeHundredSixtyAreNotUsable()
         {

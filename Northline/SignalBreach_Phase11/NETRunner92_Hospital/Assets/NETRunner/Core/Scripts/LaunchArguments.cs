@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 
 namespace NetRunner.Core
 {
@@ -32,6 +33,18 @@ namespace NetRunner.Core
             }
 
             return arguments[index + 1];
+        }
+
+        /// <summary>
+        /// The positive whole number right after <paramref name="option"/>, such
+        /// as the 30 in <c>-net92-frame-limit 30</c>; null when the option is
+        /// missing or its value is not a positive whole number.
+        /// </summary>
+        public static int? PositiveCountAfter(string[] arguments, string option)
+        {
+            string value = ValueAfter(arguments, option);
+            bool isNumber = int.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out int count);
+            return isNumber && count > 0 ? count : (int?)null;
         }
     }
 }

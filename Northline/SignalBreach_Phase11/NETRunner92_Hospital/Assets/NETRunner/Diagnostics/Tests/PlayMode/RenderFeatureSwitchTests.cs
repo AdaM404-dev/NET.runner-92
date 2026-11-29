@@ -96,6 +96,24 @@ namespace NetRunner.Diagnostics.Tests
         }
 
         [Test]
+        public void SwitchingOffScreenSpaceReflectionsOverridesOnlyTheirFrameSetting()
+        {
+            Apply(RenderFeature.ScreenSpaceReflections);
+
+            Assert.That(cameraData.customRenderingSettings, Is.True);
+            Assert.That(cameraData.renderingPathCustomFrameSettingsOverrideMask.mask[(uint)FrameSettingsField.SSR], Is.True);
+            Assert.That(cameraData.renderingPathCustomFrameSettings.IsEnabled(FrameSettingsField.SSR), Is.False);
+            foreach (FrameSettingsField other in new[] { FrameSettingsField.Volumetrics, FrameSettingsField.ShadowMaps,
+                FrameSettingsField.SSAO, FrameSettingsField.TransparentObjects, FrameSettingsField.Decals })
+            {
+                Assert.That(cameraData.renderingPathCustomFrameSettingsOverrideMask.mask[(uint)other], Is.False, other.ToString());
+            }
+
+            Assert.That(camera.useOcclusionCulling, Is.True);
+            Assert.That(lampData.affectsVolumetric, Is.True);
+        }
+
+        [Test]
         public void SwitchingOffFogLightsTakesLampsOutOfTheFogButNotTheSun()
         {
             Apply(RenderFeature.FogLights);

@@ -228,6 +228,12 @@ namespace NetRunner.Settings
             // No material refracts or distorts, so skip the colour pyramid HDRP builds for them every frame (#36 round 3).
             SetFrameSetting(FrameSettingsField.Refraction, false);
             SetFrameSetting(FrameSettingsField.Distortion, false);
+            // No light is Mixed, so skip the shadowmask target HDRP writes for every pixel;
+            // no material scatters light or lets it through, so skip those passes (#36 round 4).
+            // SkippedFeaturesTests fails if the hospital ever needs them.
+            SetFrameSetting(FrameSettingsField.Shadowmask, false);
+            SetFrameSetting(FrameSettingsField.SubsurfaceScattering, false);
+            SetFrameSetting(FrameSettingsField.Transmission, false);
             SetFrameSetting(FrameSettingsField.ShadowMaps, value.Shadows != 0);
             SetFrameSetting(FrameSettingsField.SSAO, value.AmbientOcclusionEnabled);
             SetFrameSetting(FrameSettingsField.Volumetrics, value.VolumetricsEnabled);

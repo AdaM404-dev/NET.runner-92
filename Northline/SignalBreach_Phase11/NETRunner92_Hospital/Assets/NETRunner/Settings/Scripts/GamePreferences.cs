@@ -184,6 +184,19 @@ namespace NetRunner.Settings
         }
 
         /// <summary>
+        /// The preferences of a new profile, starting on <paramref name="preset"/>
+        /// with <paramref name="frameLimit"/> (<see cref="Preferences.FirstStartFrameLimit"/>:
+        /// 30 FPS on integrated graphics, 60 otherwise). A limit the menu does not
+        /// offer becomes the default.
+        /// </summary>
+        public static GamePreferences CreateDefault(int preset, int frameLimit)
+        {
+            GamePreferences value = CreateDefault(preset);
+            value.frameLimit = PreferenceRules.FrameLimit(frameLimit);
+            return value;
+        }
+
+        /// <summary>
         /// Whether a key may be bound: a keyboard key, but not the keys the
         /// terminal and menus need (Escape, Enter, Tab, the arrows, keypad 1),
         /// or the performance panel's F4 shortcut.

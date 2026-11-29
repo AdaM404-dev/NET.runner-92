@@ -6,8 +6,8 @@ namespace NetRunner.Core
     /// Rendering features that a benchmark run can switch off, so that the run
     /// shows what each one costs on the machine that runs it (main's alpha
     /// test 4 set, ported to Phase 11 for #36 round 3, plus fill lights, glass
-    /// and particles). Several can be combined; <see cref="RenderFeatureList"/>
-    /// reads and writes their names.
+    /// and particles, and round 4's screen-space reflections). Several can be
+    /// combined; <see cref="RenderFeatureList"/> reads and writes their names.
     /// </summary>
     [Flags]
     public enum RenderFeature
@@ -48,6 +48,12 @@ namespace NetRunner.Core
         Glass = 1 << 9,
 
         /// <summary>Rain, dust and steam.</summary>
-        Particles = 1 << 10
+        Particles = 1 << 10,
+
+        /// <summary>
+        /// Screen-space reflections on glossy surfaces, on Medium and High; with
+        /// them goes the colour pyramid HDRP builds for them every frame (#36 round 4).
+        /// </summary>
+        ScreenSpaceReflections = 1 << 11
     }
 }

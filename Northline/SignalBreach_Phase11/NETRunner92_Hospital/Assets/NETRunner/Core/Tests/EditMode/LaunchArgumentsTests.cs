@@ -59,5 +59,33 @@ namespace NetRunner.Core.Tests
         {
             Assert.That(LaunchArguments.Has(null, "-net92-benchmark"), Is.False);
         }
+
+        [Test]
+        public void APositiveWholeNumberAfterTheOptionIsItsCount()
+        {
+            string[] arguments = { "NET.runner-92.exe", "-net92-benchmark", "-net92-frame-limit", "30" };
+
+            Assert.That(LaunchArguments.PositiveCountAfter(arguments, "-net92-frame-limit"), Is.EqualTo(30));
+        }
+
+        [Test]
+        public void AMissingOptionHasNoCount()
+        {
+            string[] arguments = { "NET.runner-92.exe", "-net92-benchmark" };
+
+            Assert.That(LaunchArguments.PositiveCountAfter(arguments, "-net92-frame-limit"), Is.Null);
+            Assert.That(LaunchArguments.PositiveCountAfter(null, "-net92-frame-limit"), Is.Null);
+        }
+
+        [Test]
+        public void ZeroNegativeFractionalOrNonNumericValuesAreNoCount()
+        {
+            foreach (string value in new[] { "0", "-30", "30.5", "thirty", "" })
+            {
+                string[] arguments = { "NET.runner-92.exe", "-net92-frame-limit", value };
+
+                Assert.That(LaunchArguments.PositiveCountAfter(arguments, "-net92-frame-limit"), Is.Null, value);
+            }
+        }
     }
 }
