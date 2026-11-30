@@ -96,6 +96,24 @@ The built game's benchmark modes (`-net92-benchmark`, `-net92-route-benchmark`,
 `tools/benchmark/run-benchmarks.sh` for the Linux build) are described in
 [[systems/performance]].
 
+The Phase 11 game's **Direct3D 12 comparison build** (#97 step 1) also
+builds from Linux, with the editor closed, in about 9 minutes (360 MB):
+
+```bash
+cd Northline/SignalBreach_Phase11/NETRunner92_Hospital
+"$UNITY_EDITOR" -batchmode -quit -projectPath "$PWD" -buildTarget Win64 \
+  -executeMethod NetRunner.World.Editor.HospitalWindowsBuilds.MainMenuWithDirect3D12 \
+  -logFile Logs/d3d12/Build.log
+```
+
+It writes `Northline/SignalBreach_Phase11/Builds/Phase_11_Direct3D12/`, a
+release player carrying Direct3D 11 (the default) and Direct3D 12 (with
+`-force-d3d12`). For the build it sets the Windows API list and then
+restores it, so `ProjectSettings.asset` does not change. Unity compiles one
+set of D3D shaders for both APIs, so the log names only `dx11` as the
+target; the `D3D12/D3D12Core.dll` next to the game shows Direct3D 12 is in.
+`tools/run-api-comparison.bat` measures both on a Windows machine.
+
 The hospital's 95 Play-mode checks (route, doors, lift, patrols, weather,
 LATCH-07, CCTV) run as one NUnit test since #31 PR B,
 `HospitalChecksTests`, part of `bin/unity-test play` (about 45 seconds):

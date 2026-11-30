@@ -51,6 +51,15 @@ to 7–12 W. Details under Results.
 limit: screen-space reflections cost about a fifth of the power on Medium
 and showed on no floor, so the player camera now draws them on High only.
 
+2026-11-30: #97 step 1, a Windows build that can run on **Direct3D 12**.
+On Direct3D 11 HDRP has no hardware dynamic resolution, so the Windows
+players get plain software scaling on Low and Medium instead of STP. The
+comparison build (Phase 11 `HospitalWindowsBuilds.MainMenuWithDirect3D12`,
+see [[architecture/tooling]]) carries both APIs. `tools/run-api-comparison.bat`
+measures the same views on each, with pictures and the smearing check.
+Waiting for a run on the test machine; Samuel decides step 2 (switching
+Windows to Direct3D 12) on #97 after that.
+
 ## What the scene contains
 
 Counted in `Assets/NETRunner92/Scenes/Hospital_Exploration.unity` on
