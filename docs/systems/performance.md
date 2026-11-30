@@ -51,6 +51,13 @@ to 7–12 W. Details under Results.
 limit: screen-space reflections cost about a fifth of the power on Medium
 and showed on no floor, so the player camera now draws them on High only.
 
+2026-11-30: #96 step 1, measuring **hitches**. The route benchmark now
+starts from the release build and reports long frames and garbage
+collections, and `run-benchmarks.bat` runs it as its eighth run. On the
+laptop there are no hitches (longest frame 11.6 ms). Each collection costs
+a 6–8 ms frame, and the first arrival on L4 costs about a second of 6–12 ms
+frames on the processor. Details under Results.
+
 ## What the scene contains
 
 Counted in `Assets/NETRunner92/Scenes/Hospital_Exploration.unity` on
@@ -82,7 +89,7 @@ their launch option, then quit.
 | --- | --- | --- |
 | `-net92-benchmark` | 5 fixed views (south checkpoint, reception, ward, surgery, research); 4.5 s each after a warm-up | one CSV: graphics card, resolution and quality level in the first line, then per view: samples, average FPS, P95 frame ms, P95 GPU ms, draw calls, triangles, GPU load (`GpuBusyPct`), and the processor's average work per frame on the main and render threads (`CpuMainMs`, `CpuRenderMs`) |
 | `-net92-turn-check` | the smearing check: in each of the 5 views, turns the camera into the view (60° at 120°/s, 2° a frame at a 60 FPS limit) and saves the frame that arrives while turning, then the frame at the same heading after 2 s standing still. Since 2026-11-29 (`TurnCapture`) | `<view>-turning.png` and `<view>-still.png` in the `-net92-output` folder |
-| `-net92-route-benchmark` | walks the whole route from the forecourt to level 4 and back (about 3 minutes) | a folder with `route_performance.csv` (per segment), `route_frames.csv` (every frame), `route_audio.csv`, `route_checks.txt` |
+| `-net92-route-benchmark` | walks the whole route from the forecourt to level 4 and back (about 3 minutes). Since #96 (2026-11-30) it also starts from the release build's menu, loading the hospital itself, and reports hitches | a folder with `route_performance.csv` (per segment; since #96 also `MaxFrameMs`, `FramesOver33.3Ms`, `GcCollections` and `HeapRiseKBPerFrame` at the end), `route_frames.csv` (every frame; since #96 also `HeapRiseKB` and `Gc`, 1 when a garbage collection finished in that frame), `route_audio.csv`, `route_checks.txt` |
 | `-net92-output <path>` | where to write (a file for the views, a folder for the route) | default: Unity's `persistentDataPath` |
 | `-net92-quality Low\|Medium\|High` | quality level for this run only, not saved ([[systems/quality-settings]]) | |
 | `-net92-without <names>` | switches rendering features off for this run only, so the run's frame times show what they cost; names separated by commas (below). Since 2026-11-11 | the CSV's first line says which, after `without:` |
@@ -235,6 +242,40 @@ Notes:
      look. Ambient occlusion was already off on Medium.
 
 ## Results
+
+### Hitches on the route, Samuel's laptop (2026-11-30, [#96](https://github.com/AdaM404-dev/NET.runner-92/issues/96))
+
+**Setup.** A Linux release build of `perf/phase11-hitch-measure`, started
+like the release: the intro and the menu first, then the route benchmark
+loads the hospital itself. Low, no limit, RTX 4050 laptop, Vulkan, 2560×1440
+in a window. One run: 640.8 m, 77,479 frames, 185 s of walking, all 12
+route checks passed.
+
+| | Value |
+| --- | --- |
+| Average FPS / median frame | 419 FPS / 2.29 ms |
+| P95 / P99 / longest frame | 3.34 / 3.96 / 11.57 ms |
+| Frames over 16.7 ms (60 FPS) / over 33.3 ms (30 FPS) | 0 / 0 |
+| Garbage collections that finished | 13, one every 14 s |
+| Managed heap rise | 0.87 KB per frame, about 360 KB/s; it rose in 16,103 of 77,479 frames |
+
+- **No hitch on this machine.** No frame missed even the 60 FPS budget.
+- **Each garbage collection costs one frame of 5.7–7.6 ms**, about 3× the
+  median frame. Incremental GC is on, so this is the last step of each
+  collection. 13 frames out of 77,479 here. On the test machine's slower
+  processor the same work takes longer, but at 30 FPS the frame budget is
+  33.3 ms.
+- **The first arrival on L4 costs about a second of slow frames**, and they
+  are the route's ten longest (6–11.6 ms, 89 frames over 6 ms, at
+  t = 72–78 s on the L3→L4 stair). The processor's main thread rises to
+  4–9 ms while the GPU stays at 1.6 ms, and the walk back down shows one
+  such frame. No script does work on reaching L4 (`StairAccess` only
+  records the highest floor). That pattern fits the "first use" cause in
+  #96: L4's research area seen for the first time, so its shaders and
+  pipeline states are prepared then. Only the Profiler can tell for sure.
+- **What it means for the decision (#96 step 2):** on this laptop nothing
+  needs fixing. On the test machine the alpha test's eighth run will show
+  whether the first-use second on L4 or the collections cross 33.3 ms there.
 
 ### Smearing while turning, Samuel's laptop (2026-11-29)
 

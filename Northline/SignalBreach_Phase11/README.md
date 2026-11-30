@@ -224,12 +224,19 @@ timestamps. The CSVs and screenshots are under `Logs/OcclusionUmbra/`.
   then Medium and High without `ssr` (seven runs, about 11 minutes), and
   ships in the alpha zip. A last row, `Paused`,
   measures the pause menu's frozen frame (every frame, as no camera renders).
-- The route benchmark, `-net92-route-benchmark -net92-output <folder>`,
-  in a build that starts in the hospital: walks from the south gate up the
-  stairs to L4 and back and writes `route_performance.csv` (per segment),
+- The route benchmark, `-net92-route-benchmark -net92-output <folder>`
+  (since #96 also in the release build, which it takes from the menu into
+  the hospital itself): walks from the south gate up the stairs to L4 and
+  back and writes `route_performance.csv` (per segment),
   `route_frames.csv`, `route_audio.csv` and `route_checks.txt`. The K-7s
   keep patrolling but ignore the walker, so the run measures the walk, not
-  combat (Samuel, 2026-11-26).
+  combat (Samuel, 2026-11-26). For hitches (#96) each segment also has
+  `MaxFrameMs`, `FramesOver33.3Ms` (the 30 FPS target),
+  `GcCollections` (garbage collections that finished) and
+  `HeapRiseKBPerFrame` (how much the managed heap rose per frame, roughly
+  what the game allocated), and each frame in `route_frames.csv` has
+  `HeapRiseKB` and `Gc` (1 when a collection finished in that frame).
+  `tools/run-benchmarks.bat` runs it on Low as its eighth run.
 - In a built player: `-net92-menu-check -net92-profile <empty folder>`
   (menu, settings, saves) and, in a build that starts in the hospital,
   `-net92-input-check -net92-output <file>` (movement, doors, LATCH-07,
@@ -274,7 +281,7 @@ mkdir -p "$(dirname "$build")"
 - The input check and the menu acceptance run need a focused Windows
   player. After step 4 they were compiled and read on Linux but not run;
   run them on Windows before a release.
-- The route benchmark and the input check start only in a build that
-  starts in the hospital. The release build starts in the main menu, where
-  they find no player (the view benchmark loads the hospital itself).
+- The input check starts only in a build that starts in the hospital. The
+  release build starts in the main menu, where it finds no player (the view
+  and, since #96, the route benchmark load the hospital themselves).
 - The merge into `main` waits for Samuel's decision on #55 and PR #62.

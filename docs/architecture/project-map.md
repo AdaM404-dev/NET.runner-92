@@ -91,6 +91,7 @@ All of it follows [[architecture/coding-standards]] since #41–#45
 | `Diagnostics/Scripts/ExplorationDiagnostics*.cs` | the hospital's 95 Play-mode checks (editor only), one class in four parts: the main walk and views, `.Systems`, `.Latch`, `.Cctv` | [[systems/level-hospital]] |
 | `Diagnostics/Scripts/BenchmarkReport.cs` | the first line of every benchmark CSV | [[systems/performance]] |
 | `Core/Scripts/SampleStatistics.cs` | the benchmark CSVs' mean and nearest-rank percentiles | [[systems/performance]] |
+| `Core/Scripts/FrameHitches.cs` (Phase 11) | the route benchmark's hitch figures: frames over the 30 FPS target, the heap's rise per frame (#96) | [[systems/performance]] |
 | `Diagnostics/Scripts/PerformanceCapture.cs`, `RoutePerformanceCapture.cs`, `FocusedInputCapture.cs` | the built game's benchmark and input-check modes | [[systems/performance]] |
 | `Diagnostics/Scripts/RenderFeatureSwitch.cs` | `-net92-without`: switches rendering features off for one benchmark run | [[systems/performance]] |
 | `Diagnostics/Tests/PlayMode/HospitalChecksTests.cs` | runs the 95 checks as one NUnit test | [[architecture/tooling]] |
