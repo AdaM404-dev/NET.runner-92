@@ -9707,6 +9707,7 @@ GameObject:
   - component: {fileID: 18717534}
   - component: {fileID: 18717536}
   - component: {fileID: 18717535}
+  - component: {fileID: 18717537}
   m_Layer: 0
   m_Name: F02_D06_Family_Consult
   m_TagString: Untagged
@@ -9783,6 +9784,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 18717537}
+--- !u!41 &18717537
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 18717533}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.9500008, y: 2.3600001, z: 0.21399999}
 --- !u!1 &18885914
 GameObject:
   m_ObjectHideFlags: 0
@@ -15487,6 +15499,7 @@ GameObject:
   - component: {fileID: 31812177}
   - component: {fileID: 31812179}
   - component: {fileID: 31812178}
+  - component: {fileID: 31812180}
   m_Layer: 0
   m_Name: F01_D22_General_Imaging
   m_TagString: Untagged
@@ -15563,6 +15576,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 31812180}
+--- !u!41 &31812180
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 31812176}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.18, z: 0}
+  m_Size: {x: 1.9500008, y: 2.36, z: 0.21399999}
 --- !u!1 &32307368
 GameObject:
   m_ObjectHideFlags: 0
@@ -16753,6 +16777,7 @@ GameObject:
   - component: {fileID: 34493688}
   - component: {fileID: 34493690}
   - component: {fileID: 34493689}
+  - component: {fileID: 34493691}
   m_Layer: 0
   m_Name: F02_D09_Therapy_Studio
   m_TagString: Untagged
@@ -16829,6 +16854,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 34493691}
+--- !u!41 &34493691
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 34493687}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.9500003, y: 2.3600001, z: 0.21399999}
 --- !u!1 &34661662
 GameObject:
   m_ObjectHideFlags: 0
@@ -19656,6 +19692,7 @@ GameObject:
   - component: {fileID: 40570024}
   - component: {fileID: 40570026}
   - component: {fileID: 40570025}
+  - component: {fileID: 40570027}
   m_Layer: 0
   m_Name: F02_D31_Ward_W202_Ensuite
   m_TagString: Untagged
@@ -19726,6 +19763,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 40570027}
+--- !u!41 &40570027
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 40570023}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.1800003, y: 2.3600001, z: 0.2140007}
 --- !u!1 &40784581
 GameObject:
   m_ObjectHideFlags: 0
@@ -19937,6 +19985,7 @@ GameObject:
   - component: {fileID: 41966891}
   - component: {fileID: 41966893}
   - component: {fileID: 41966892}
+  - component: {fileID: 41966894}
   m_Layer: 0
   m_Name: F01_D23_Outpatient_Treatment
   m_TagString: Untagged
@@ -20013,6 +20062,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 41966894}
+--- !u!41 &41966894
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 41966890}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.18, z: 0}
+  m_Size: {x: 1.9500008, y: 2.36, z: 0.21399999}
 --- !u!1 &42124494
 GameObject:
   m_ObjectHideFlags: 0
@@ -44252,6 +44312,7 @@ GameObject:
   - component: {fileID: 110312568}
   - component: {fileID: 110312570}
   - component: {fileID: 110312569}
+  - component: {fileID: 110312571}
   m_Layer: 0
   m_Name: F02_D21_East_Clean_Utility
   m_TagString: Untagged
@@ -44322,6 +44383,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 110312571}
+--- !u!41 &110312571
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 110312567}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.4500008, y: 2.3600001, z: 0.21399975}
 --- !u!1 &110344728
 GameObject:
   m_ObjectHideFlags: 0
@@ -47202,6 +47274,7 @@ GameObject:
   - component: {fileID: 116249032}
   - component: {fileID: 116249034}
   - component: {fileID: 116249033}
+  - component: {fileID: 116249035}
   m_Layer: 0
   m_Name: F01_D26_Lift_Lobby
   m_TagString: Untagged
@@ -47278,6 +47351,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 116249035}
+--- !u!41 &116249035
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 116249031}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.18, z: 0}
+  m_Size: {x: 1.8499999, y: 2.36, z: 0.31400013}
 --- !u!1 &116251509
 GameObject:
   m_ObjectHideFlags: 0
@@ -48538,6 +48622,7 @@ GameObject:
   - component: {fileID: 118414353}
   - component: {fileID: 118414355}
   - component: {fileID: 118414354}
+  - component: {fileID: 118414356}
   m_Layer: 0
   m_Name: F04_D05_Final_Lab_Support
   m_TagString: Untagged
@@ -48608,6 +48693,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 118414356}
+--- !u!41 &118414356
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 118414352}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.4800001, y: 2.3599997, z: 0.21400082}
 --- !u!1 &118728069
 GameObject:
   m_ObjectHideFlags: 0
@@ -51014,6 +51110,7 @@ GameObject:
   - component: {fileID: 126435330}
   - component: {fileID: 126435332}
   - component: {fileID: 126435331}
+  - component: {fileID: 126435333}
   m_Layer: 0
   m_Name: F02_D02_Riser_Access
   m_TagString: Untagged
@@ -51084,6 +51181,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 126435333}
+--- !u!41 &126435333
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 126435329}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.2500001, y: 2.3600001, z: 0.2140001}
 --- !u!1 &126587601
 GameObject:
   m_ObjectHideFlags: 0
@@ -53784,6 +53892,7 @@ GameObject:
   - component: {fileID: 132207125}
   - component: {fileID: 132207127}
   - component: {fileID: 132207126}
+  - component: {fileID: 132207128}
   m_Layer: 0
   m_Name: F03_D25_ICU_Isolation
   m_TagString: Untagged
@@ -53860,6 +53969,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 132207128}
+--- !u!41 &132207128
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 132207124}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: -0.0000009536743}
+  m_Size: {x: 1.949997, y: 2.3600006, z: 0.21399975}
 --- !u!1 &132307634
 GameObject:
   m_ObjectHideFlags: 0
@@ -58161,6 +58281,7 @@ GameObject:
   - component: {fileID: 139251703}
   - component: {fileID: 139251705}
   - component: {fileID: 139251704}
+  - component: {fileID: 139251706}
   m_Layer: 0
   m_Name: F02_D04_West_Stair
   m_TagString: Untagged
@@ -58231,6 +58352,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 139251706}
+--- !u!41 &139251706
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 139251702}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.5799999, y: 2.3600001, z: 0.3139999}
 --- !u!1 &139364530
 GameObject:
   m_ObjectHideFlags: 0
@@ -60806,6 +60938,7 @@ GameObject:
   - component: {fileID: 144804700}
   - component: {fileID: 144804702}
   - component: {fileID: 144804701}
+  - component: {fileID: 144804703}
   m_Layer: 0
   m_Name: F04_D10_Meeting_and_Review
   m_TagString: Untagged
@@ -60882,6 +61015,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 144804703}
+--- !u!41 &144804703
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 144804699}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.95, y: 2.3599997, z: 0.21399999}
 --- !u!1 &145044361
 GameObject:
   m_ObjectHideFlags: 0
@@ -76995,6 +77139,7 @@ GameObject:
   - component: {fileID: 184882325}
   - component: {fileID: 184882327}
   - component: {fileID: 184882326}
+  - component: {fileID: 184882328}
   m_Layer: 0
   m_Name: F01_D08_Public_Vestibule
   m_TagString: Untagged
@@ -77071,6 +77216,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 184882328}
+--- !u!41 &184882328
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 184882324}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.41, z: 0}
+  m_Size: {x: 3.78, y: 2.82, z: 0.37399864}
 --- !u!1 &185236657
 GameObject:
   m_ObjectHideFlags: 0
@@ -118474,6 +118630,7 @@ GameObject:
   - component: {fileID: 293652787}
   - component: {fileID: 293652789}
   - component: {fileID: 293652788}
+  - component: {fileID: 293652790}
   m_Layer: 0
   m_Name: F03_D24_ICU_02
   m_TagString: Untagged
@@ -118550,6 +118707,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 293652790}
+--- !u!41 &293652790
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 293652786}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: -0.0000009536743}
+  m_Size: {x: 1.9500008, y: 2.3600006, z: 0.21399975}
 --- !u!1 &293663672
 GameObject:
   m_ObjectHideFlags: 0
@@ -141277,6 +141445,7 @@ GameObject:
   - component: {fileID: 349300468}
   - component: {fileID: 349300470}
   - component: {fileID: 349300469}
+  - component: {fileID: 349300471}
   m_Layer: 0
   m_Name: F04_D02_Riser_Access
   m_TagString: Untagged
@@ -141347,6 +141516,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 349300471}
+--- !u!41 &349300471
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 349300467}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.2500001, y: 2.3599997, z: 0.2140001}
 --- !u!1 &349347180
 GameObject:
   m_ObjectHideFlags: 0
@@ -144439,6 +144619,7 @@ GameObject:
   - component: {fileID: 356704582}
   - component: {fileID: 356704584}
   - component: {fileID: 356704583}
+  - component: {fileID: 356704585}
   m_Layer: 0
   m_Name: F01_D14_Admissions
   m_TagString: Untagged
@@ -144515,6 +144696,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 356704585}
+--- !u!41 &356704585
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 356704581}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.18, z: 0}
+  m_Size: {x: 1.9500008, y: 2.36, z: 0.21399999}
 --- !u!1 &356846940
 GameObject:
   m_ObjectHideFlags: 0
@@ -151652,6 +151844,7 @@ GameObject:
   - component: {fileID: 377103584}
   - component: {fileID: 377103586}
   - component: {fileID: 377103585}
+  - component: {fileID: 377103587}
   m_Layer: 0
   m_Name: F02_D11_East_Day_Room
   m_TagString: Untagged
@@ -151728,6 +151921,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 377103587}
+--- !u!41 &377103587
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 377103583}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.9500008, y: 2.3600001, z: 0.21399999}
 --- !u!1 &377190609
 GameObject:
   m_ObjectHideFlags: 0
@@ -164707,6 +164911,7 @@ GameObject:
   - component: {fileID: 409423311}
   - component: {fileID: 409423313}
   - component: {fileID: 409423312}
+  - component: {fileID: 409423314}
   m_Layer: 0
   m_Name: F01_D12_Fast_Track_Assessment
   m_TagString: Untagged
@@ -164783,6 +164988,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 409423314}
+--- !u!41 &409423314
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 409423310}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.18, z: 0}
+  m_Size: {x: 1.9500008, y: 2.36, z: 0.21399999}
 --- !u!1 &409586862
 GameObject:
   m_ObjectHideFlags: 0
@@ -172424,6 +172640,7 @@ GameObject:
   - component: {fileID: 429049450}
   - component: {fileID: 429049449}
   - component: {fileID: 429049451}
+  - component: {fileID: 429049452}
   m_Layer: 0
   m_Name: F04_D23_Lift_Lobby
   m_TagString: Untagged
@@ -172462,6 +172679,7 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 429049452}
 --- !u!4 &429049450
 Transform:
   m_ObjectHideFlags: 0
@@ -172500,6 +172718,16 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.7499999, y: 2.2299995, z: 0.28}
   m_Center: {x: 0, y: 1.1563998, z: 0}
+--- !u!41 &429049452
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 429049448}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.8499999, y: 2.3599997, z: 0.31400013}
 --- !u!1 &429091307
 GameObject:
   m_ObjectHideFlags: 0
@@ -179443,6 +179671,7 @@ GameObject:
   - component: {fileID: 445852273}
   - component: {fileID: 445852275}
   - component: {fileID: 445852274}
+  - component: {fileID: 445852276}
   m_Layer: 0
   m_Name: F01_D24_Clinical_Staff_Support
   m_TagString: Untagged
@@ -179519,6 +179748,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 445852276}
+--- !u!41 &445852276
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 445852272}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.18, z: 0}
+  m_Size: {x: 1.9499989, y: 2.36, z: 0.21399999}
 --- !u!1 &445874299
 GameObject:
   m_ObjectHideFlags: 0
@@ -202907,6 +203147,7 @@ GameObject:
   - component: {fileID: 499754797}
   - component: {fileID: 499754799}
   - component: {fileID: 499754798}
+  - component: {fileID: 499754800}
   m_Layer: 0
   m_Name: F02_D14_Ward_Utility_Hub
   m_TagString: Untagged
@@ -202983,6 +203224,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 499754800}
+--- !u!41 &499754800
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 499754796}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.9500003, y: 2.3600001, z: 0.21399999}
 --- !u!1 &500095672
 GameObject:
   m_ObjectHideFlags: 0
@@ -203647,6 +203899,7 @@ GameObject:
   - component: {fileID: 500949505}
   - component: {fileID: 500949507}
   - component: {fileID: 500949506}
+  - component: {fileID: 500949508}
   m_Layer: 0
   m_Name: F02_D23_Lift_Lobby
   m_TagString: Untagged
@@ -203723,6 +203976,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 500949508}
+--- !u!41 &500949508
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 500949504}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.8499999, y: 2.3600001, z: 0.31400013}
 --- !u!1 &500953141
 GameObject:
   m_ObjectHideFlags: 0
@@ -207643,6 +207907,7 @@ GameObject:
   - component: {fileID: 513799953}
   - component: {fileID: 513799955}
   - component: {fileID: 513799954}
+  - component: {fileID: 513799956}
   m_Layer: 0
   m_Name: F01_D04_Riser_Access
   m_TagString: Untagged
@@ -207713,6 +207978,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 513799956}
+--- !u!41 &513799956
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 513799952}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.18, z: 0}
+  m_Size: {x: 1.2500001, y: 2.36, z: 0.2140001}
 --- !u!1 &513869227
 GameObject:
   m_ObjectHideFlags: 0
@@ -211670,6 +211946,7 @@ GameObject:
   - component: {fileID: 525428206}
   - component: {fileID: 525428208}
   - component: {fileID: 525428207}
+  - component: {fileID: 525428209}
   m_Layer: 0
   m_Name: F03_D06_Post_Anaesthesia_Recovery
   m_TagString: Untagged
@@ -211746,6 +212023,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 525428209}
+--- !u!41 &525428209
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 525428205}
+  m_Open: 0
+  m_Center: {x: 0.0000009536743, y: 1.1800003, z: 0}
+  m_Size: {x: 2.4499998, y: 2.3600006, z: 0.21399999}
 --- !u!1 &526484177
 GameObject:
   m_ObjectHideFlags: 0
@@ -213229,6 +213517,7 @@ GameObject:
   - component: {fileID: 530574213}
   - component: {fileID: 530574215}
   - component: {fileID: 530574214}
+  - component: {fileID: 530574216}
   m_Layer: 0
   m_Name: F01_D11_Triage
   m_TagString: Untagged
@@ -213305,6 +213594,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 530574216}
+--- !u!41 &530574216
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 530574212}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.18, z: 0}
+  m_Size: {x: 1.9500008, y: 2.36, z: 0.21399999}
 --- !u!1 &531103898
 GameObject:
   m_ObjectHideFlags: 0
@@ -215590,6 +215890,7 @@ GameObject:
   - component: {fileID: 538364967}
   - component: {fileID: 538364969}
   - component: {fileID: 538364968}
+  - component: {fileID: 538364970}
   m_Layer: 0
   m_Name: F03_D28_Hybrid_Theatre_03
   m_TagString: Untagged
@@ -215666,6 +215967,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 538364970}
+--- !u!41 &538364970
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 538364966}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.9500008, y: 2.3600006, z: 0.21399975}
 --- !u!1 &538810028
 GameObject:
   m_ObjectHideFlags: 0
@@ -218243,6 +218555,7 @@ GameObject:
   - component: {fileID: 542657199}
   - component: {fileID: 542657201}
   - component: {fileID: 542657200}
+  - component: {fileID: 542657202}
   m_Layer: 0
   m_Name: F02_D07_Rehabilitation
   m_TagString: Untagged
@@ -218319,6 +218632,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 542657202}
+--- !u!41 &542657202
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 542657198}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.9500003, y: 2.3600001, z: 0.21399999}
 --- !u!1 &542709648
 GameObject:
   m_ObjectHideFlags: 0
@@ -228918,6 +229242,7 @@ GameObject:
   - component: {fileID: 570297923}
   - component: {fileID: 570297925}
   - component: {fileID: 570297924}
+  - component: {fileID: 570297926}
   m_Layer: 0
   m_Name: F04_D03_Restricted_Concourse
   m_TagString: Untagged
@@ -229018,6 +229343,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 570297926}
+--- !u!41 &570297926
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 570297922}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.3249998, z: 0}
+  m_Size: {x: 3.1600006, y: 2.6499996, z: 0.21400118}
 --- !u!1 &570420865
 GameObject:
   m_ObjectHideFlags: 0
@@ -235025,6 +235361,7 @@ GameObject:
   - component: {fileID: 587037134}
   - component: {fileID: 587037136}
   - component: {fileID: 587037135}
+  - component: {fileID: 587037137}
   m_Layer: 0
   m_Name: F02_D27_Ward_E204
   m_TagString: Untagged
@@ -235101,6 +235438,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 587037137}
+--- !u!41 &587037137
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 587037133}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: -0.0000009536743}
+  m_Size: {x: 1.9500008, y: 2.3600001, z: 0.21399975}
 --- !u!1 &587341964
 GameObject:
   m_ObjectHideFlags: 0
@@ -238947,6 +239295,7 @@ GameObject:
   - component: {fileID: 594345863}
   - component: {fileID: 594345865}
   - component: {fileID: 594345864}
+  - component: {fileID: 594345866}
   m_Layer: 0
   m_Name: F02_D16_Ward_Administration
   m_TagString: Untagged
@@ -239023,6 +239372,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 594345866}
+--- !u!41 &594345866
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 594345862}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.9500003, y: 2.3600001, z: 0.21399999}
 --- !u!1 &594377240
 GameObject:
   m_ObjectHideFlags: 0
@@ -244784,6 +245144,7 @@ GameObject:
   - component: {fileID: 606295825}
   - component: {fileID: 606295827}
   - component: {fileID: 606295826}
+  - component: {fileID: 606295828}
   m_Layer: 0
   m_Name: F02_D20_East_Ward_Staff
   m_TagString: Untagged
@@ -244854,6 +245215,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 606295828}
+--- !u!41 &606295828
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 606295824}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.4500008, y: 2.3600001, z: 0.21399975}
 --- !u!1 &606542724
 GameObject:
   m_ObjectHideFlags: 0
@@ -254035,6 +254407,7 @@ GameObject:
   - component: {fileID: 629123792}
   - component: {fileID: 629123794}
   - component: {fileID: 629123793}
+  - component: {fileID: 629123795}
   m_Layer: 0
   m_Name: F03_D13_Anaesthesia_Support
   m_TagString: Untagged
@@ -254111,6 +254484,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 629123795}
+--- !u!41 &629123795
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 629123791}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.9500003, y: 2.3600006, z: 0.21399999}
 --- !u!1 &629226707
 GameObject:
   m_ObjectHideFlags: 0
@@ -262703,6 +263087,7 @@ GameObject:
   - component: {fileID: 648730277}
   - component: {fileID: 648730279}
   - component: {fileID: 648730278}
+  - component: {fileID: 648730280}
   m_Layer: 0
   m_Name: F03_D05_Surgical_Service
   m_TagString: Untagged
@@ -262779,6 +263164,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 648730280}
+--- !u!41 &648730280
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 648730276}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.9500008, y: 2.3600006, z: 0.21399999}
 --- !u!1 &648860200
 GameObject:
   m_ObjectHideFlags: 0
@@ -275007,6 +275403,7 @@ GameObject:
   - component: {fileID: 676023423}
   - component: {fileID: 676023425}
   - component: {fileID: 676023424}
+  - component: {fileID: 676023426}
   m_Layer: 0
   m_Name: F04_D11_Secure_Sample_Store
   m_TagString: Untagged
@@ -275083,6 +275480,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 676023426}
+--- !u!41 &676023426
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 676023422}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.9500003, y: 2.3599997, z: 0.21399999}
 --- !u!1 &676155046
 GameObject:
   m_ObjectHideFlags: 0
@@ -281747,6 +282155,7 @@ GameObject:
   - component: {fileID: 690894147}
   - component: {fileID: 690894149}
   - component: {fileID: 690894148}
+  - component: {fileID: 690894150}
   m_Layer: 0
   m_Name: F01_D09_Reception_Hall
   m_TagString: Untagged
@@ -281823,6 +282232,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 690894150}
+--- !u!41 &690894150
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 690894146}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.41, z: 0}
+  m_Size: {x: 3.78, y: 2.82, z: 0.21399975}
 --- !u!1 &690986704
 GameObject:
   m_ObjectHideFlags: 0
@@ -286906,6 +287326,7 @@ GameObject:
   - component: {fileID: 705172586}
   - component: {fileID: 705172588}
   - component: {fileID: 705172587}
+  - component: {fileID: 705172589}
   m_Layer: 0
   m_Name: F04_D08_Data_Analysis
   m_TagString: Untagged
@@ -286982,6 +287403,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 705172589}
+--- !u!41 &705172589
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 705172585}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.9500008, y: 2.3599997, z: 0.21399999}
 --- !u!1 &705260166
 GameObject:
   m_ObjectHideFlags: 0
@@ -289290,6 +289722,7 @@ GameObject:
   - component: {fileID: 711150073}
   - component: {fileID: 711150075}
   - component: {fileID: 711150074}
+  - component: {fileID: 711150076}
   m_Layer: 0
   m_Name: F01_D02_ED_Decontamination
   m_TagString: Untagged
@@ -289360,6 +289793,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 711150076}
+--- !u!41 &711150076
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 711150072}
+  m_Open: 0
+  m_Center: {x: -0.0000009536744, y: 1.18, z: 1.1368684e-13}
+  m_Size: {x: 1.5500004, y: 2.36, z: 0.21400094}
 --- !u!1 &711330590
 GameObject:
   m_ObjectHideFlags: 0
@@ -299803,6 +300247,7 @@ GameObject:
   - component: {fileID: 736407987}
   - component: {fileID: 736407989}
   - component: {fileID: 736407988}
+  - component: {fileID: 736407990}
   m_Layer: 0
   m_Name: F01_D10_West_Stair
   m_TagString: Untagged
@@ -299873,6 +300318,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 736407990}
+--- !u!41 &736407990
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 736407986}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.18, z: 0}
+  m_Size: {x: 1.5799999, y: 2.36, z: 0.3139999}
 --- !u!1 &736620708
 GameObject:
   m_ObjectHideFlags: 0
@@ -304468,6 +304924,7 @@ GameObject:
   - component: {fileID: 746620046}
   - component: {fileID: 746620048}
   - component: {fileID: 746620047}
+  - component: {fileID: 746620049}
   m_Layer: 0
   m_Name: F04_D17_Analysis_Lab
   m_TagString: Untagged
@@ -304544,6 +305001,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 746620049}
+--- !u!41 &746620049
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 746620045}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.9500008, y: 2.3599997, z: 0.21399999}
 --- !u!1 &746833567
 GameObject:
   m_ObjectHideFlags: 0
@@ -304555,6 +305023,7 @@ GameObject:
   - component: {fileID: 746833568}
   - component: {fileID: 746833570}
   - component: {fileID: 746833569}
+  - component: {fileID: 746833571}
   m_Layer: 0
   m_Name: F03_D26_Operating_Theatre_01
   m_TagString: Untagged
@@ -304631,6 +305100,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 746833571}
+--- !u!41 &746833571
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 746833567}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.9500008, y: 2.3600006, z: 0.21399975}
 --- !u!1 &746905204
 GameObject:
   m_ObjectHideFlags: 0
@@ -326510,6 +326990,7 @@ GameObject:
   - component: {fileID: 806008345}
   - component: {fileID: 806008347}
   - component: {fileID: 806008346}
+  - component: {fileID: 806008348}
   m_Layer: 0
   m_Name: F03_D01_Surgical_Soiled_Hold
   m_TagString: Untagged
@@ -326580,6 +327061,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 806008348}
+--- !u!41 &806008348
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 806008344}
+  m_Open: 0
+  m_Center: {x: -0.0000009536744, y: 1.1800003, z: 1.1368684e-13}
+  m_Size: {x: 1.5500004, y: 2.3600006, z: 0.21400094}
 --- !u!1 &806070329
 GameObject:
   m_ObjectHideFlags: 0
@@ -327155,6 +327647,7 @@ GameObject:
   - component: {fileID: 807765225}
   - component: {fileID: 807765227}
   - component: {fileID: 807765226}
+  - component: {fileID: 807765228}
   m_Layer: 0
   m_Name: F03_D07_Pre_Op_Assessment
   m_TagString: Untagged
@@ -327231,6 +327724,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 807765228}
+--- !u!41 &807765228
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 807765224}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.95, y: 2.3600006, z: 0.21399999}
 --- !u!1 &807907056
 GameObject:
   m_ObjectHideFlags: 0
@@ -327782,6 +328286,7 @@ GameObject:
   - component: {fileID: 808637700}
   - component: {fileID: 808637702}
   - component: {fileID: 808637701}
+  - component: {fileID: 808637703}
   m_Layer: 0
   m_Name: F02_D33_Ward_E204_Ensuite
   m_TagString: Untagged
@@ -327852,6 +328357,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 808637703}
+--- !u!41 &808637703
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 808637699}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.1799994, y: 2.3600001, z: 0.2140007}
 --- !u!1 &808759398
 GameObject:
   m_ObjectHideFlags: 0
@@ -328700,6 +329216,7 @@ GameObject:
   - component: {fileID: 811183503}
   - component: {fileID: 811183505}
   - component: {fileID: 811183504}
+  - component: {fileID: 811183506}
   m_Layer: 0
   m_Name: F04_D15_Research_Logistics
   m_TagString: Untagged
@@ -328776,6 +329293,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 811183506}
+--- !u!41 &811183506
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 811183502}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.9499989, y: 2.3599997, z: 0.21399999}
 --- !u!1 &811254884
 GameObject:
   m_ObjectHideFlags: 0
@@ -344111,6 +344639,7 @@ GameObject:
   - component: {fileID: 851112522}
   - component: {fileID: 851112524}
   - component: {fileID: 851112523}
+  - component: {fileID: 851112525}
   m_Layer: 0
   m_Name: F02_D12_East_Stair
   m_TagString: Untagged
@@ -344181,6 +344710,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 851112525}
+--- !u!41 &851112525
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 851112521}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.5800018, y: 2.3600001, z: 0.3139999}
 --- !u!1 &851128194
 GameObject:
   m_ObjectHideFlags: 0
@@ -375177,6 +375717,7 @@ GameObject:
   - component: {fileID: 933596883}
   - component: {fileID: 933596885}
   - component: {fileID: 933596884}
+  - component: {fileID: 933596886}
   m_Layer: 0
   m_Name: F02_D26_Ward_W203
   m_TagString: Untagged
@@ -375253,6 +375794,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 933596886}
+--- !u!41 &933596886
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 933596882}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: -0.0000009536743}
+  m_Size: {x: 1.9500008, y: 2.3600001, z: 0.21399975}
 --- !u!1 &933658916
 GameObject:
   m_ObjectHideFlags: 0
@@ -383361,6 +383913,7 @@ GameObject:
   - component: {fileID: 952928197}
   - component: {fileID: 952928196}
   - component: {fileID: 952928198}
+  - component: {fileID: 952928199}
   m_Layer: 0
   m_Name: F02_D22_Lift_Lobby
   m_TagString: Untagged
@@ -383399,6 +383952,7 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 952928199}
 --- !u!4 &952928197
 Transform:
   m_ObjectHideFlags: 0
@@ -383437,6 +383991,16 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.7499999, y: 2.23, z: 0.28}
   m_Center: {x: 0, y: 1.1564001, z: 0}
+--- !u!41 &952928199
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 952928195}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.8499999, y: 2.3600001, z: 0.31400013}
 --- !u!1 &952961755
 GameObject:
   m_ObjectHideFlags: 0
@@ -385725,6 +386289,7 @@ GameObject:
   - component: {fileID: 960096719}
   - component: {fileID: 960096721}
   - component: {fileID: 960096720}
+  - component: {fileID: 960096722}
   m_Layer: 0
   m_Name: F04_D20_Research_Operations
   m_TagString: Untagged
@@ -385801,6 +386366,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 960096722}
+--- !u!41 &960096722
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 960096718}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.9500003, y: 2.3599997, z: 0.21399999}
 --- !u!1 &960140415
 GameObject:
   m_ObjectHideFlags: 0
@@ -400753,6 +401329,7 @@ GameObject:
   - component: {fileID: 996884650}
   - component: {fileID: 996884652}
   - component: {fileID: 996884651}
+  - component: {fileID: 996884653}
   m_Layer: 0
   m_Name: F03_D27_Operating_Theatre_02
   m_TagString: Untagged
@@ -400829,6 +401406,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 996884653}
+--- !u!41 &996884653
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 996884649}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.9500008, y: 2.3600006, z: 0.21399975}
 --- !u!1 &996983957
 GameObject:
   m_ObjectHideFlags: 0
@@ -404125,6 +404713,7 @@ GameObject:
   - component: {fileID: 1007641680}
   - component: {fileID: 1007641682}
   - component: {fileID: 1007641681}
+  - component: {fileID: 1007641683}
   m_Layer: 0
   m_Name: F03_D15_Critical_Care_Support
   m_TagString: Untagged
@@ -404201,6 +404790,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 1007641683}
+--- !u!41 &1007641683
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1007641679}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.9500003, y: 2.3600006, z: 0.21399999}
 --- !u!1 &1007848195
 GameObject:
   m_ObjectHideFlags: 0
@@ -407245,6 +407845,7 @@ GameObject:
   - component: {fileID: 1015221478}
   - component: {fileID: 1015221480}
   - component: {fileID: 1015221479}
+  - component: {fileID: 1015221481}
   m_Layer: 0
   m_Name: F02_D18_West_Clean_Utility
   m_TagString: Untagged
@@ -407315,6 +407916,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 1015221481}
+--- !u!41 &1015221481
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1015221477}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.4500008, y: 2.3600001, z: 0.21399975}
 --- !u!1 &1015487893
 GameObject:
   m_ObjectHideFlags: 0
@@ -414110,6 +414722,7 @@ GameObject:
   - component: {fileID: 1033758084}
   - component: {fileID: 1033758086}
   - component: {fileID: 1033758085}
+  - component: {fileID: 1033758087}
   m_Layer: 0
   m_Name: F01_D05_Public_Accessible_WC
   m_TagString: Untagged
@@ -414180,6 +414793,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 1033758087}
+--- !u!41 &1033758087
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1033758083}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.18, z: 0}
+  m_Size: {x: 1.2700006, y: 2.36, z: 0.21400034}
 --- !u!1 &1033867307
 GameObject:
   m_ObjectHideFlags: 0
@@ -418792,6 +419416,7 @@ GameObject:
   - component: {fileID: 1041295938}
   - component: {fileID: 1041295940}
   - component: {fileID: 1041295939}
+  - component: {fileID: 1041295941}
   m_Layer: 0
   m_Name: F03_D09_Family_Consult
   m_TagString: Untagged
@@ -418868,6 +419493,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 1041295941}
+--- !u!41 &1041295941
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1041295937}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.9500008, y: 2.3600006, z: 0.21399999}
 --- !u!1 &1041351236
 GameObject:
   m_ObjectHideFlags: 0
@@ -419414,6 +420050,7 @@ GameObject:
   - component: {fileID: 1043650536}
   - component: {fileID: 1043650538}
   - component: {fileID: 1043650537}
+  - component: {fileID: 1043650539}
   m_Layer: 0
   m_Name: F01_D28_Ambulance_Vestibule
   m_TagString: Untagged
@@ -419490,6 +420127,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 1043650539}
+--- !u!41 &1043650539
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1043650535}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.41, z: 0}
+  m_Size: {x: 3.380001, y: 2.82, z: 0.37400055}
 --- !u!1 &1043931886
 GameObject:
   m_ObjectHideFlags: 0
@@ -426461,6 +427109,7 @@ GameObject:
   - component: {fileID: 1058984122}
   - component: {fileID: 1058984124}
   - component: {fileID: 1058984123}
+  - component: {fileID: 1058984125}
   m_Layer: 0
   m_Name: F04_D18_Research_Review
   m_TagString: Untagged
@@ -426537,6 +427186,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 1058984125}
+--- !u!41 &1058984125
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1058984121}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.9500003, y: 2.3599997, z: 0.21399999}
 --- !u!1 &1059361620
 GameObject:
   m_ObjectHideFlags: 0
@@ -434481,6 +435141,7 @@ GameObject:
   - component: {fileID: 1079623222}
   - component: {fileID: 1079623224}
   - component: {fileID: 1079623223}
+  - component: {fileID: 1079623225}
   m_Layer: 0
   m_Name: F01_D17_ED_Observation
   m_TagString: Untagged
@@ -434557,6 +435218,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 1079623225}
+--- !u!41 &1079623225
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1079623221}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.18, z: 0}
+  m_Size: {x: 1.9499989, y: 2.36, z: 0.21399999}
 --- !u!1 &1079685199
 GameObject:
   m_ObjectHideFlags: 0
@@ -434748,6 +435420,7 @@ GameObject:
   - component: {fileID: 1080383303}
   - component: {fileID: 1080383305}
   - component: {fileID: 1080383304}
+  - component: {fileID: 1080383306}
   m_Layer: 0
   m_Name: F03_D02_Riser_Access
   m_TagString: Untagged
@@ -434818,6 +435491,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 1080383306}
+--- !u!41 &1080383306
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1080383302}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.2500001, y: 2.3600006, z: 0.2140001}
 --- !u!1 &1080392029
 GameObject:
   m_ObjectHideFlags: 0
@@ -438590,6 +439274,7 @@ GameObject:
   - component: {fileID: 1091803344}
   - component: {fileID: 1091803346}
   - component: {fileID: 1091803345}
+  - component: {fileID: 1091803347}
   m_Layer: 0
   m_Name: F04_D25_Final_Research_Lab
   m_TagString: Untagged
@@ -438666,6 +439351,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 1091803347}
+--- !u!41 &1091803347
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1091803343}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 2.3499985, y: 2.3599997, z: 0.21400023}
 --- !u!1 &1091939432
 GameObject:
   m_ObjectHideFlags: 0
@@ -444946,6 +445642,7 @@ GameObject:
   - component: {fileID: 1107962388}
   - component: {fileID: 1107962390}
   - component: {fileID: 1107962389}
+  - component: {fileID: 1107962391}
   m_Layer: 0
   m_Name: F03_D22_Surgical_Scrub
   m_TagString: Untagged
@@ -445016,6 +445713,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 1107962391}
+--- !u!41 &1107962391
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1107962387}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.4500008, y: 2.3600006, z: 0.21400023}
 --- !u!1 &1108260562
 GameObject:
   m_ObjectHideFlags: 0
@@ -465819,6 +466527,7 @@ GameObject:
   - component: {fileID: 1157797320}
   - component: {fileID: 1157797322}
   - component: {fileID: 1157797321}
+  - component: {fileID: 1157797323}
   m_Layer: 0
   m_Name: F02_D29_Ward_E206
   m_TagString: Untagged
@@ -465895,6 +466604,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 1157797323}
+--- !u!41 &1157797323
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1157797319}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: -0.0000009536743}
+  m_Size: {x: 1.949997, y: 2.3600001, z: 0.21399975}
 --- !u!1 &1157799006
 GameObject:
   m_ObjectHideFlags: 0
@@ -470418,6 +471138,7 @@ GameObject:
   - component: {fileID: 1167063726}
   - component: {fileID: 1167063728}
   - component: {fileID: 1167063727}
+  - component: {fileID: 1167063729}
   m_Layer: 0
   m_Name: F01_D03_ED_Resuscitation
   m_TagString: Untagged
@@ -470494,6 +471215,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 1167063729}
+--- !u!41 &1167063729
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1167063725}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.18, z: 0}
+  m_Size: {x: 1.95, y: 2.36, z: 0.21400094}
 --- !u!1 &1167173178
 GameObject:
   m_ObjectHideFlags: 0
@@ -476251,6 +476983,7 @@ GameObject:
   - component: {fileID: 1180191507}
   - component: {fileID: 1180191509}
   - component: {fileID: 1180191508}
+  - component: {fileID: 1180191510}
   m_Layer: 0
   m_Name: F04_D16_Sample_Preparation
   m_TagString: Untagged
@@ -476327,6 +477060,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 1180191510}
+--- !u!41 &1180191510
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1180191506}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.9500008, y: 2.3599997, z: 0.21399999}
 --- !u!1 &1180359982
 GameObject:
   m_ObjectHideFlags: 0
@@ -477564,6 +478308,7 @@ GameObject:
   - component: {fileID: 1183716924}
   - component: {fileID: 1183716926}
   - component: {fileID: 1183716925}
+  - component: {fileID: 1183716927}
   m_Layer: 0
   m_Name: F03_D17_ICU_Observation
   m_TagString: Untagged
@@ -477634,6 +478379,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 1183716927}
+--- !u!41 &1183716927
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1183716923}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.4500008, y: 2.3600006, z: 0.21399975}
 --- !u!1 &1183854590
 GameObject:
   m_ObjectHideFlags: 0
@@ -486644,6 +487400,7 @@ GameObject:
   - component: {fileID: 1209131274}
   - component: {fileID: 1209131276}
   - component: {fileID: 1209131275}
+  - component: {fileID: 1209131277}
   m_Layer: 0
   m_Name: F03_D04_West_Stair
   m_TagString: Untagged
@@ -486714,6 +487471,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 1209131277}
+--- !u!41 &1209131277
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1209131273}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.5799999, y: 2.3600006, z: 0.3139999}
 --- !u!1 &1209478368
 GameObject:
   m_ObjectHideFlags: 0
@@ -507637,6 +508405,7 @@ GameObject:
   - component: {fileID: 1269369340}
   - component: {fileID: 1269369342}
   - component: {fileID: 1269369341}
+  - component: {fileID: 1269369343}
   m_Layer: 0
   m_Name: F01_D27_ED_Resuscitation
   m_TagString: Untagged
@@ -507713,6 +508482,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 1269369343}
+--- !u!41 &1269369343
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1269369339}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.41, z: 0}
+  m_Size: {x: 3.380001, y: 2.82, z: 0.21399975}
 --- !u!1 &1269574695
 GameObject:
   m_ObjectHideFlags: 0
@@ -522461,6 +523241,7 @@ GameObject:
   - component: {fileID: 1307038173}
   - component: {fileID: 1307038172}
   - component: {fileID: 1307038174}
+  - component: {fileID: 1307038175}
   m_Layer: 0
   m_Name: F03_D19_Lift_Lobby
   m_TagString: Untagged
@@ -522499,6 +523280,7 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 1307038175}
 --- !u!4 &1307038173
 Transform:
   m_ObjectHideFlags: 0
@@ -522537,6 +523319,16 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.7499999, y: 2.2300005, z: 0.28}
   m_Center: {x: 0, y: 1.1564003, z: 0}
+--- !u!41 &1307038175
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1307038171}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.8499999, y: 2.3600006, z: 0.31400013}
 --- !u!1 &1307053379
 GameObject:
   m_ObjectHideFlags: 0
@@ -535721,6 +536513,7 @@ GameObject:
   - component: {fileID: 1341340727}
   - component: {fileID: 1341340729}
   - component: {fileID: 1341340728}
+  - component: {fileID: 1341340730}
   m_Layer: 0
   m_Name: F03_D11_East_Stair
   m_TagString: Untagged
@@ -535791,6 +536584,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 1341340730}
+--- !u!41 &1341340730
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1341340726}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.5800018, y: 2.3600006, z: 0.3139999}
 --- !u!1 &1341467888
 GameObject:
   m_ObjectHideFlags: 0
@@ -535856,6 +536660,7 @@ GameObject:
   - component: {fileID: 1341567413}
   - component: {fileID: 1341567415}
   - component: {fileID: 1341567414}
+  - component: {fileID: 1341567416}
   m_Layer: 0
   m_Name: F03_D21_Sterile_Supply
   m_TagString: Untagged
@@ -535926,6 +536731,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 1341567416}
+--- !u!41 &1341567416
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1341567412}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.4500008, y: 2.3600006, z: 0.21400023}
 --- !u!1 &1341758561
 GameObject:
   m_ObjectHideFlags: 0
@@ -541648,6 +542464,7 @@ GameObject:
   - component: {fileID: 1357480308}
   - component: {fileID: 1357480310}
   - component: {fileID: 1357480309}
+  - component: {fileID: 1357480311}
   m_Layer: 0
   m_Name: F02_D01_West_Ward_Utility
   m_TagString: Untagged
@@ -541718,6 +542535,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 1357480311}
+--- !u!41 &1357480311
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1357480307}
+  m_Open: 0
+  m_Center: {x: -0.0000009536744, y: 1.1800003, z: 1.1368684e-13}
+  m_Size: {x: 1.5500004, y: 2.3600001, z: 0.21400094}
 --- !u!1 &1357492107
 GameObject:
   m_ObjectHideFlags: 0
@@ -542657,6 +543485,7 @@ GameObject:
   - component: {fileID: 1359441781}
   - component: {fileID: 1359441783}
   - component: {fileID: 1359441782}
+  - component: {fileID: 1359441784}
   m_Layer: 0
   m_Name: F04_D13_Restricted_Plant_Access
   m_TagString: Untagged
@@ -542733,6 +543562,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 1359441784}
+--- !u!41 &1359441784
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1359441780}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.9500008, y: 2.3599997, z: 0.21399999}
 --- !u!1 &1359544135
 GameObject:
   m_ObjectHideFlags: 0
@@ -550974,6 +551814,7 @@ GameObject:
   - component: {fileID: 1378773338}
   - component: {fileID: 1378773340}
   - component: {fileID: 1378773339}
+  - component: {fileID: 1378773341}
   m_Layer: 0
   m_Name: F02_D10_Ward_Treatment
   m_TagString: Untagged
@@ -551050,6 +551891,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 1378773341}
+--- !u!41 &1378773341
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1378773337}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.9500008, y: 2.3600001, z: 0.21399999}
 --- !u!1 &1378799970
 GameObject:
   m_ObjectHideFlags: 0
@@ -564237,6 +565089,7 @@ GameObject:
   - component: {fileID: 1410281000}
   - component: {fileID: 1410281002}
   - component: {fileID: 1410281001}
+  - component: {fileID: 1410281003}
   m_Layer: 0
   m_Name: F03_D03_ICU_Clean_Utility
   m_TagString: Untagged
@@ -564307,6 +565160,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 1410281003}
+--- !u!41 &1410281003
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1410280999}
+  m_Open: 0
+  m_Center: {x: -0.0000009536744, y: 1.1800003, z: 1.1368684e-13}
+  m_Size: {x: 1.5500004, y: 2.3600006, z: 0.21400094}
 --- !u!1 &1410302295
 GameObject:
   m_ObjectHideFlags: 0
@@ -565104,6 +565968,7 @@ GameObject:
   - component: {fileID: 1411500633}
   - component: {fileID: 1411500635}
   - component: {fileID: 1411500634}
+  - component: {fileID: 1411500636}
   m_Layer: 0
   m_Name: F02_D24_Ward_W201
   m_TagString: Untagged
@@ -565180,6 +566045,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 1411500636}
+--- !u!41 &1411500636
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1411500632}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: -0.0000009536743}
+  m_Size: {x: 1.9500008, y: 2.3600001, z: 0.21399975}
 --- !u!1 &1411580830
 GameObject:
   m_ObjectHideFlags: 0
@@ -573753,6 +574629,7 @@ GameObject:
   - component: {fileID: 1430778931}
   - component: {fileID: 1430778933}
   - component: {fileID: 1430778932}
+  - component: {fileID: 1430778934}
   m_Layer: 0
   m_Name: F03_D18_ICU_Support
   m_TagString: Untagged
@@ -573823,6 +574700,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 1430778934}
+--- !u!41 &1430778934
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1430778930}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.4500008, y: 2.3600006, z: 0.21399975}
 --- !u!1 &1431486343
 GameObject:
   m_ObjectHideFlags: 0
@@ -575466,6 +576354,7 @@ GameObject:
   - component: {fileID: 1434697374}
   - component: {fileID: 1434697376}
   - component: {fileID: 1434697375}
+  - component: {fileID: 1434697377}
   m_Layer: 0
   m_Name: F04_D12_Restricted_Workroom
   m_TagString: Untagged
@@ -575542,6 +576431,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 1434697377}
+--- !u!41 &1434697377
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1434697373}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.9500008, y: 2.3599997, z: 0.21399999}
 --- !u!1 &1434982582
 GameObject:
   m_ObjectHideFlags: 0
@@ -578503,6 +579403,7 @@ GameObject:
   - component: {fileID: 1441599340}
   - component: {fileID: 1441599342}
   - component: {fileID: 1441599341}
+  - component: {fileID: 1441599343}
   m_Layer: 0
   m_Name: F02_D32_Ward_W203_Ensuite
   m_TagString: Untagged
@@ -578573,6 +579474,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 1441599343}
+--- !u!41 &1441599343
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1441599339}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.1800003, y: 2.3600001, z: 0.2140007}
 --- !u!1 &1441603071
 GameObject:
   m_ObjectHideFlags: 0
@@ -594326,6 +595238,7 @@ GameObject:
   - component: {fileID: 1480433220}
   - component: {fileID: 1480433222}
   - component: {fileID: 1480433221}
+  - component: {fileID: 1480433223}
   m_Layer: 0
   m_Name: F01_D15_Outpatient_Consult
   m_TagString: Untagged
@@ -594402,6 +595315,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 1480433223}
+--- !u!41 &1480433223
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1480433219}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.18, z: 0}
+  m_Size: {x: 1.9500008, y: 2.36, z: 0.21399999}
 --- !u!1 &1480531863
 GameObject:
   m_ObjectHideFlags: 0
@@ -595248,6 +596172,7 @@ GameObject:
   - component: {fileID: 1481807339}
   - component: {fileID: 1481807341}
   - component: {fileID: 1481807340}
+  - component: {fileID: 1481807342}
   m_Layer: 0
   m_Name: F04_D07_Facilities_Control
   m_TagString: Untagged
@@ -595324,6 +596249,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 1481807342}
+--- !u!41 &1481807342
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1481807338}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.9500008, y: 2.3599997, z: 0.21399999}
 --- !u!1 &1481961010
 GameObject:
   m_ObjectHideFlags: 0
@@ -597634,6 +598570,7 @@ GameObject:
   - component: {fileID: 1487415330}
   - component: {fileID: 1487415332}
   - component: {fileID: 1487415331}
+  - component: {fileID: 1487415333}
   m_Layer: 0
   m_Name: F03_D20_Lift_Lobby
   m_TagString: Untagged
@@ -597710,6 +598647,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 1487415333}
+--- !u!41 &1487415333
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1487415329}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.8499999, y: 2.3600006, z: 0.31400013}
 --- !u!1 &1487905035
 GameObject:
   m_ObjectHideFlags: 0
@@ -604482,6 +605430,7 @@ GameObject:
   - component: {fileID: 1503393632}
   - component: {fileID: 1503393634}
   - component: {fileID: 1503393633}
+  - component: {fileID: 1503393635}
   m_Layer: 0
   m_Name: F04_D24_Lift_Lobby
   m_TagString: Untagged
@@ -604558,6 +605507,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 1503393635}
+--- !u!41 &1503393635
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1503393631}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.8499999, y: 2.3599997, z: 0.31400013}
 --- !u!1 &1503633686
 GameObject:
   m_ObjectHideFlags: 0
@@ -611885,6 +612845,7 @@ GameObject:
   - component: {fileID: 1518827123}
   - component: {fileID: 1518827125}
   - component: {fileID: 1518827124}
+  - component: {fileID: 1518827126}
   m_Layer: 0
   m_Name: F02_D34_Ward_E205_Ensuite
   m_TagString: Untagged
@@ -611955,6 +612916,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 1518827126}
+--- !u!41 &1518827126
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1518827122}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.1800003, y: 2.3600001, z: 0.2140007}
 --- !u!1 &1519121555
 GameObject:
   m_ObjectHideFlags: 0
@@ -623232,6 +624204,7 @@ GameObject:
   - component: {fileID: 1554851561}
   - component: {fileID: 1554851563}
   - component: {fileID: 1554851562}
+  - component: {fileID: 1554851564}
   m_Layer: 0
   m_Name: F04_D06_West_Stair
   m_TagString: Untagged
@@ -623302,6 +624275,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 1554851564}
+--- !u!41 &1554851564
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1554851560}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.5799999, y: 2.3599997, z: 0.3139999}
 --- !u!1 &1554884642
 GameObject:
   m_ObjectHideFlags: 0
@@ -636281,6 +637265,7 @@ GameObject:
   - component: {fileID: 1583533155}
   - component: {fileID: 1583533154}
   - component: {fileID: 1583533156}
+  - component: {fileID: 1583533157}
   m_Layer: 0
   m_Name: F01_D25_Lift_Lobby
   m_TagString: Untagged
@@ -636319,6 +637304,7 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 1583533157}
 --- !u!4 &1583533155
 Transform:
   m_ObjectHideFlags: 0
@@ -636357,6 +637343,16 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.7499999, y: 2.23, z: 0.28}
   m_Center: {x: 0, y: 1.1564, z: 0}
+--- !u!41 &1583533157
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1583533153}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.18, z: 0}
+  m_Size: {x: 1.8499999, y: 2.36, z: 0.31400013}
 --- !u!1 &1583794614
 GameObject:
   m_ObjectHideFlags: 0
@@ -638182,6 +639178,7 @@ GameObject:
   - component: {fileID: 1588279965}
   - component: {fileID: 1588279967}
   - component: {fileID: 1588279966}
+  - component: {fileID: 1588279968}
   m_Layer: 0
   m_Name: F01_D16_East_Stair
   m_TagString: Untagged
@@ -638252,6 +639249,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 1588279968}
+--- !u!41 &1588279968
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1588279964}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.18, z: 0}
+  m_Size: {x: 1.5800018, y: 2.36, z: 0.3139999}
 --- !u!1 &1588529807
 GameObject:
   m_ObjectHideFlags: 0
@@ -642624,6 +643632,7 @@ GameObject:
   - component: {fileID: 1597605530}
   - component: {fileID: 1597605532}
   - component: {fileID: 1597605531}
+  - component: {fileID: 1597605533}
   m_Layer: 0
   m_Name: F04_D22_Restricted_Anteroom
   m_TagString: Untagged
@@ -642700,6 +643709,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 1597605533}
+--- !u!41 &1597605533
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1597605529}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.9500008, y: 2.3599997, z: 0.21399999}
 --- !u!1 &1597912575
 GameObject:
   m_ObjectHideFlags: 0
@@ -667890,6 +668910,7 @@ GameObject:
   - component: {fileID: 1656175093}
   - component: {fileID: 1656175095}
   - component: {fileID: 1656175094}
+  - component: {fileID: 1656175096}
   m_Layer: 0
   m_Name: F04_D09_Research_Offices
   m_TagString: Untagged
@@ -667966,6 +668987,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 1656175096}
+--- !u!41 &1656175096
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1656175092}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.9500003, y: 2.3599997, z: 0.21399999}
 --- !u!1 &1656328567
 GameObject:
   m_ObjectHideFlags: 0
@@ -673555,6 +674587,7 @@ GameObject:
   - component: {fileID: 1673449087}
   - component: {fileID: 1673449089}
   - component: {fileID: 1673449088}
+  - component: {fileID: 1673449090}
   m_Layer: 0
   m_Name: F02_D30_Ward_W201_Ensuite
   m_TagString: Untagged
@@ -673625,6 +674658,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 1673449090}
+--- !u!41 &1673449090
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1673449086}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.1800003, y: 2.3600001, z: 0.2140007}
 --- !u!1 &1673624085
 GameObject:
   m_ObjectHideFlags: 0
@@ -679271,6 +680315,7 @@ GameObject:
   - component: {fileID: 1689370744}
   - component: {fileID: 1689370746}
   - component: {fileID: 1689370745}
+  - component: {fileID: 1689370747}
   m_Layer: 0
   m_Name: F04_D21_Controlled_Records
   m_TagString: Untagged
@@ -679347,6 +680392,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 1689370747}
+--- !u!41 &1689370747
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1689370743}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.9500008, y: 2.3599997, z: 0.21399999}
 --- !u!1 &1689387080
 GameObject:
   m_ObjectHideFlags: 0
@@ -683338,6 +684394,7 @@ GameObject:
   - component: {fileID: 1699632678}
   - component: {fileID: 1699632680}
   - component: {fileID: 1699632679}
+  - component: {fileID: 1699632681}
   m_Layer: 0
   m_Name: F04_D01_Research_Waste_Hold
   m_TagString: Untagged
@@ -683408,6 +684465,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 1699632681}
+--- !u!41 &1699632681
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1699632677}
+  m_Open: 0
+  m_Center: {x: -0.0000009536744, y: 1.1800003, z: 1.1368684e-13}
+  m_Size: {x: 1.5500004, y: 2.3599997, z: 0.21400094}
 --- !u!1 &1699803493
 GameObject:
   m_ObjectHideFlags: 0
@@ -686781,6 +687849,7 @@ GameObject:
   - component: {fileID: 1707169885}
   - component: {fileID: 1707169887}
   - component: {fileID: 1707169886}
+  - component: {fileID: 1707169888}
   m_Layer: 0
   m_Name: F01_D06_Outpatient_Support
   m_TagString: Untagged
@@ -686851,6 +687920,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 1707169888}
+--- !u!41 &1707169888
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1707169884}
+  m_Open: 0
+  m_Center: {x: -0.0000009536744, y: 1.18, z: 1.1368684e-13}
+  m_Size: {x: 1.5500004, y: 2.36, z: 0.21400094}
 --- !u!1 &1707499326
 GameObject:
   m_ObjectHideFlags: 0
@@ -691071,6 +692151,7 @@ GameObject:
   - component: {fileID: 1717082445}
   - component: {fileID: 1717082447}
   - component: {fileID: 1717082446}
+  - component: {fileID: 1717082448}
   m_Layer: 0
   m_Name: F02_D25_Ward_W202
   m_TagString: Untagged
@@ -691147,6 +692228,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 1717082448}
+--- !u!41 &1717082448
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1717082444}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: -0.0000009536743}
+  m_Size: {x: 1.9500008, y: 2.3600001, z: 0.21399975}
 --- !u!1 &1717110809
 GameObject:
   m_ObjectHideFlags: 0
@@ -691450,6 +692542,7 @@ GameObject:
   - component: {fileID: 1717638815}
   - component: {fileID: 1717638817}
   - component: {fileID: 1717638816}
+  - component: {fileID: 1717638818}
   m_Layer: 0
   m_Name: F03_D08_Clinical_Transfer
   m_TagString: Untagged
@@ -691526,6 +692619,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 1717638818}
+--- !u!41 &1717638818
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1717638814}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.9500003, y: 2.3600006, z: 0.21399999}
 --- !u!1 &1718300434
 GameObject:
   m_ObjectHideFlags: 0
@@ -698021,6 +699125,7 @@ GameObject:
   - component: {fileID: 1732499014}
   - component: {fileID: 1732499016}
   - component: {fileID: 1732499015}
+  - component: {fileID: 1732499017}
   m_Layer: 0
   m_Name: F02_D08_Patient_Lounge
   m_TagString: Untagged
@@ -698097,6 +699202,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 1732499017}
+--- !u!41 &1732499017
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1732499013}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.95, y: 2.3600001, z: 0.21399999}
 --- !u!1 &1732508315
 GameObject:
   m_ObjectHideFlags: 0
@@ -715390,6 +716506,7 @@ GameObject:
   - component: {fileID: 1777266755}
   - component: {fileID: 1777266757}
   - component: {fileID: 1777266756}
+  - component: {fileID: 1777266758}
   m_Layer: 0
   m_Name: F01_D21_Diagnostic_Support
   m_TagString: Untagged
@@ -715466,6 +716583,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 1777266758}
+--- !u!41 &1777266758
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1777266754}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.18, z: 0}
+  m_Size: {x: 1.9500003, y: 2.36, z: 0.21399999}
 --- !u!1 &1777297931
 GameObject:
   m_ObjectHideFlags: 0
@@ -716761,6 +717889,7 @@ GameObject:
   - component: {fileID: 1780738412}
   - component: {fileID: 1780738414}
   - component: {fileID: 1780738413}
+  - component: {fileID: 1780738415}
   m_Layer: 0
   m_Name: F02_D03_East_Ward_Utility
   m_TagString: Untagged
@@ -716831,6 +717960,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 1780738415}
+--- !u!41 &1780738415
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1780738411}
+  m_Open: 0
+  m_Center: {x: -0.0000009536744, y: 1.1800003, z: 1.1368684e-13}
+  m_Size: {x: 1.5500004, y: 2.3600001, z: 0.21400094}
 --- !u!1 &1780856828
 GameObject:
   m_ObjectHideFlags: 0
@@ -717026,6 +718166,7 @@ GameObject:
   - component: {fileID: 1781368742}
   - component: {fileID: 1781368744}
   - component: {fileID: 1781368743}
+  - component: {fileID: 1781368745}
   m_Layer: 0
   m_Name: F01_D19_Emergency_Imaging
   m_TagString: Untagged
@@ -717102,6 +718243,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 1781368745}
+--- !u!41 &1781368745
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1781368741}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.18, z: 0}
+  m_Size: {x: 1.9500003, y: 2.36, z: 0.21399999}
 --- !u!1 &1781436829
 GameObject:
   m_ObjectHideFlags: 0
@@ -717764,6 +718916,7 @@ GameObject:
   - component: {fileID: 1782906568}
   - component: {fileID: 1782906570}
   - component: {fileID: 1782906569}
+  - component: {fileID: 1782906571}
   m_Layer: 0
   m_Name: F01_D18_ED_Resuscitation
   m_TagString: Untagged
@@ -717840,6 +718993,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 1782906571}
+--- !u!41 &1782906571
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1782906567}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.18, z: 0}
+  m_Size: {x: 2.4500008, y: 2.36, z: 0.21399999}
 --- !u!1 &1783046174
 GameObject:
   m_ObjectHideFlags: 0
@@ -726874,6 +728038,7 @@ GameObject:
   - component: {fileID: 1806044604}
   - component: {fileID: 1806044606}
   - component: {fileID: 1806044605}
+  - component: {fileID: 1806044607}
   m_Layer: 0
   m_Name: F01_D07_East_Stair
   m_TagString: Untagged
@@ -726944,6 +728109,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 1806044607}
+--- !u!41 &1806044607
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1806044603}
+  m_Open: 0
+  m_Center: {x: 0.0000002384186, y: 1.18, z: -2.842171e-14}
+  m_Size: {x: 1.5799999, y: 2.36, z: 0.3740008}
 --- !u!1 &1806261353
 GameObject:
   m_ObjectHideFlags: 0
@@ -737711,6 +738887,7 @@ GameObject:
   - component: {fileID: 1833905093}
   - component: {fileID: 1833905095}
   - component: {fileID: 1833905094}
+  - component: {fileID: 1833905096}
   m_Layer: 0
   m_Name: F04_D04_Restricted_Utility
   m_TagString: Untagged
@@ -737781,6 +738958,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 1833905096}
+--- !u!41 &1833905096
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1833905092}
+  m_Open: 0
+  m_Center: {x: -0.0000009536744, y: 1.1800003, z: 1.1368684e-13}
+  m_Size: {x: 1.5500004, y: 2.3599997, z: 0.21400094}
 --- !u!1 &1834126165
 GameObject:
   m_ObjectHideFlags: 0
@@ -760286,6 +761474,7 @@ GameObject:
   - component: {fileID: 1888468388}
   - component: {fileID: 1888468390}
   - component: {fileID: 1888468389}
+  - component: {fileID: 1888468391}
   m_Layer: 0
   m_Name: F03_D23_ICU_01
   m_TagString: Untagged
@@ -760362,6 +761551,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 1888468391}
+--- !u!41 &1888468391
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1888468387}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: -0.0000009536743}
+  m_Size: {x: 1.9500008, y: 2.3600006, z: 0.21399975}
 --- !u!1 &1889100244
 GameObject:
   m_ObjectHideFlags: 0
@@ -764918,6 +766118,7 @@ GameObject:
   - component: {fileID: 1900334694}
   - component: {fileID: 1900334696}
   - component: {fileID: 1900334695}
+  - component: {fileID: 1900334697}
   m_Layer: 0
   m_Name: F02_D05_West_Day_Room
   m_TagString: Untagged
@@ -764994,6 +766195,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 1900334697}
+--- !u!41 &1900334697
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1900334693}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.9500008, y: 2.3600001, z: 0.21399999}
 --- !u!1 &1900562253
 GameObject:
   m_ObjectHideFlags: 0
@@ -767716,6 +768928,7 @@ GameObject:
   - component: {fileID: 1909145668}
   - component: {fileID: 1909145670}
   - component: {fileID: 1909145669}
+  - component: {fileID: 1909145671}
   m_Layer: 0
   m_Name: F03_D29_ICU_Isolation_Ensuite
   m_TagString: Untagged
@@ -767786,6 +768999,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 1909145671}
+--- !u!41 &1909145671
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1909145667}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.1800003, y: 2.3600006, z: 0.2140007}
 --- !u!1 &1909337351
 GameObject:
   m_ObjectHideFlags: 0
@@ -808693,6 +809917,7 @@ GameObject:
   - component: {fileID: 2010382522}
   - component: {fileID: 2010382524}
   - component: {fileID: 2010382523}
+  - component: {fileID: 2010382525}
   m_Layer: 0
   m_Name: F02_D35_Ward_E206_Ensuite
   m_TagString: Untagged
@@ -808763,6 +809988,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 2010382525}
+--- !u!41 &2010382525
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2010382521}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.1800003, y: 2.3600001, z: 0.2140007}
 --- !u!1 &2010469224
 GameObject:
   m_ObjectHideFlags: 0
@@ -810486,6 +811722,7 @@ GameObject:
   - component: {fileID: 2013270219}
   - component: {fileID: 2013270221}
   - component: {fileID: 2013270220}
+  - component: {fileID: 2013270222}
   m_Layer: 0
   m_Name: F01_D01_West_Stair
   m_TagString: Untagged
@@ -810556,6 +811793,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 2013270222}
+--- !u!41 &2013270222
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2013270218}
+  m_Open: 0
+  m_Center: {x: 0.0000002384186, y: 1.18, z: -2.842171e-14}
+  m_Size: {x: 1.5799999, y: 2.36, z: 0.3740008}
 --- !u!1 &2013610565
 GameObject:
   m_ObjectHideFlags: 0
@@ -811382,6 +812630,7 @@ GameObject:
   - component: {fileID: 2015976540}
   - component: {fileID: 2015976542}
   - component: {fileID: 2015976541}
+  - component: {fileID: 2015976543}
   m_Layer: 0
   m_Name: F02_D28_Ward_E205
   m_TagString: Untagged
@@ -811458,6 +812707,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 2015976543}
+--- !u!41 &2015976543
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2015976539}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: -0.0000009536743}
+  m_Size: {x: 1.9500008, y: 2.3600001, z: 0.21399975}
 --- !u!1 &2016516367
 GameObject:
   m_ObjectHideFlags: 0
@@ -820578,6 +821838,7 @@ GameObject:
   - component: {fileID: 2038092862}
   - component: {fileID: 2038092864}
   - component: {fileID: 2038092863}
+  - component: {fileID: 2038092865}
   m_Layer: 0
   m_Name: F03_D10_ICU_Step_Down
   m_TagString: Untagged
@@ -820654,6 +821915,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 2038092865}
+--- !u!41 &2038092865
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2038092861}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.9500008, y: 2.3600006, z: 0.21399999}
 --- !u!1 &2038115293
 GameObject:
   m_ObjectHideFlags: 0
@@ -821212,6 +822484,7 @@ GameObject:
   - component: {fileID: 2039162917}
   - component: {fileID: 2039162919}
   - component: {fileID: 2039162918}
+  - component: {fileID: 2039162920}
   m_Layer: 0
   m_Name: F04_D14_East_Stair
   m_TagString: Untagged
@@ -821282,6 +822555,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 2039162920}
+--- !u!41 &2039162920
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2039162916}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.5800018, y: 2.3599997, z: 0.3139999}
 --- !u!1 &2039550154
 GameObject:
   m_ObjectHideFlags: 0
@@ -852571,6 +853855,7 @@ GameObject:
   - component: {fileID: 2114595527}
   - component: {fileID: 2114595529}
   - component: {fileID: 2114595528}
+  - component: {fileID: 2114595530}
   m_Layer: 0
   m_Name: F02_D19_West_Ward_Staff
   m_TagString: Untagged
@@ -852641,6 +853926,17 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 2114595530}
+--- !u!41 &2114595530
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2114595526}
+  m_Open: 0
+  m_Center: {x: 0, y: 1.1800003, z: 0}
+  m_Size: {x: 1.4500008, y: 2.3600001, z: 0.21399975}
 --- !u!1 &2114905639
 GameObject:
   m_ObjectHideFlags: 0
@@ -859489,6 +860785,7 @@ MonoBehaviour:
   diagnosticLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  portal: {fileID: 0}
 --- !u!4 &2130240448
 Transform:
   m_ObjectHideFlags: 0

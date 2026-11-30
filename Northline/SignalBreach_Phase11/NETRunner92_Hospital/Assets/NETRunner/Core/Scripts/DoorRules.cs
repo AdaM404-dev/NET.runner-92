@@ -70,6 +70,17 @@ namespace NetRunner.Core
         }
 
         /// <summary>
+        /// Whether the camera may see through the doorway, so its occlusion
+        /// portal must be open (#99): from the moment the door is asked to
+        /// open, before a leaf has moved, until every leaf is shut again. A
+        /// shut door hides the room behind it like a wall.
+        /// </summary>
+        public static bool SeesThrough(bool requested, float progress)
+        {
+            return requested || progress > 0f;
+        }
+
+        /// <summary>
         /// Whether a player standing at (x, y, z) in the door's frame is in its
         /// doorway, for an opening <paramref name="width"/> metres wide.
         /// </summary>

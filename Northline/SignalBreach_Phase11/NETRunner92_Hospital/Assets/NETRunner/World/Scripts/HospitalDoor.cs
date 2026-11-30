@@ -11,7 +11,9 @@ namespace NetRunner.World
     /// closing on the player. A locked door prompts "Zárva" and does not
     /// move. Each leaf eases between the closed and open pose stored in
     /// <see cref="Panel"/>. Lift doors move only for the lift. What it says,
-    /// when it moves and how fast is Core's <see cref="DoorRules"/>.
+    /// when it moves and how fast is Core's <see cref="DoorRules"/>. Its
+    /// occlusion portal, when it has one, is closed while the door is shut,
+    /// so the cameras do not draw the room behind it (#99).
     /// </summary>
     public sealed class HospitalDoor : MonoBehaviour, IInteractable
     {
@@ -67,6 +69,9 @@ namespace NetRunner.World
         [Tooltip("Layers whose door colliders the diagnostic route may open.")]
         [SerializeField] private LayerMask diagnosticLayers = Physics.DefaultRaycastLayers;
 
+        [Tooltip("Hides the room behind the doorway while the door is shut (#99); none on glass and lift cabin doors.")]
+        [SerializeField] private OcclusionPortal portal;
+
         private float amount;
         private bool requested;
         private FirstPersonController actor;
@@ -86,6 +91,11 @@ namespace NetRunner.World
         /// <inheritdoc/>
         public (GameAction? Action, string Text) Prompt => DoorRules.Prompt(offline, liftOnly, locked, requested);
 
+        private void Awake()
+        {
+            ShowThrough();
+        }
+
         private void Update()
         {
             if (liftOnly)
@@ -95,7 +105,7 @@ namespace NetRunner.World
 
             if (amount > 0f && !requested && actor && Obstructed(actor))
             {
-                requested = true;
+                Request(true);
             }
 
             Advance(Time.deltaTime);
@@ -121,7 +131,7 @@ namespace NetRunner.World
                 return;
             }
 
-            door.requested = true;
+            door.Request(true);
             if (immediate)
             {
                 door.Advance(1f);
@@ -140,6 +150,16 @@ namespace NetRunner.World
             Pose();
         }
 
+        /// <summary>
+        /// Gives the door the occlusion portal in its doorway, which it opens
+        /// and closes with its leaves; the scene builder calls it.
+        /// </summary>
+        public void UsePortal(OcclusionPortal doorway)
+        {
+            portal = doorway;
+            ShowThrough();
+        }
+
         /// <summary>Whether <paramref name="player"/> stands in the doorway, where the door never closes.</summary>
         public bool Obstructed(FirstPersonController player)
         {
@@ -156,7 +176,7 @@ namespace NetRunner.World
             }
 
             actor = player;
-            requested = !requested;
+            Request(!requested);
         }
 
         public bool SaveOpen => !liftOnly && (requested || amount > 0);
@@ -170,9 +190,14 @@ namespace NetRunner.World
             requested = true;
             amount = 1;
             Pose();
+            ShowThrough();
         }
 
-        public void SetLiftOpen(bool open) => requested = open && !offline;
+        /// <summary>The lift opens or shuts this door; an offline door stays shut.</summary>
+        public void SetLiftOpen(bool open)
+        {
+            Request(open && !offline);
+        }
 
         /// <summary>
         /// Locks or unlocks the door. Locking does not close it; a locked door
@@ -213,6 +238,28 @@ namespace NetRunner.World
 
             amount = next;
             Pose();
+            ShowThrough();
+        }
+
+        private void Request(bool open)
+        {
+            requested = open;
+            ShowThrough();
+        }
+
+        // Only on a change: the portal's state is native, and most doors stay shut.
+        private void ShowThrough()
+        {
+            if (!portal)
+            {
+                return;
+            }
+
+            bool seen = DoorRules.SeesThrough(requested, amount);
+            if (portal.open != seen)
+            {
+                portal.open = seen;
+            }
         }
 
         private void Pose()
