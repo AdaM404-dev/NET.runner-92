@@ -51,6 +51,12 @@ to 7–12 W. Details under Results.
 limit: screen-space reflections cost about a fifth of the power on Medium
 and showed on no floor, so the player camera now draws them on High only.
 
+2026-11-30: occlusion portals in the 108 doorways (#99): a shut door now
+hides the room behind it. On the laptop the gain is at the South
+checkpoint, the slowest view (+31% on Low), where the shut entrance doors
+now hide the ground floor. The indoor views were already well culled.
+Details under Results.
+
 ## What the scene contains
 
 Counted in `Assets/NETRunner92/Scenes/Hospital_Exploration.unity` on
@@ -235,6 +241,54 @@ Notes:
      look. Ambient occlusion was already off on Medium.
 
 ## Results
+
+### Occlusion portals in the doorways, Samuel's laptop (2026-11-30, [#99](https://github.com/AdaM404-dev/NET.runner-92/issues/99))
+
+The doors move, so the occlusion bake had left every doorway as a hole, and
+the cameras drew the rooms behind shut doors. Each of the 108 doorways now
+has an occlusion portal. It is closed while its door is shut and opens the
+moment the door is asked to open ([[systems/doors-and-interaction]]).
+
+**Setup.** RTX 4050 laptop, Linux, Vulkan, the view benchmark with no
+limit. "Before" is the same code with the scene as it was. Both are
+release builds, run back to back with before and after alternating per
+level. The game ran at **2560×1440 in a window** on the external monitor,
+not at the 1920×1080 fullscreen of earlier laptop rounds. These numbers
+compare with each other, not with the tables below. The release player
+reports no draw call count (−1).
+
+| View | Triangles | Low | Medium | High |
+| --- | --- | --- | --- | --- |
+| South checkpoint | 0.97 → 0.54 M | +31.0% (277 → 363 FPS) | +12.1% | +7.6% |
+| Reception | 0.25 → 0.24 M | −0.1% | −0.1% | +1.1% |
+| Ward | 0.26 → 0.25 M | −3.2% | −1.3% | −0.8% |
+| Surgery | 0.16 → 0.16 M | −0.8% | −1.3% | −1.3% |
+| Research | 0.05 → 0.01 M | +4.3% | +5.3% | +3.0% |
+
+- **The gain is outdoors, not where #99 expected it.** From the South
+  checkpoint the camera looked through the entrance doorways into the
+  ground floor. The shut doors now hide it, so the slowest view draws 44%
+  fewer triangles. The four indoor views look along corridors. The bake
+  already hid what lies behind their side doors, so they change by a few
+  thousand triangles, and their FPS changes are within the noise (−3% to
+  +1%). Rooms beside a route or the K-7s' paths may gain more; the route
+  benchmark was not run.
+- **Occlusion culling as a whole** (the same build with
+  `-net92-without occlusion-culling`, Low) now cuts the triangles from
+  2.61 to 0.54 M at the South checkpoint, and from 0.75 to 0.01 M in
+  Research.
+- **A bug the first run caught.** In the first "after" run the research
+  barrier was missing from the Research view, and the corridor behind it
+  showed through. Its six shut leaves stand 12–26 cm behind the frame's
+  centre, so from the Research side they were behind their own closed
+  portal. Door leaves are now never occlusion-culled
+  (`allowOcclusionWhenDynamic` off, 181 leaves). A PlayMode test that
+  failed on the first version keeps it so. The numbers above are from
+  the fixed build. The first run's South checkpoint gain was the same
+  (+35%, +14%, +9%).
+- **Screenshots** (Medium, the five views): 0.01–0.09% of the pixels differ
+  by more than 10%: rain, dust and the barrier's outline. No room or door
+  is missing.
 
 ### Smearing while turning, Samuel's laptop (2026-11-29)
 

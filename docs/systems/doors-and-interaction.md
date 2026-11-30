@@ -58,6 +58,25 @@ patrols` in `Hospital_Exploration.unity`. Moving leaves and their
   `Open` report the state, so the doors "know if they are open".
   `IsPosedShut()` says whether every leaf stands at its closed pose (1 mm,
   0.1°); all doors start shut on scene load, and a test checks it.
+- **Occlusion portals** (#99, in the Phase 11 game since 2026-11-30): the
+  doors move, so the baked occlusion data has a hole in every doorway. Each
+  of the 108 door roots under `Doors` therefore carries an
+  `OcclusionPortal` the size of its frame, and the bake treats a closed
+  portal like a wall: the room behind a shut door is not drawn.
+  `HospitalDoor` opens its portal the moment the door is asked to open,
+  before a leaf moves, and closes it only once every leaf is shut again
+  (`DoorRules.SeesThrough`). That covers E, the lift, the diagnostic route
+  and a restored save. A door with a see-through leaf gets no portal, since
+  its room shows through the glass. Today there is none. The leaves of a
+  door with a portal are never occlusion-culled (`allowOcclusionWhenDynamic`
+  off): a shut leaf stands a little off the frame's centre, so from one side
+  it is behind its own closed portal. The research barrier's leaves are 12–26 cm
+  behind, and the first benchmark showed the barrier missing, with the
+  corridor behind it showing through. The portals are
+  added by `World/Editor/HospitalDoorPortals.cs`: by
+  `HospitalSystemsBuilder` in a new scene, or by its `Apply` (menu
+  **NET.runner-92 → Occlusion portals in the doorways**), which adds them
+  to the saved scene and bakes the occlusion data again.
 - **Locks:** `SetLocked(true)` makes a door prompt "Locked" and ignore E
   (and the diagnostics' path-opening). Locking does not close an open
   door. No door is locked in the scene today; hacking will unlock doors.
@@ -123,6 +142,13 @@ Since #44, on test-built objects or in the scene:
 | `HospitalLiftTests` (3, in the scene) | refuses floors not reached; opens at its own floor; after the stairs reach L2, travels there and opens |
 | `StairAccessTests` (4) | L2 at the west exit, L3 only from the east exit after L2, nothing elsewhere or in the air |
 | `ReceptionSecurityTerminalTests` (6) | opens and takes the keyboard, rejects a wrong route, the signature unlocks the CCTV and closes it, values wrap |
+
+In the Phase 11 game, `World/Tests/PlayMode/DoorPortalTests` (#99, 7, in
+the scene): all 108 doors have a portal unless a leaf is see-through; all
+start closed; no closed portal can hide its own door's leaves; E opens
+the portal before a leaf moves; a closing door keeps
+it open until its leaves are shut; a door restored open from a save and a
+west lift landing opened by the lift open it.
 
 The rules have EditMode tests in `Core/Tests/EditMode/` (`DoorRulesTests`,
 `LiftCarTests`, `StairRulesTests`, `SignalPuzzleTests`). The 95 hospital
