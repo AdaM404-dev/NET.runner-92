@@ -14,7 +14,8 @@ namespace NetRunner.World.Tests
     /// wall; its portal opens the moment the door is asked to open, before a
     /// leaf moves, so no room pops in, and closes only once the leaves are
     /// shut again. A door with a see-through leaf has none, because the room
-    /// behind it shows through the glass.
+    /// behind it shows through the glass. A closed portal must not hide its
+    /// own door: shut leaves stand a little behind it from one side.
     /// </summary>
     public sealed class DoorPortalTests
     {
@@ -63,6 +64,16 @@ namespace NetRunner.World.Tests
 
             Assert.That(doors.Any(door => PortalOf(door)), Is.True, "No door has a portal.");
             Assert.That(open, Is.Empty, "Shut doors whose portal is open");
+        }
+
+        [Test]
+        public void AClosedPortalNeverHidesTheLeavesOfItsOwnDoor()
+        {
+            string[] culled = doors.Where(door => PortalOf(door))
+                .SelectMany(door => door.GetComponentsInChildren<MeshRenderer>(true))
+                .Where(leaf => leaf.allowOcclusionWhenDynamic).Select(leaf => leaf.name).ToArray();
+
+            Assert.That(culled, Is.Empty, "Leaves that a closed portal could hide");
         }
 
         [Test]

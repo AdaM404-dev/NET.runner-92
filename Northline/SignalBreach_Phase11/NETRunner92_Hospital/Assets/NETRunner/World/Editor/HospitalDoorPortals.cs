@@ -15,7 +15,9 @@ namespace NetRunner.World.Editor
     /// is a doorway-sized box in the bake that <see cref="HospitalDoor"/>
     /// closes while the door is shut, so the room behind it is not drawn. A
     /// door with a see-through leaf gets none: the room behind it can be
-    /// seen through the glass. <see cref="HospitalSystemsBuilder"/> adds the
+    /// seen through the glass. The leaves themselves are never culled, or a
+    /// closed portal would hide the door it stands in.
+    /// <see cref="HospitalSystemsBuilder"/> adds the
     /// portals to a new scene; <see cref="Apply"/> brings the saved scene in
     /// line without rebuilding it and its lighting bake.
     /// </summary>
@@ -28,14 +30,25 @@ namespace NetRunner.World.Editor
 
         /// <summary>
         /// Gives <paramref name="door"/> a closed portal the size of its
-        /// <paramref name="frame"/>, unless a leaf is see-through. Returns
-        /// whether it has one.
+        /// <paramref name="frame"/>, unless a leaf is see-through, and keeps
+        /// its leaves out of occlusion culling. Returns whether it has a portal.
         /// </summary>
         public static bool Add(HospitalDoor door, Bounds frame)
         {
-            if (door.GetComponentsInChildren<MeshRenderer>(true).Any(HospitalOcclusion.IsSeenThrough))
+            MeshRenderer[] leaves = door.GetComponentsInChildren<MeshRenderer>(true);
+            if (leaves.Any(HospitalOcclusion.IsSeenThrough))
             {
                 return false;
+            }
+
+            // A shut leaf stands a little off the frame's centre, so from one side it
+            // is behind the closed portal: the portal would hide the door itself, and
+            // the room behind, seen through other openings, would show through it
+            // (the research barrier's leaves are 12-26 cm behind). Leaves are always
+            // drawn when on screen; walls still hide everything else.
+            foreach (MeshRenderer leaf in leaves)
+            {
+                leaf.allowOcclusionWhenDynamic = false;
             }
 
             Transform root = door.transform;
