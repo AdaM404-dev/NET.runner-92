@@ -239,6 +239,24 @@ Notes:
      Medium they changed nothing visible.
    - Fog stays: its saving is close to the noise, and it is the hospital's
      look. Ambient occlusion was already off on Medium.
+   - Merged 2026-11-29 (PR #90).
+8. **Next, after alpha test 9 (research, 2026-11-29; comment on #36).**
+   Techniques similar games use, checked against our measurements (GPU
+   bound, processor 1.3–3.6 ms, the South checkpoint slowest, doors
+   dynamic, Windows on Direct3D 11). Each is a proposed decision issue:
+   - #99 occlusion portals in the doorways, so shut doors hide the rooms
+     behind them;
+   - #98 Mesh LOD (Unity 6.2+) for the exterior, South checkpoint first;
+   - #97 Windows on Direct3D 12, for STP instead of software scaling;
+   - #96 hitches: shader warm-up (PSO tracing) and per-frame allocations,
+     only if alpha test 9 shows them;
+   - #100 unused HDRP features off in the three quality assets (build
+     size, not FPS).
+   - Not proposed: cheaper fog (already Low quality, 0.25 budget, Gaussian
+     denoising; its cost is near the noise), the GPU Resident Drawer and
+     GPU occlusion culling of item 3 (they save processor time, which is
+     not the limit), mipmap streaming (video memory is not short), light
+     priority systems (only 23 real-time lamps are left).
 
 ## Results
 
