@@ -119,6 +119,18 @@ Use **NET.runner-92 › Main Menu › Build Windows player** in the editor to
 build `../Builds/Phase_11_Frame_Pacing/NETRunner92_Hospital.exe`. Run the
 executable with the rest of its build folder beside it.
 
+**Direct3D 12 comparison (#97 step 1).** **NET.runner-92 › Main Menu ›
+Build Windows player (Direct3D 11 and 12 comparison)** builds the same
+release game into `../Builds/Phase_11_Direct3D12/`. It starts on Direct3D
+11 like the normal build, and on Direct3D 12 with `-force-d3d12`. There HDRP
+has hardware dynamic resolution, so Low and Medium upscale with STP instead
+of plain software scaling, as on Linux. The project itself stays on
+Direct3D 11 only. Put `tools/run-api-comparison.bat` next to that build's
+exe and double-click it. It runs the view benchmark on Low (with
+pictures), Low at 30 FPS and Medium, and the smearing check on Low, each
+on both APIs (about 12 minutes), and collects everything in an
+`api-comparison` folder for #97.
+
 Press **F4** in the menu or hospital to toggle the performance panel. It
 shows the CPU, GPU, RAM, graphics memory capacity, rendering API, quality,
 resolution, render scale and live frame statistics. CPU and GPU timings are
