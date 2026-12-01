@@ -71,6 +71,12 @@ Linux run after the move, see the work log in [`agent.md`](../../agent.md).
   `source bin/_unity.sh && run_unity occlusion -quit -executeMethod
   NetRunner.World.Editor.HospitalOcclusion.Bake`.
   **Build Hospital Exploration Scene** bakes it last.
+  In the Phase 11 game (since 2026-11-30, #99) each of the 108 doorways
+  also has an occlusion portal that its door closes while it is shut, so
+  a shut door hides the room behind it
+  ([[systems/doors-and-interaction]]). The portals must be in the scene
+  when the data is baked; `HospitalDoorPortals.Apply` adds them and bakes
+  again (about 30 s on Samuel's laptop).
 - **Layers:** 8 `Near-detail geometry` (culled by the player camera past
   `detailCullDistance`, 34 m by default), 9 `First-person viewmodel` (LATCH-07; hidden from CCTV cameras).
   The names were set by #31; the warehouse's `Player`/`World` names are
