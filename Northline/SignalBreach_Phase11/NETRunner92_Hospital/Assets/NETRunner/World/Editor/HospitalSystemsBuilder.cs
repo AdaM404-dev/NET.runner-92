@@ -75,7 +75,7 @@ namespace NetRunner.World.Editor
             Transform systems = SceneParts.Node(HospitalHierarchy.Systems);
             Dictionary<string, MeshRenderer> geometry = model.GetComponentsInChildren<MeshRenderer>().ToDictionary(r => r.name);
             Dictionary<string, Collider> colliders = collision.GetComponentsInChildren<Collider>().ToDictionary(c => c.name);
-            HospitalDoor[] westLift = AddDoors(SceneParts.Node("Doors", systems), geometry, colliders, out int count);
+            HospitalDoor[] westLift = AddDoors(SceneParts.Node(HospitalHierarchy.Doors, systems), geometry, colliders, out int count);
             if (!player.GetComponent<HospitalInteraction>())
             {
                 player.gameObject.AddComponent<HospitalInteraction>();
@@ -126,6 +126,7 @@ namespace NetRunner.World.Editor
 
                 HospitalDoor door = root.gameObject.AddComponent<HospitalDoor>();
                 door.Configure(panels, width, isHinged, isLift, isLift && at.x > 0);
+                HospitalDoorPortals.Add(door, bounds);
                 BoxCollider aim = root.gameObject.AddComponent<BoxCollider>();
                 aim.isTrigger = true;
                 aim.center = new Vector3(0, bounds.size.y * AimCentre, 0);

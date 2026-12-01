@@ -75,7 +75,11 @@ namespace NetRunner.World.Editor
             Debug.Log($"NET92 OCCLUSION | {occluders} occluders | {occludeesOnly} see-through occludees | {dynamic} dynamic renderers");
         }
 
-        private static bool IsSeenThrough(Renderer renderer)
+        /// <summary>
+        /// Whether <paramref name="renderer"/> can be seen through (glass,
+        /// cut-out grilles): it may be hidden but must not hide what is behind it.
+        /// </summary>
+        internal static bool IsSeenThrough(Renderer renderer)
         {
             foreach (Material material in renderer.sharedMaterials)
             {

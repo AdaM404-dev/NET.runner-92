@@ -51,6 +51,21 @@ to 7–12 W. Details under Results.
 limit: screen-space reflections cost about a fifth of the power on Medium
 and showed on no floor, so the player camera now draws them on High only.
 
+2026-11-30: occlusion portals in the 108 doorways (#99): a shut door now
+hides the room behind it. On the laptop the gain is at the South
+checkpoint, the slowest view (+31% on Low), where the shut entrance doors
+now hide the ground floor. The indoor views were already well culled.
+Details under Results.
+
+2026-11-30: #97 step 1, a Windows build that can run on **Direct3D 12**.
+On Direct3D 11 HDRP has no hardware dynamic resolution, so the Windows
+players get plain software scaling on Low and Medium instead of STP. The
+comparison build (Phase 11 `HospitalWindowsBuilds.MainMenuWithDirect3D12`,
+see [[architecture/tooling]]) carries both APIs. `tools/run-api-comparison.bat`
+measures the same views on each, with pictures and the smearing check.
+Waiting for a run on the test machine; Samuel decides step 2 (switching
+Windows to Direct3D 12) on #97 after that.
+
 2026-11-30: #96 step 1, measuring **hitches**. The route benchmark now
 starts from the release build and reports long frames and garbage
 collections, and `run-benchmarks.bat` runs it as its eighth run. On the
@@ -240,8 +255,74 @@ Notes:
      Medium they changed nothing visible.
    - Fog stays: its saving is close to the noise, and it is the hospital's
      look. Ambient occlusion was already off on Medium.
+   - Merged 2026-11-29 (PR #90).
+8. **Next, after alpha test 9 (research, 2026-11-29; comment on #36).**
+   Techniques similar games use, checked against our measurements (GPU
+   bound, processor 1.3–3.6 ms, the South checkpoint slowest, doors
+   dynamic, Windows on Direct3D 11). Each is a proposed decision issue:
+   - #99 occlusion portals in the doorways, so shut doors hide the rooms
+     behind them;
+   - #98 Mesh LOD (Unity 6.2+) for the exterior, South checkpoint first;
+   - #97 Windows on Direct3D 12, for STP instead of software scaling;
+   - #96 hitches: shader warm-up (PSO tracing) and per-frame allocations,
+     only if alpha test 9 shows them;
+   - #100 unused HDRP features off in the three quality assets (build
+     size, not FPS).
+   - Not proposed: cheaper fog (already Low quality, 0.25 budget, Gaussian
+     denoising; its cost is near the noise), the GPU Resident Drawer and
+     GPU occlusion culling of item 3 (they save processor time, which is
+     not the limit), mipmap streaming (video memory is not short), light
+     priority systems (only 23 real-time lamps are left).
 
 ## Results
+
+### Occlusion portals in the doorways, Samuel's laptop (2026-11-30, [#99](https://github.com/AdaM404-dev/NET.runner-92/issues/99))
+
+The doors move, so the occlusion bake had left every doorway as a hole, and
+the cameras drew the rooms behind shut doors. Each of the 108 doorways now
+has an occlusion portal. It is closed while its door is shut and opens the
+moment the door is asked to open ([[systems/doors-and-interaction]]).
+
+**Setup.** RTX 4050 laptop, Linux, Vulkan, the view benchmark with no
+limit. "Before" is the same code with the scene as it was. Both are
+release builds, run back to back with before and after alternating per
+level. The game ran at **2560×1440 in a window** on the external monitor,
+not at the 1920×1080 fullscreen of earlier laptop rounds. These numbers
+compare with each other, not with the tables below. The release player
+reports no draw call count (−1).
+
+| View | Triangles | Low | Medium | High |
+| --- | --- | --- | --- | --- |
+| South checkpoint | 0.97 → 0.54 M | +31.0% (277 → 363 FPS) | +12.1% | +7.6% |
+| Reception | 0.25 → 0.24 M | −0.1% | −0.1% | +1.1% |
+| Ward | 0.26 → 0.25 M | −3.2% | −1.3% | −0.8% |
+| Surgery | 0.16 → 0.16 M | −0.8% | −1.3% | −1.3% |
+| Research | 0.05 → 0.01 M | +4.3% | +5.3% | +3.0% |
+
+- **The gain is outdoors, not where #99 expected it.** From the South
+  checkpoint the camera looked through the entrance doorways into the
+  ground floor. The shut doors now hide it, so the slowest view draws 44%
+  fewer triangles. The four indoor views look along corridors. The bake
+  already hid what lies behind their side doors, so they change by a few
+  thousand triangles, and their FPS changes are within the noise (−3% to
+  +1%). Rooms beside a route or the K-7s' paths may gain more; the route
+  benchmark was not run.
+- **Occlusion culling as a whole** (the same build with
+  `-net92-without occlusion-culling`, Low) now cuts the triangles from
+  2.61 to 0.54 M at the South checkpoint, and from 0.75 to 0.01 M in
+  Research.
+- **A bug the first run caught.** In the first "after" run the research
+  barrier was missing from the Research view, and the corridor behind it
+  showed through. Its six shut leaves stand 12–26 cm behind the frame's
+  centre, so from the Research side they were behind their own closed
+  portal. Door leaves are now never occlusion-culled
+  (`allowOcclusionWhenDynamic` off, 181 leaves). A PlayMode test that
+  failed on the first version keeps it so. The numbers above are from
+  the fixed build. The first run's South checkpoint gain was the same
+  (+35%, +14%, +9%).
+- **Screenshots** (Medium, the five views): 0.01–0.09% of the pixels differ
+  by more than 10%: rain, dust and the barrier's outline. No room or door
+  is missing.
 
 ### Hitches on the route, Samuel's laptop (2026-11-30, [#96](https://github.com/AdaM404-dev/NET.runner-92/issues/96))
 

@@ -119,6 +119,18 @@ Use **NET.runner-92 › Main Menu › Build Windows player** in the editor to
 build `../Builds/Phase_11_Frame_Pacing/NETRunner92_Hospital.exe`. Run the
 executable with the rest of its build folder beside it.
 
+**Direct3D 12 comparison (#97 step 1).** **NET.runner-92 › Main Menu ›
+Build Windows player (Direct3D 11 and 12 comparison)** builds the same
+release game into `../Builds/Phase_11_Direct3D12/`. It starts on Direct3D
+11 like the normal build, and on Direct3D 12 with `-force-d3d12`. There HDRP
+has hardware dynamic resolution, so Low and Medium upscale with STP instead
+of plain software scaling, as on Linux. The project itself stays on
+Direct3D 11 only. Put `tools/run-api-comparison.bat` next to that build's
+exe and double-click it. It runs the view benchmark on Low (with
+pictures), Low at 30 FPS and Medium, and the smearing check on Low, each
+on both APIs (about 12 minutes), and collects everything in an
+`api-comparison` folder for #97.
+
 Press **F4** in the menu or hospital to toggle the performance panel. It
 shows the CPU, GPU, RAM, graphics memory capacity, rendering API, quality,
 resolution, render scale and live frame statistics. CPU and GPU timings are
@@ -159,6 +171,13 @@ for the implementation, test setup and results in Hungarian.
 The hospital scene uses baked occlusion culling, following [#36](https://github.com/AdaM404-dev/NET.runner-92/issues/36).
 Walls and floors can hide geometry behind them. Glass can be hidden but
 does not hide other objects. Doors, the lift and the K-7s remain dynamic.
+Each of the 108 doorways has an occlusion portal (#99): while its door is
+shut the portal is closed and hides the room behind it like a wall; it
+opens the moment the door is asked to open, before a leaf moves
+(`Core/Scripts/DoorRules.cs`, `SeesThrough`). **NET.runner-92 › Occlusion
+portals in the doorways** (`World/Editor/HospitalDoorPortals.cs`) adds
+them to the saved scene and bakes again; a full scene build adds them
+before its bake.
 The built-in Umbra module lets player builds use the baked data.
 The hospital player camera also skips HDRP's decal pass because the scene
 has no decal projectors.

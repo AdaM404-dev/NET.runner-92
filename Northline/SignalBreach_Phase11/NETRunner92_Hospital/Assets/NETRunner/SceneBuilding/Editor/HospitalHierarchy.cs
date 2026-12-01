@@ -19,6 +19,9 @@ namespace NetRunner.SceneBuilding.Editor
         /// <summary>Doors, stairs, the lift, residual power, the K-7s, LATCH-07's relay and the CCTV.</summary>
         public const string Systems = "Hospital systems — circulation and patrols";
 
+        /// <summary>The hospital's doors under <see cref="Systems"/>.</summary>
+        public const string Doors = "Doors";
+
         /// <summary>The imported hospital under <see cref="ImportedEnvironment"/> and <see cref="Collision"/>.</summary>
         public const string Hospital = "Hospital";
 
