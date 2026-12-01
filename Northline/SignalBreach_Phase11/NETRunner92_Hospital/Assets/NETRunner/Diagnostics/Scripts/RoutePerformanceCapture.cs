@@ -6,9 +6,11 @@ using System.Linq;
 using NetRunner.Atmosphere;
 using NetRunner.Core;
 using NetRunner.Enemy;
+using NetRunner.Menu;
 using NetRunner.Player;
 using NetRunner.World;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace NetRunner.Diagnostics
 {
@@ -22,14 +24,20 @@ namespace NetRunner.Diagnostics
     /// example the walker got stuck). The K-7s keep patrolling but ignore the
     /// walker, so the run measures the walk, not combat: a shot-down player
     /// would reload the scene and end the run (Samuel, 2026-11-26, V-15).
-    /// See docs/systems/performance.md.
+    /// Started in the release build, which opens on the menu, it loads the
+    /// hospital itself, as the view benchmark does (#96). For hitches it also
+    /// writes each segment's longest frame, its frames over the 30 FPS
+    /// target, the garbage collections that finished and how much the
+    /// managed heap rose per frame, and per frame whether a collection
+    /// finished in it. See docs/systems/performance.md.
     /// </summary>
     public sealed class RoutePerformanceCapture : MonoBehaviour
     {
         /// <summary>One measured frame.</summary>
         private readonly struct Frame
         {
-            public Frame(string segment, float seconds, Vector3 position, float milliseconds, double gpu, double main)
+            public Frame(string segment, float seconds, Vector3 position, float milliseconds, double gpu, double main,
+                long heapRise, bool collected)
             {
                 Segment = segment;
                 Seconds = seconds;
@@ -37,6 +45,8 @@ namespace NetRunner.Diagnostics
                 Milliseconds = milliseconds;
                 GpuMilliseconds = gpu;
                 MainMilliseconds = main;
+                HeapRise = heapRise;
+                Collected = collected;
             }
 
             public string Segment { get; }
@@ -50,6 +60,10 @@ namespace NetRunner.Diagnostics
             public double GpuMilliseconds { get; }
 
             public double MainMilliseconds { get; }
+
+            public long HeapRise { get; }
+
+            public bool Collected { get; }
         }
 
         /// <summary>One sample of the ambience mix and the listener's output.</summary>
@@ -85,6 +99,13 @@ namespace NetRunner.Diagnostics
         private const int FailedExitCode = 2;
         private const int Uncapped = -1;
         private const int Legs = 3;
+        private const int NewestGeneration = 0;
+        private const float BytesPerKilobyte = 1024f;
+
+        // Room for a walk of several minutes at a few hundred FPS, so the list
+        // never grows during the run: growing it would allocate and could
+        // itself cause the collections this benchmark looks for.
+        private const int FrameCapacity = 150000;
 
         // The most one frame counts towards a leg's walking time: a stall of the
         // whole computer (a screensaver, disk work) is not taken for the walker
@@ -116,7 +137,7 @@ namespace NetRunner.Diagnostics
 
         private static readonly Vector3 SouthGate = new Vector3(0f, .04f, -36.45f);
 
-        private readonly List<Frame> frames = new List<Frame>(40000);
+        private readonly List<Frame> frames = new List<Frame>(FrameCapacity);
         private readonly List<MixSample> mix = new List<MixSample>(600);
         private readonly List<string> checks = new List<string>();
         private readonly FrameTiming[] timings = new FrameTiming[1];
@@ -130,11 +151,28 @@ namespace NetRunner.Diagnostics
         private bool failed;
         private float travelled;
         private string output;
+        private long heap;
+        private int collections;
 
         private IEnumerator Start()
         {
             output = LaunchArguments.ValueAfter(Environment.GetCommandLineArgs(), OutputOption) ?? Application.persistentDataPath;
             Directory.CreateDirectory(output);
+            if (SceneManager.GetActiveScene().name != HospitalRun.HospitalScene)
+            {
+                if (!Application.CanStreamedLevelBeLoaded(HospitalRun.HospitalScene))
+                {
+                    Check(false, $"Scene '{HospitalRun.HospitalScene}' is in the build.");
+                    Finish();
+                    yield break;
+                }
+
+                yield return SceneManager.LoadSceneAsync(HospitalRun.HospitalScene, LoadSceneMode.Single);
+            }
+
+            // PreferencesRuntime applies the scene's quality and pacing on its first frame.
+            yield return null;
+            yield return null;
             player = FindAnyObjectByType<FirstPersonController>();
             atmosphere = FindAnyObjectByType<HospitalAtmosphere>();
             rain = GameObject.Find(RainSource)?.GetComponent<AudioSource>();
@@ -159,6 +197,8 @@ namespace NetRunner.Diagnostics
             yield return new WaitForSecondsRealtime(WarmUp);
             yield return null;
             started = Time.realtimeSinceStartup;
+            heap = GC.GetTotalMemory(false);
+            collections = GC.CollectionCount(NewestGeneration);
 
             yield return Travel("South forecourt", new[] { P(0, -23.0f) });
             yield return Travel("Public intake", new[] { P(0, -19f), P(0, -16f), P(0, -12f) });
@@ -210,7 +250,9 @@ namespace NetRunner.Diagnostics
             {
                 // The game pauses in the background; an unattended walk must not.
                 Application.runInBackground = true;
-                new GameObject("Transient moving-route QA").AddComponent<RoutePerformanceCapture>();
+                var host = new GameObject("Transient moving-route QA");
+                DontDestroyOnLoad(host);
+                host.AddComponent<RoutePerformanceCapture>();
             }
         }
 
@@ -277,8 +319,13 @@ namespace NetRunner.Diagnostics
             float elapsed = Time.realtimeSinceStartup - started;
             FrameTimingManager.CaptureFrameTimings();
             bool isValid = FrameTimingManager.GetLatestTimings(1, timings) > 0;
+            long nowHeap = GC.GetTotalMemory(false);
+            int nowCollections = GC.CollectionCount(NewestGeneration);
             frames.Add(new Frame(segment, elapsed, position, dt * MillisecondsPerSecond,
-                isValid ? timings[0].gpuFrameTime : 0d, isValid ? timings[0].cpuMainThreadFrameTime : 0d));
+                isValid ? timings[0].gpuFrameTime : 0d, isValid ? timings[0].cpuMainThreadFrameTime : 0d,
+                FrameHitches.Rise(heap, nowHeap), nowCollections > collections));
+            heap = nowHeap;
+            collections = nowCollections;
             if (elapsed < audioAt)
             {
                 return;
@@ -309,7 +356,8 @@ namespace NetRunner.Diagnostics
             var results = new List<string>
             {
                 $"{SystemInfo.graphicsDeviceName}; {SystemInfo.graphicsDeviceType}; {Screen.width}x{Screen.height}",
-                "Segment;Frames;Seconds;AvgFPS;P95FrameMs;P99FrameMs;P95GpuMs;P95MainMs;FramesOver16.67Ms",
+                "Segment;Frames;Seconds;AvgFPS;P95FrameMs;P99FrameMs;P95GpuMs;P95MainMs;FramesOver16.67Ms;"
+                    + "MaxFrameMs;FramesOver33.3Ms;GcCollections;HeapRiseKBPerFrame",
             };
             foreach (IGrouping<string, Frame> group in frames.GroupBy(f => f.Segment).Prepend(frames.GroupBy(_ => "Full route").FirstOrDefault()))
             {
@@ -324,8 +372,8 @@ namespace NetRunner.Diagnostics
             File.WriteAllLines(Path.Combine(output, "route_performance.csv"), results);
             File.WriteAllLines(Path.Combine(output, "route_frames.csv"),
                 frames.Select(x => FormattableString.Invariant(
-                    $"{x.Segment};{x.Seconds:F4};{x.Position.x:F3};{x.Position.y:F3};{x.Position.z:F3};{x.Milliseconds:F3};{x.GpuMilliseconds:F3};{x.MainMilliseconds:F3}"))
-                    .Prepend("Segment;Seconds;X;Y;Z;FrameMs;GpuMs;MainMs"));
+                    $"{x.Segment};{x.Seconds:F4};{x.Position.x:F3};{x.Position.y:F3};{x.Position.z:F3};{x.Milliseconds:F3};{x.GpuMilliseconds:F3};{x.MainMilliseconds:F3};{x.HeapRise / BytesPerKilobyte:F2};{(x.Collected ? 1 : 0)}"))
+                    .Prepend("Segment;Seconds;X;Y;Z;FrameMs;GpuMs;MainMs;HeapRiseKB;Gc"));
             File.WriteAllLines(Path.Combine(output, "route_audio.csv"),
                 mix.Select(x => FormattableString.Invariant($"{x.Seconds:F3};{x.Blend:F4};{x.Rain:F4};{x.Ventilation:F4};{x.Rms:F6};{x.Peak:F6}"))
                     .Prepend("Seconds;InteriorBlend;RainGain;VentilationGain;Rms;Peak"));
@@ -342,9 +390,11 @@ namespace NetRunner.Diagnostics
         private static string SegmentLine(IGrouping<string, Frame> group)
         {
             double seconds = group.Sum(x => x.Milliseconds) / 1000d;
-            IEnumerable<double> times = group.Select(x => (double)x.Milliseconds);
-            return FormattableString.Invariant(
+            double[] times = group.Select(x => (double)x.Milliseconds).ToArray();
+            string existing = FormattableString.Invariant(
                 $"{group.Key};{group.Count()};{seconds:F2};{group.Count() / seconds:F1};{SampleStatistics.Percentile(times, Percentile95):F2};{SampleStatistics.Percentile(times, Percentile99):F2};{SampleStatistics.Percentile(group.Select(x => x.GpuMilliseconds).Where(v => v > 0), Percentile95):F2};{SampleStatistics.Percentile(group.Select(x => x.MainMilliseconds).Where(v => v > 0), Percentile95):F2};{group.Count(x => x.Milliseconds > SixtyFpsFrame)}");
+            return existing + FormattableString.Invariant(
+                $";{times.Max():F2};{FrameHitches.Over(times, FrameHitches.ThirtyFpsFrameMs)};{group.Count(x => x.Collected)};{FrameHitches.KilobytesPerFrame(group.Select(x => x.HeapRise)):F2}");
         }
     }
 }

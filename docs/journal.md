@@ -4,6 +4,43 @@ Newest entry first. One entry per session: what was built, what was learned,
 what was confusing. The authoritative record of changes is the work log in
 `agent.md`; this is the human-readable story.
 
+## 2026-11-30 — Three optimizations without new art: portals, Direct3D 12, hitches
+
+- Samuel accepted a plan for the three next steps from the research that
+  need no art: occlusion portals in the doorways (#99), a Direct3D 12
+  comparison build (#97 step 1) and measuring hitches (#96 step 1). Each
+  got its own branch and pull request (#102, #103, #104). All three are in
+  review.
+- Portals: each of the 108 doorways has an `OcclusionPortal`, closed while
+  its door is shut. The gain came where nobody expected it: at the outdoor
+  South checkpoint, where the shut entrance doors now hide the ground floor
+  (0.97 → 0.54 M triangles, Low +31%). The four indoor views barely moved.
+  The laptop ran at 2560×1440 in a window, so these runs compare only with
+  each other.
+- Learned: a closed portal also hides its own door's leaves when they stand
+  outside the portal's box. The research barrier's leaves sit 12–26 cm
+  behind the doorway, and the barrier vanished in the first benchmark. The
+  screenshots caught it; the numbers alone looked like a plain gain. Door
+  leaves are now never occlusion-culled.
+- Learned: a script can only open or close a portal. Its size is set in
+  the editor (through `SerializedObject`), and it must exist when the
+  occlusion bake runs.
+- Direct3D 12: one Windows player carries both APIs, and `-force-d3d12`
+  picks 12. It builds on Linux. The build log names only "dx11", because
+  Direct3D 11 and 12 share compiled shaders. Whether it really runs on 12
+  shows only on the test machine, whose CSVs name the API.
+- Hitches: the route benchmark now runs from the release build (it loads the
+  hospital itself) and writes the longest frame, the frames over 33.3 ms
+  and the garbage collections. On the laptop no frame went over even
+  16.7 ms. Each collection costs one 5.7–7.6 ms frame, and the first
+  arrival on L4 costs about a second of slower processor frames, which fits
+  shaders being prepared on first sight (not confirmed).
+- Confusing: the benchmark script empties its output folder when it starts,
+  so the first portal run's files were gone after the re-run. Its numbers
+  survived only because they had been printed.
+- Still open: Samuel walks through doors (V-18), the test machine runs both
+  batch files (V-19), and those numbers decide step 2 of #96 and #97.
+
 ## 2026-11-29 — Round 5, smearing, and what to try next
 
 - Merged PRs #90–#95: screen-space reflections only on High (round 5:
