@@ -159,6 +159,13 @@ for the implementation, test setup and results in Hungarian.
 The hospital scene uses baked occlusion culling, following [#36](https://github.com/AdaM404-dev/NET.runner-92/issues/36).
 Walls and floors can hide geometry behind them. Glass can be hidden but
 does not hide other objects. Doors, the lift and the K-7s remain dynamic.
+Each of the 108 doorways has an occlusion portal (#99): while its door is
+shut the portal is closed and hides the room behind it like a wall; it
+opens the moment the door is asked to open, before a leaf moves
+(`Core/Scripts/DoorRules.cs`, `SeesThrough`). **NET.runner-92 › Occlusion
+portals in the doorways** (`World/Editor/HospitalDoorPortals.cs`) adds
+them to the saved scene and bakes again; a full scene build adds them
+before its bake.
 The built-in Umbra module lets player builds use the baked data.
 The hospital player camera also skips HDRP's decal pass because the scene
 has no decal projectors.

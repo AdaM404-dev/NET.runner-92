@@ -7,6 +7,8 @@ namespace NetRunner.Core.Tests
     /// docs/systems/doors-and-interaction.md: swing doors open in 1/1.9 s,
     /// sliding doors in 1/1.55 s; the doorway reaches 0.28 m beyond the
     /// opening, 0.5 m up and down, and 1.32 m (swing) or 0.43 m (slide) deep.
+    /// A doorway is seen through (its occlusion portal open, #99) from the
+    /// moment the door is asked to open until its leaves are shut again.
     /// The prompts are the Phase 11 HUD's Hungarian wording; the HUD shows
     /// the key bound to the prompt's action, and no key when it has none.
     /// </summary>
@@ -91,6 +93,31 @@ namespace NetRunner.Core.Tests
         {
             Assert.That(DoorRules.InDoorway(0f, .49f, 0f, Width, true), Is.True);
             Assert.That(DoorRules.InDoorway(0f, -.51f, 0f, Width, true), Is.False);
+        }
+
+        [Test]
+        public void AShutDoorThatNobodyOpensHidesTheRoomBehindIt()
+        {
+            Assert.That(DoorRules.SeesThrough(false, 0f), Is.False);
+        }
+
+        [Test]
+        public void TheDoorwayCanBeSeenThroughAsSoonAsTheDoorIsAskedToOpenBeforeALeafMoves()
+        {
+            Assert.That(DoorRules.SeesThrough(true, 0f), Is.True);
+        }
+
+        [Test]
+        public void AnOpenDoorCanBeSeenThrough()
+        {
+            Assert.That(DoorRules.SeesThrough(true, 1f), Is.True);
+        }
+
+        [Test]
+        public void AClosingDoorCanBeSeenThroughUntilItsLeavesAreShut()
+        {
+            Assert.That(DoorRules.SeesThrough(false, .3f), Is.True);
+            Assert.That(DoorRules.SeesThrough(false, .001f), Is.True);
         }
     }
 }
