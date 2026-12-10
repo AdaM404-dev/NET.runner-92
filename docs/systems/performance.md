@@ -79,7 +79,9 @@ ms (alpha test 8: 38.7–59.1 FPS, 26.5 ms). Medium is up 35–57%, mostly
 because screen-space reflections left it. The route on Low has no hitch:
 the longest frame is 27.3 ms, and none is over 33.3 ms (#96). Direct3D 12
 is 30–41% slower on the UHD 630 but much sharper, because only it has STP.
-Low still stays under 33.3 ms on it (#97). Details under Results.
+Low still stays under 33.3 ms on it (#97). Samuel decided the same day:
+Windows stays on Direct3D 11, and #96 and #97 are closed with nothing to
+change. Details under Results.
 
 ## What the scene contains
 
@@ -280,8 +282,9 @@ Notes:
      too (South checkpoint +21% on Low). #96 found no hitch, so by its own
      rule there is nothing to fix. #97: Direct3D 12 is sharper but 30–41%
      slower, so step 2's condition ("at least as fast and sharper") is not
-     met. Samuel decides both on their issues; #98 and #100 are still
-     proposed.
+     met. Samuel decided (2026-12-10): Windows stays on Direct3D 11, and
+     hitches need no fix; #96 and #97 are closed as not planned. #98 and
+     #100 are still proposed.
    - Not proposed: cheaper fog (already Low quality, 0.25 budget, Gaussian
      denoising; its cost is near the noise), the GPU Resident Drawer and
      GPU occlusion culling of item 3 (they save processor time, which is
@@ -354,7 +357,7 @@ frames, 185 s of walking, all 12 route checks passed.
 - **What it means for #96:** by its own rule ("if nothing shows up, this
   issue is closed as not needed") there is nothing to fix on Direct3D 11.
   The route was not run on Direct3D 12, where #96 expects more first-use
-  stutter.
+  stutter. Closed as not needed (Samuel, 2026-12-10).
 
 **Direct3D 11 against 12 (#97):** `run-api-comparison.bat`, the same
 player on each API, back to back.
@@ -398,7 +401,9 @@ player on each API, back to back.
   pair were looked at.
 - **What it means for #97 step 2:** its condition is "at least as fast on
   the UHD 630 and looks sharper". Sharper, yes; as fast, no. By that rule
-  Windows stays on Direct3D 11. Samuel decides on #97.
+  Windows stays on Direct3D 11, and Samuel decided so (2026-12-10); #97
+  is closed. The comparison build and `run-api-comparison.bat` stay for
+  later measurements.
 
 **Not reported yet:** the walk through doors (V-18), the preset that
 Restore defaults picks, and whether the game stays running after Exit

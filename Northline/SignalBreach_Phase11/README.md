@@ -129,7 +129,10 @@ Direct3D 11 only. Put `tools/run-api-comparison.bat` next to that build's
 exe and double-click it. It runs the view benchmark on Low (with
 pictures), Low at 30 FPS and Medium, and the smearing check on Low, each
 on both APIs (about 12 minutes), and collects everything in an
-`api-comparison` folder for #97.
+`api-comparison` folder for #97. Alpha test 9 measured it (2026-12-10): on
+the UHD 630 Direct3D 12 is 30–41% slower and much sharper, so Windows
+stays on Direct3D 11 (Samuel's decision). The build stays for later
+comparisons.
 
 Press **F4** in the menu or hospital to toggle the performance panel. It
 shows the CPU, GPU, RAM, graphics memory capacity, rendering API, quality,
