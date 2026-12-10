@@ -73,6 +73,14 @@ laptop there are no hitches (longest frame 11.6 ms). Each collection costs
 a 6–8 ms frame, and the first arrival on L4 costs about a second of 6–12 ms
 frames on the processor. Details under Results.
 
+2026-12-10: alpha test 9 on the test machine (run by 2026-12-02). On
+Direct3D 11, Low averages 46.9–64.6 FPS and its slowest P95 frame is 21.9
+ms (alpha test 8: 38.7–59.1 FPS, 26.5 ms). Medium is up 35–57%, mostly
+because screen-space reflections left it. The route on Low has no hitch:
+the longest frame is 27.3 ms, and none is over 33.3 ms (#96). Direct3D 12
+is 30–41% slower on the UHD 630 but much sharper, because only it has STP.
+Low still stays under 33.3 ms on it (#97). Details under Results.
+
 ## What the scene contains
 
 Counted in `Assets/NETRunner92/Scenes/Hospital_Exploration.unity` on
@@ -268,6 +276,12 @@ Notes:
      only if alpha test 9 shows them;
    - #100 unused HDRP features off in the three quality assets (build
      size, not FPS).
+   - **After alpha test 9 (2026-12-10):** #99 shows on the test machine
+     too (South checkpoint +21% on Low). #96 found no hitch, so by its own
+     rule there is nothing to fix. #97: Direct3D 12 is sharper but 30–41%
+     slower, so step 2's condition ("at least as fast and sharper") is not
+     met. Samuel decides both on their issues; #98 and #100 are still
+     proposed.
    - Not proposed: cheaper fog (already Low quality, 0.25 budget, Gaussian
      denoising; its cost is near the noise), the GPU Resident Drawer and
      GPU occlusion culling of item 3 (they save processor time, which is
@@ -275,6 +289,120 @@ Notes:
      priority systems (only 23 real-time lamps are left).
 
 ## Results
+
+### Alpha test 9 (Phase 11), Windows test machine (run by 2026-12-02, recorded 2026-12-10)
+
+Intel UHD Graphics 630 (driver 31.0.101.2135), Core i5-10500, 16 GB,
+1920×1080 in a window. The release `alpha-test-9`, built from `main` at
+`ca7e911`. Since alpha test 8 it has the occlusion portals (#99), the
+static meshes on camera motion only (PR #93), screen-space reflections on
+High only (PR #90) and the three skipped camera features (PR #89). Samuel
+uploaded the eight runs of `run-benchmarks.bat` and the eight of
+`run-api-comparison.bat`, CSVs and pictures. They are not in the
+repository.
+
+**The five views** (Direct3D 11, no limit):
+
+| View | Low (alpha test 8) | P95 frame on Low (alpha test 8) | Medium (alpha test 8) | High (alpha test 8) | High without SSR |
+| --- | --- | --- | --- | --- | --- |
+| South checkpoint | 46.9 FPS (38.7) | 21.9 ms (26.5) | 29.4 FPS (21.1) | 11.1 FPS (9.3) | 13.8 FPS |
+| Reception | 64.6 FPS (58.9) | 16.1 ms (17.6) | 38.7 FPS (24.6) | 13.1 FPS (11.9) | 17.6 FPS |
+| Ward | 58.8 FPS (53.5) | 17.7 ms (19.6) | 35.5 FPS (26.1) | 12.8 FPS (11.5) | 16.1 FPS |
+| Surgery | 63.9 FPS (59.1) | 16.2 ms (17.5) | 38.1 FPS (28.3) | 13.6 FPS (12.4) | 17.1 FPS |
+| Research | 64.2 FPS (57.2) | 16.2 ms (18.0) | 36.8 FPS (25.8) | 12.2 FPS (10.9) | 16.4 FPS |
+
+- **Against alpha test 8:** Low +8–21%, Medium +35–57%, High +10–19%.
+  The South checkpoint gains most on Low and High (+21%, +19%). That is
+  the occlusion portals, as on the laptop (+31% on Low there).
+- **Medium gains most** because it no longer draws screen-space
+  reflections (PR #90). Its run without them matches the normal run
+  within 0.1 FPS, so they really are off. The South checkpoint stays just
+  under 30 FPS on Medium (29.4); Medium is not a target on this machine.
+- **Screen-space reflections cost High 20–26% of its frame here:**
+  without them High is +24–34% faster. High stays at 11–14 FPS.
+- **Still limited by the GPU:** the P95 GPU time is within 0.6 ms of the
+  P95 frame in every view and level. The first processor figures from this machine,
+  on Low: main thread 3.8–5.3 ms, render thread 3.9–6.6 ms, at most a
+  fifth of the 33.3 ms of 30 FPS.
+- **Low at 30 FPS**, the start setting on integrated graphics since PR
+  #89: every view holds 30.0 FPS, and the GPU is busy 69–75% of the time
+  (97–98% without a limit). The pause at 30 FPS: 4%.
+- **Medium at 60 FPS** is the same as Medium without a limit (29.7–38.6
+  FPS): this GPU never reaches 60 on Medium.
+
+**The route, for hitches (#96):** run 8, Low, no limit. 641.2 m, 12,098
+frames, 185 s of walking, all 12 route checks passed.
+
+| | Test machine | Laptop (2026-11-30) |
+| --- | --- | --- |
+| Average FPS | 65.4 | 419 |
+| P95 / P99 / longest frame | 17.3 / 18.4 / 27.3 ms | 3.34 / 3.96 / 11.57 ms |
+| Frames over 33.3 ms (30 FPS) | 0 | 0 |
+| Garbage collections that finished | 2 | 13 |
+| Managed heap rise | 0.84 KB per frame | 0.87 KB per frame |
+
+- **No hitch.** No frame missed the 30 FPS budget, and the P99 is only
+  1.2 ms above the P95, so there is no tail of long frames. 15% of the
+  frames are over 16.7 ms, but they are the normal frames of the heavier
+  segments (the South forecourt averages 54 FPS), not spikes.
+- **The longest frame, 27.3 ms, is on the L4 research approach**, where
+  the laptop showed the first-use second. Here it stays inside the 33.3 ms
+  frame of the game's 30 FPS limit.
+- **The two collections** fall on the L1→L2 stair (its longest frame
+  16.5 ms) and the L4→L3 stair (21.5 ms). The heap rises as fast per
+  frame as on the laptop; fewer frames mean fewer collections.
+- **What it means for #96:** by its own rule ("if nothing shows up, this
+  issue is closed as not needed") there is nothing to fix on Direct3D 11.
+  The route was not run on Direct3D 12, where #96 expects more first-use
+  stutter.
+
+**Direct3D 11 against 12 (#97):** `run-api-comparison.bat`, the same
+player on each API, back to back.
+
+| View | Low, D3D11 → D3D12 | P95 frame on Low, D3D12 | Medium, D3D11 → D3D12 | Triangles on Low, D3D11 → D3D12 |
+| --- | --- | --- | --- | --- |
+| South checkpoint | 47.7 → 33.4 FPS (−30%) | 30.5 ms | 29.6 → 19.1 FPS (−35%) | 0.54 → 0.54 M |
+| Reception | 63.6 → 41.4 FPS (−35%) | 25.0 ms | 38.7 → 23.6 FPS (−39%) | 0.17 → 0.24 M |
+| Ward | 59.2 → 38.3 FPS (−35%) | 26.7 ms | 35.6 → 22.1 FPS (−38%) | 0.18 → 0.26 M |
+| Surgery | 64.6 → 42.0 FPS (−35%) | 24.4 ms | 37.9 → 23.5 FPS (−38%) | 0.13 → 0.16 M |
+| Research | 64.7 → 40.5 FPS (−37%) | 25.3 ms | 37.0 → 21.9 FPS (−41%) | 0.01 → 0.01 M |
+
+- **Direct3D 12 is 30–41% slower**, all of it on the GPU (P95 GPU time
+  24–30 ms against 16–21 ms on Low). This includes STP, which only runs
+  on Direct3D 12; this run cannot tell the API's share from STP's.
+- **Low on Direct3D 12 still holds 30 FPS.** Its slowest P95 frame is
+  30.5 ms at the South checkpoint, 2.8 ms under the budget. At the 30 FPS
+  limit both APIs hold 30.0 FPS, with the GPU busy 63–82% on Direct3D 12
+  and 69–74% on Direct3D 11.
+- **The extra triangles** in three views are the motion vector pass that
+  STP needs, not Direct3D 12 as such. The counts match High on Direct3D 11,
+  where ambient occlusion turns motion vectors on, and the laptop's
+  Vulkan Low (0.24, 0.25, 0.16 M). Which moving objects that pass draws
+  was not checked.
+- **Processor:** render thread 3.3–3.8 ms on Direct3D 12 against 4.0–6.6
+  ms; main thread 6.2–7.3 ms against 4.2–5.8 ms. Neither is near a limit.
+- **The pictures (Low) are much sharper on Direct3D 12.** Small print is
+  readable there: "MEDICAL RESEARCH FACILITY · EST. 2087" at the South
+  checkpoint, "COLD STORAGE" and "04 / CHECKPOINT A" in Research. On
+  Direct3D 11 the same print is a smear and edges are blocky. Edge
+  strength (standard deviation of the Laplacian of the grey picture) is
+  5.3–5.7× higher on Direct3D 12 in all five views.
+- **While turning** (`-net92-turn-check`, mean difference between the
+  turning and the still frame, ImageMagick MAE): 0.45–0.55% on Direct3D
+  12, with 0.02–0.07% of pixels more than 25% off. That is the laptop's
+  Vulkan Low after PR #93 (0.50–0.66% outside Research). No double image; small print gets
+  noisy while turning, as on Linux. Direct3D 11 differs by 0.00–0.27%,
+  because software scaling keeps no history: it is as blurry turning as
+  standing. A turning frame on Direct3D 12 is still clearer than a still
+  frame on Direct3D 11. All 20 turn pictures and the South checkpoint
+  pair were looked at.
+- **What it means for #97 step 2:** its condition is "at least as fast on
+  the UHD 630 and looks sharper". Sharper, yes; as fast, no. By that rule
+  Windows stays on Direct3D 11. Samuel decides on #97.
+
+**Not reported yet:** the walk through doors (V-18), the preset that
+Restore defaults picks, and whether the game stays running after Exit
+(#67).
 
 ### Occlusion portals in the doorways, Samuel's laptop (2026-11-30, [#99](https://github.com/AdaM404-dev/NET.runner-92/issues/99))
 
