@@ -24,6 +24,7 @@ namespace NetRunner.Saves
         [SerializeField] private bool relay;
         [SerializeField] private string location;
         [SerializeField] private string[] openDoors;
+        [SerializeField] private string latchData;
 
         /// <summary>An empty checkpoint, for the JSON reader.</summary>
         public HospitalCheckpoint()
@@ -31,7 +32,7 @@ namespace NetRunner.Saves
         }
 
         public HospitalCheckpoint(DateTime savedUtc, Vector3 position, float yaw, float pitch, int highestFloor,
-            bool cctv, bool relay, string location, string[] openDoors)
+            bool cctv, bool relay, string location, string[] openDoors, string latchData = null)
         {
             time = savedUtc.Ticks;
             this.position = position;
@@ -42,6 +43,7 @@ namespace NetRunner.Saves
             this.relay = relay;
             this.location = location;
             this.openDoors = openDoors;
+            this.latchData = latchData;
         }
 
         /// <summary>The save time in UTC ticks.</summary>
@@ -65,6 +67,8 @@ namespace NetRunner.Saves
 
         /// <summary>The names of the doors that stood open.</summary>
         public string[] OpenDoors => openDoors;
+
+        public string LatchData => latchData;
 
         /// <summary>Whether every value is one the game can produce (<see cref="CheckpointRules.IsValid"/>).</summary>
         public bool IsValid => CheckpointRules.IsValid(version, time, position.x, position.y, position.z, yaw, pitch,

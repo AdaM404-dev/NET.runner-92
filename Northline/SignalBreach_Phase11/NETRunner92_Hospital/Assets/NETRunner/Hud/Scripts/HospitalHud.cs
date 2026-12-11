@@ -34,7 +34,7 @@ namespace NetRunner.Hud
 
         // Objectives: crack the CCTV, reach the top floor (level 4, index 3), explore the research wing.
         private const int GoalCctv = 0;
-        private const int GoalClimb = 1;
+
         private const int GoalExplore = 2;
         private const int TopFloor = 3;
 
@@ -339,16 +339,11 @@ namespace NetRunner.Hud
 
         private void RefreshExploration()
         {
-            int next = !network.Unlocked ? GoalCctv : lift && lift.Unlocked(TopFloor) ? GoalExplore : GoalClimb;
+            int next = LatchServices.Goal(network.Unlocked, lift && lift.Unlocked(TopFloor) ? TopFloor : 0);
             if (currentGoal != next)
             {
                 currentGoal = next;
-                goalTitle.text = next switch
-                {
-                    GoalCctv => "Törd fel a CCTV-kamerákat",
-                    GoalClimb => "Juss fel az emeletre",
-                    _ => "Derítsd fel a kutatást",
-                };
+                goalTitle.text = LatchServices.Objective(next);
                 goalDetail.text = next == GoalExplore ? "Feljutottál az emeletre" : "CCTV-kamerák feltörve";
                 Visible(goalHistory, next > GoalCctv);
             }
