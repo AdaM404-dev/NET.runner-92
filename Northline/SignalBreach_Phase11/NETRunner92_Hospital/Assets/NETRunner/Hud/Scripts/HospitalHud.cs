@@ -62,6 +62,7 @@ namespace NetRunner.Hud
         private VisualElement world;
         private VisualElement terminal;
         private VisualElement viewer;
+        private Image loupe;
         private VisualElement goal;
         private VisualElement goalHistory;
         private VisualElement prompt;
@@ -109,6 +110,13 @@ namespace NetRunner.Hud
             bool inTerminal = captured && activeTerminal;
             bool inCctv = captured && network.Watching;
             bool exploring = captured && !inTerminal && !latch.Active && preferences.Active.ShowHud;
+            RenderTexture enlarged = latch.MagnifiedSurface;
+            Visible(loupe, enlarged);
+            if (enlarged && loupe.image != enlarged)
+            {
+                loupe.image = enlarged;
+            }
+
             Visible(world, exploring);
             Visible(terminal, inTerminal);
             Visible(viewer, inCctv);
@@ -236,6 +244,11 @@ namespace NetRunner.Hud
             viewer = root.Q("viewer");
             prompt = root.Q("prompt");
             notice = root.Q("notice");
+            loupe = new Image { pickingMode = PickingMode.Ignore, scaleMode = ScaleMode.ScaleToFit };
+            loupe.style.position = Position.Absolute;
+            loupe.style.left = loupe.style.right = Length.Percent(14);
+            loupe.style.top = loupe.style.bottom = Length.Percent(12);
+            root.Add(loupe);
             goal = root.Q("goal");
             goalTitle = root.Q<Label>("goal-title");
             goalHistory = root.Q("goal-history");

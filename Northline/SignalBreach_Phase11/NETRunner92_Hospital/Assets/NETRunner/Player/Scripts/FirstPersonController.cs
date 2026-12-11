@@ -142,7 +142,7 @@ namespace NetRunner.Player
             var mouse = Mouse.current;
             var options = preferences.Active;
             if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame &&
-                !(interaction && (interaction.TerminalActive || interaction.BreachOpen)))
+                !(interaction && (interaction.TerminalActive || interaction.BreachOpen || interaction.Editing)))
             {
                 CaptureCursor(false);
             }
@@ -154,7 +154,7 @@ namespace NetRunner.Player
 
             Vector2 input = Vector2.zero;
             bool sprint = false;
-            if (Cursor.lockState == CursorLockMode.Locked && !(interaction && interaction.TerminalActive))
+            if (Cursor.lockState == CursorLockMode.Locked && !(interaction && (interaction.TerminalActive || interaction.Editing)))
             {
                 if (mouse != null && !suppressLook && !(interaction && interaction.BreachCapturesLook))
                 {

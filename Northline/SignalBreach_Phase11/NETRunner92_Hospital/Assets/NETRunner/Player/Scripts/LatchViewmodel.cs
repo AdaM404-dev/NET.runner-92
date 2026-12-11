@@ -51,6 +51,24 @@ namespace NetRunner.Player
         /// <summary>Whether the tablet is out.</summary>
         public bool Active => session.Active;
 
+        public LatchWorkspace Workspace { get; private set; }
+
+        public bool Editing => Workspace?.Typing == true;
+
+        public RenderTexture MagnifiedSurface => Workspace != null && Workspace.Magnified && Workspace.Showing
+            ? screen.Surface : null;
+
+        public void Install(ILatchSite site, string data)
+        {
+            Workspace?.Dispose();
+            Workspace = new LatchWorkspace(this, player, cctv, site, data);
+        }
+
+        private void OnDestroy()
+        {
+            Workspace?.Dispose();
+        }
+
         /// <summary>The arms and tablet model, shown only while the tablet is out.</summary>
         public GameObject Model => model;
 
@@ -77,6 +95,7 @@ namespace NetRunner.Player
 
         private void Update()
         {
+            Workspace?.Step(Time.deltaTime);
             if (Active && player.IsDown)
             {
                 Stow();
@@ -139,6 +158,12 @@ namespace NetRunner.Player
                 return owned;
             }
 
+            if (Current == LatchPhase.Ready && !session.CctvRequested && Workspace != null
+                && (Editing || !BoundAction(keyboard)) && Workspace.Read(keyboard))
+            {
+                return true;
+            }
+
             if (player.Preferences.CctvPressed(keyboard))
             {
                 ToggleCctv();
@@ -165,7 +190,12 @@ namespace NetRunner.Player
             }
             else if (session.CctvRequested && Current == LatchPhase.Ready)
             {
-                if (keyboard.leftArrowKey.wasPressedThisFrame || keyboard.upArrowKey.wasPressedThisFrame)
+                if (keyboard.spaceKey.wasPressedThisFrame && Workspace != null && cctv.Watching)
+                {
+                    Workspace.CaptureFeed();
+                    screen.CapturedFeed();
+                }
+                else if (keyboard.leftArrowKey.wasPressedThisFrame || keyboard.upArrowKey.wasPressedThisFrame)
                 {
                     StepCctv(-1);
                 }
@@ -176,6 +206,12 @@ namespace NetRunner.Player
             }
 
             return owned || Active;
+        }
+
+        private bool BoundAction(Keyboard keyboard)
+        {
+            return player.Preferences.CctvPressed(keyboard) || player.Preferences.Pressed(keyboard, GameAction.Tablet)
+                || player.Preferences.Pressed(keyboard, GameAction.Stow) || player.Preferences.Pressed(keyboard, GameAction.Interact);
         }
 
         public bool BeginBreach(IBreachable robot)
@@ -211,6 +247,7 @@ namespace NetRunner.Player
                 return;
             }
 
+            Workspace?.Sleep();
             breach.Begin(Time.time);
             breachTarget.SetBreachTracing(true);
             screen.PresentBreach(breach, SignalBreach.Duration, breachDisableSeconds, player.Preferences.Active.ReduceMotion);
@@ -300,6 +337,7 @@ namespace NetRunner.Player
                     }
 
                     breachApplied = true;
+                    Workspace?.Book.Add("Mérés", "K-7 • Signal Breach", "A kapcsolat létrejött.");
                     breachTarget.SetBreachTracing(false);
                 }
 
@@ -335,6 +373,7 @@ namespace NetRunner.Player
 
         void TerminateBreach(string message)
         {
+            Workspace?.Book.Record("Hiba", message);
             breach.Terminate(message);
             if (BreachTargets.Alive(breachTarget))
             {
@@ -412,6 +451,12 @@ namespace NetRunner.Player
                 return false;
             }
 
+            if (CctvAvailable && !session.CctvRequested && !cctv.Available(cctv.Selected))
+            {
+                Workspace?.Book.Record("Hiba", "CCTV • nincs jel", "", true);
+                return false;
+            }
+
             return session.ToggleCctv(CctvAvailable, Time.unscaledTime);
         }
 
@@ -446,6 +491,7 @@ namespace NetRunner.Player
 
         private void HandlePhaseChanged(LatchPhase phase)
         {
+            Workspace?.Sleep();
             if (phase == LatchPhase.Stowed)
             {
                 CloseCctv();
@@ -490,6 +536,10 @@ namespace NetRunner.Player
                 player.Preferences.Label(GameAction.Interact), player.Preferences.Label(GameAction.Tablet),
                 player.Preferences.Label(GameAction.Stow), player.Preferences.Label(GameAction.Cctv));
             screen.Present(status);
+            if (phase == LatchPhase.Ready)
+            {
+                Workspace?.Wake(screen);
+            }
         }
 
         private void PlayClip(LatchPhase phase)
@@ -514,11 +564,14 @@ namespace NetRunner.Player
 
         private bool LinkRelay()
         {
-            return relay && relay.TryLink(player);
+            bool linked = relay && relay.TryLink(player);
+            Workspace?.Book.Record("Hozzáférés", linked ? "Relé • online" : "Relé • sikertelen");
+            return linked;
         }
 
         private void ShowCctv()
         {
+            Workspace?.Sleep();
             if (cctv.Open())
             {
                 screen.PresentFeed(cctv);

@@ -72,7 +72,23 @@ namespace NetRunner.Player
         public int Selected => selected;
 
         /// <summary>How many feeds there are.</summary>
-        public int Count => feeds.Length;
+        public int Count => feeds?.Length ?? 0;
+
+        public bool Available(int index) => Unlocked && feedCamera && index >= 0 && index < Count && feeds[index].View;
+
+        public string Channel(int index) => Available(index) ? feeds[index].Label : "Offline";
+
+        public void Select(int index)
+        {
+            if (Available(index))
+            {
+                selected = index;
+                if (Watching)
+                {
+                    ApplyView();
+                }
+            }
+        }
 
         /// <summary>The selected feed's name.</summary>
         public string Label => feeds[selected].Label;
@@ -136,7 +152,7 @@ namespace NetRunner.Player
         /// <summary>Starts showing the selected feed. Returns false while locked or without feeds.</summary>
         public bool Open()
         {
-            if (!Unlocked || Count == 0)
+            if (!Available(selected))
             {
                 return false;
             }
@@ -167,8 +183,7 @@ namespace NetRunner.Player
                 return;
             }
 
-            selected = CctvFeeds.Step(selected, direction, Count);
-            ApplyView();
+            Select(CctvFeeds.Step(selected, direction, Count));
         }
 
         /// <summary>Stops showing feeds and switches the camera off.</summary>

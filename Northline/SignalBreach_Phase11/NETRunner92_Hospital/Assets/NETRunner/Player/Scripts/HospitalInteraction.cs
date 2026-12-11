@@ -36,6 +36,8 @@ namespace NetRunner.Player
 
         public bool BreachOpen => latch && latch.BreachOpen;
 
+        public bool Editing => latch && latch.Editing;
+
         public bool BreachCapturesLook => latch && latch.BreachCapturesLook;
 
         /// <summary>The terminal that has the keyboard, or null.</summary>
@@ -102,6 +104,7 @@ namespace NetRunner.Player
 
             if (Alive(target) && player.Preferences.Pressed(keyboard, GameAction.Interact))
             {
+                latch?.Workspace?.Book.Record("Interakció", target.Prompt.Text);
                 target.Interact(player);
             }
         }
