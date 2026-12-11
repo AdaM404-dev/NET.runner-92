@@ -146,3 +146,41 @@ journal with 108 room ids, 32 files and 48 events used 32,640 encoded
 characters. All 1,440 truncated variants sampled at 17-byte intervals
 loaded an empty notebook. This check excludes UI, disk, physics and frame
 rendering. Recheck frame pacing on the integrated GPU before shipping.
+
+## Test record • 2026-12-11
+
+Windows, Unity 6000.6.2f1, Direct3D 11, RTX 3060 Ti. The editor ran
+with a test profile under Logs. The initial import stopped on a license
+error. After a refresh, an interim compile caught missing integration hooks.
+They were connected before the successful runs.
+
+| Run | Result | Coverage |
+| --- | --- | --- |
+| Full EditMode | 439/439 | Rules, persistence, older checkpoint JSON, slot isolation |
+| Full PlayMode | 141/141 | Includes all 95 hospital checks, the 17 launcher entries, stow and wake, map discovery, notes, timer, search, CCTV permissions, snapshots and terminal commands |
+| LATCH filter after the last optimization | 42/42 EditMode and 14/14 PlayMode | Includes two additional cases for offline dispatch and writing brightness to the test profile |
+
+The last two tests and the allocation fix were verified with the filtered
+suites. The full suites predate that final change. Reproduce in the Phase 11
+Test Runner. Run `LatchWorkspaceTests` to write the 22 review images under
+`Logs/Latch/`. The 1920 × 1080 hospital view and native tablet textures were
+inspected. Review found truncated camera names, a clipped lock footer, an
+overlong objective label and an off-screen spawn marker. The updated images
+show the corrected screens. Page Up provides a larger reading view.
+
+## Known limits and next checks
+
+* Input tests inject a keyboard through the Input System and call the
+  viewmodel input owner. Test unusual bindings, focus changes and mouse feel
+  in a foreground Windows build. Linux/Vulkan and player FPS remain unverified.
+* The app UI is Hungarian like Phase 11. Room names follow the English room
+  schedule. The route trail, thumbnails, recent pages and command history
+  last for the scene. The map provides a bearing, not collision-aware routing.
+* Access and terminal share one door and lift adapter. Full hospital checks
+  cover world behaviour. A separate end-to-end pass with a connected relay
+  should verify the new remote lift operation from each floor.
+* The release has no general quest database, loot inventory, voice inbox or
+  media archive. Dispatch is scripted text. Bookmarks, paired evidence and
+  attachments reference local notes, titles and surveyed places. This branch
+  adds no cast, audio/video library, medical records or facility-wide power
+  controls. Extend the site adapter and journal as those systems arrive.

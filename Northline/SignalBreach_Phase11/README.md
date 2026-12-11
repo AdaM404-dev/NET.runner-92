@@ -29,9 +29,16 @@ the builders before step 4: identical. Windows (Codex, 2026-11-12, before
 step 4): EditMode 295/295, PlayMode 100/100, release acceptance 55/55,
 and the view benchmark.
 
+## LATCH OS
+
+This branch builds on `alpha-test-9` (ca7e911). See the
+[field guide](../../docs/systems/latch-os.md) for all 17 apps, the
+optional checkpoint field, screen magnification, controls and tests.
+Use the project in this folder for the tablet overhaul.
+
 ## Open and run
 
-1. Clone `feature/phase11-standard` with Git LFS, then add
+1. Clone `feature/latch-os` with Git LFS, then add
    `NETRunner92_Hospital/` in Unity Hub with Unity 6000.6.2f1.
 2. Open `Assets/NETRunner92/Scenes/MainMenu.unity` and press Play.
    The hospital alone (`Hospital_Exploration.unity`) runs without the

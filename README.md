@@ -21,6 +21,10 @@ design notes) is in [Northline/](Northline/README.md).
 
 ## Phase 11 version (Signal Breach)
 
+The [LATCH OS field guide](docs/systems/latch-os.md) describes the
+tablet in this branch's Phase 11 project. Press **Q**, then **Enter**.
+Use **Tab** for apps and **Page Up** to enlarge the physical display.
+
 The repository also holds the Phase 11 version of the hospital as a
 separate Unity project, `Northline/SignalBreach_Phase11/NETRunner92_Hospital/`:
 the Sanhilzon Studio intro, main menu, settings, saves, HUD, the K-7 forearm

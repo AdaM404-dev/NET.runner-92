@@ -68,6 +68,11 @@ move or be renamed together with its `.meta`.
 
 ## Code
 
+For the Phase 11 release player see [[systems/latch-os]]. Its additional
+code is in `Northline/SignalBreach_Phase11/NETRunner92_Hospital/Assets/NETRunner/`
+under Core (journal, services), Player (workspace, display, device options),
+Menu (site adapter and run), Saves (optional journal field) and Hud (magnifier).
+
 Since #31 PR B the hospital code is in feature folders, each with its own
 assembly and namespace `NetRunner.<Feature>` ([[architecture/overview]]).
 All of it follows [[architecture/coding-standards]] since #41–#45
