@@ -43,6 +43,11 @@ patrols` in `Hospital_Exploration.unity`. Moving leaves and their
 
 ## How it works
 
+The Phase 11 [[systems/latch-os]] Access and Terminal apps can also ask
+the aimed door to interact, or call the west lift to a reached floor
+while the service relay is connected. HospitalSurvey checks the current
+target again, then delegates to the original door or lift component.
+
 - **Aim and use:** the ray is 2.65 m (`HospitalInteraction.Reach`), hits
   the layers in the `aimMask` field (by default all but `Ignore Raycast`)
   and also hits triggers. It takes the first `IInteractable` on

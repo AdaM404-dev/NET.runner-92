@@ -86,6 +86,11 @@ body.
 
 ### LATCH-07
 
+**Phase 11 on feature/latch-os** adds the [[systems/latch-os]] desktop
+during Ready. This section describes the root project and the common
+physical state machine. See the desktop note for text input, the magnifier,
+contextual controls and save support.
+
 Q raises the tablet, and it owns the keys while it is up. `LatchSession`
 decides what each key does in each phase; `LatchViewmodel` plays the arms'
 clip for each phase and reports how far it has played. A tap commits at

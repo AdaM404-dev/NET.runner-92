@@ -44,6 +44,7 @@ System notes:
 | --- | --- |
 | [[systems/level-hospital]] | the Northline hospital: the main map, its floors, route and scene structure |
 | [[systems/player]] | the first-person player, keys, movement, LATCH-07 |
+| [[systems/latch-os]] | Phase 11 tablet apps, shortcuts, integration and tests |
 | [[systems/doors-and-interaction]] | the E key: doors, lift, stairs, reception terminal |
 | [[systems/rendering]] | HDRP settings, materials, Vulkan on Linux |
 | [[systems/quality-settings]] | Low / Medium / High, F2 and F3, resolution scaling |

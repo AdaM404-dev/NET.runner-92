@@ -54,10 +54,13 @@ namespace NetRunner.Player
         private Image feedImage;
         private Label feedTitle;
         private Label feedNumber;
+        private Label feedAction;
         private SignalBreachPanel breachPage;
 
         /// <summary>The texture the screen renders into.</summary>
         public RenderTexture Surface => surface;
+
+        internal VisualElement Desktop { get; private set; }
         public string Status => breachPage != null && breachPage.style.display == DisplayStyle.Flex
             ? breachPage.Heading : title?.text;
 
@@ -120,6 +123,7 @@ namespace NetRunner.Player
                 document.gameObject.SetActive(false);
             }
 
+            Desktop = null;
             title = detail = instructions = null;
             statusPage = cctvPage = null;
             feedImage = null;
@@ -146,8 +150,10 @@ namespace NetRunner.Player
             feedImage = new Image { pickingMode = PickingMode.Ignore, scaleMode = ScaleMode.ScaleToFit };
             Place(feedImage, 12, 44, 616, 244);
             cctvPage.Add(feedImage);
-            Text(cctvPage, "LATCH-07 / NORTHLINE", 14, 292, 320, 24, 17, Cyan);
+            feedAction = Text(cctvPage, "Space  /  Pillanatkép", 14, 292, 408, 24, 17, Cyan);
             Text(cctvPage, "ÉLŐ ADÁS", 465, 292, 161, 24, 17, Cyan).style.unityTextAlign = TextAnchor.MiddleRight;
+            Desktop = Box(root, 0, 0, Width, Height, Background);
+            Desktop.style.display = DisplayStyle.None;
         }
 
         /// <summary>Shows the status page with <paramref name="status"/>.</summary>
@@ -192,17 +198,28 @@ namespace NetRunner.Player
             }
 
             feedImage.image = network.Surface;
-            feedTitle.text = network.Label switch
+            feedTitle.text = ChannelName(network.Label);
+            feedNumber.text = $"CAM {network.Selected + 1:00} / {network.Count:00}";
+        }
+
+        internal static string ChannelName(string label)
+        {
+            return label switch
             {
                 "PUBLIC ENTRY" => "Főbejárat",
                 "RECEPTION" => "Recepció",
                 "EMERGENCY CONCOURSE" => "Sürgősségi",
                 "PATIENT WARDS" => "Betegosztály",
                 "SURGERY CONCOURSE" => "Műtőfolyosó",
-                "RESEARCH ACCESS" => "Kutatási beléptetés",
-                _ => network.Label
+                "RESEARCH ACCESS" => "Kutatási kapu",
+                _ => label
             };
-            feedNumber.text = $"CAM {network.Selected + 1:00} / {network.Count:00}";
+        }
+
+        internal void CapturedFeed()
+        {
+            feedAction.text = "Pillanatkép a kamerarácson";
+            feedAction.schedule.Execute(() => feedAction.text = "Space  /  Pillanatkép").StartingIn(1400);
         }
 
         public void PresentBreach(SignalBreach puzzle, float seconds, float disableSeconds, bool reduceMotion)

@@ -73,15 +73,21 @@ namespace NetRunner.Menu
         private void Start()
         {
             store = session.Store;
-            if (!session.TryTake(out slot, out var checkpoint))
+            bool hasRun = session.TryTake(out slot, out var checkpoint);
+            interaction = player.GetComponent<HospitalInteraction>();
+            latch = player.GetComponent<LatchViewmodel>();
+            schedule = roomSchedule ? JsonUtility.FromJson<HospitalRoomSchedule>(roomSchedule.text) : null;
+            if (latch)
+            {
+                latch.Install(new HospitalSurvey(player, interaction, stairs, lift, relay, schedule), checkpoint?.LatchData);
+            }
+
+            if (!hasRun)
             {
                 enabled = false;
                 return;
             }
 
-            interaction = player.GetComponent<HospitalInteraction>();
-            latch = player.GetComponent<LatchViewmodel>();
-            schedule = roomSchedule ? JsonUtility.FromJson<HospitalRoomSchedule>(roomSchedule.text) : null;
             player.Defeated += RestartAfterDefeat;
             if (checkpoint != null)
             {
@@ -233,7 +239,8 @@ namespace NetRunner.Menu
             var room = schedule?.At(position);
             string location = room == null ? DefaultLocation : $"{room.Floor}. szint · {room.Name}";
             return store.Save(slot, new HospitalCheckpoint(DateTime.UtcNow, position, player.transform.eulerAngles.y,
-                player.ViewPitch, stairs.Highest, network.Unlocked, relay.Linked, location, openDoors.ToArray()));
+                player.ViewPitch, stairs.Highest, network.Unlocked, relay.Linked, location, openDoors.ToArray(),
+                latch ? latch.Workspace?.Book.Save() : null));
         }
 
         // The player raises Defeated 1.5 s after going down: start again from this slot's last save.
