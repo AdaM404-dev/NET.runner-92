@@ -50,7 +50,14 @@ namespace NetRunner.Core
 
             for (int level = 1; level <= highest; level++)
             {
-                Send(FirstAscent << (level - 1), $"Lift • L{level + 1} aktív",
+                int flag = FirstAscent << (level - 1);
+                // Avoid formatting one message per unlocked floor on every idle survey.
+                if ((book.Progress & flag) != 0)
+                {
+                    continue;
+                }
+
+                Send(flag, $"Lift • L{level + 1} aktív",
                     level == StairRules.TopFloor ? "Elérted a kutatási szintet." : "Új megálló a nyugati liftben.");
             }
 

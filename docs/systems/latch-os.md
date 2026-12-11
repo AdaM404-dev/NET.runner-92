@@ -134,3 +134,15 @@ one per channel is kept until the scene closes. No CCTV recording is written
 to disk. A lit display spends 1% in 45 seconds. Sleep recovers 1% in 24
 seconds and a nearby active relay charges faster. Below 15% the screen dims.
 A 5% reserve keeps mission tools usable.
+
+## Performance checks
+
+A standalone check using Unity's Mono runtime on Windows warmed the core
+rules for 3,600 frames, then ran 600,000 advances at 1/60 s and 40,000
+telemetry ticks at 0.25 s with all floors and both grants active.
+Skipping the interpolation of previously issued lift messages reduced
+managed allocations from 7,680,000 bytes to zero in that loop. A synthetic
+journal with 108 room ids, 32 files and 48 events used 32,640 encoded
+characters. All 1,440 truncated variants sampled at 17-byte intervals
+loaded an empty notebook. This check excludes UI, disk, physics and frame
+rendering. Recheck frame pacing on the integrated GPU before shipping.

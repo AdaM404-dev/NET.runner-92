@@ -204,6 +204,45 @@ namespace NetRunner.Menu.Tests
             Assert.That(latch.Workspace.Book.History[0].Folder, Is.EqualTo("Időzítő"));
         }
 
+        [UnityTest]
+        public IEnumerator TheServiceInboxNeedsAConnectionAndCreatesOneSurveyWhenOnline()
+        {
+            yield return Press(Key.Enter);
+            yield return Press(Key.Insert);
+            yield return Type("mail");
+            yield return Press(Key.DownArrow);
+            yield return Press(Key.Enter);
+            Assert.That(latch.Workspace.Current, Is.EqualTo("mail"));
+            yield return Press(Key.Enter);
+            Assert.That(latch.Workspace.Book.HasSurvey, Is.False);
+            Assert.That(latch.Workspace.Current, Is.EqualTo("net"));
+            Object.FindAnyObjectByType<SecurityCctv>().Unlock();
+            yield return new WaitForSecondsRealtime(2);
+            yield return Press(Key.Backspace);
+            yield return Press(Key.Enter);
+            Assert.That(latch.Workspace.Book.HasSurvey, Is.True);
+            Assert.That(latch.Workspace.Current, Is.EqualTo("missions"));
+            Assert.That(latch.Workspace.Book.Files[0].Folder, Is.EqualTo("Üzenet"));
+            Assert.That(latch.Workspace.Book.Files[1].Folder, Is.EqualTo("Kimenő"));
+        }
+
+        [UnityTest]
+        public IEnumerator QuickBrightnessIsWrittenInTheTestProfileAndCyclesBackToFull()
+        {
+            string path = Path.Combine(player.Preferences.ProfileDirectory, "latch-07.json");
+            Assert.That(Path.GetFullPath(path), Does.Contain("Logs"));
+            yield return Press(Key.Enter);
+            yield return Press(Key.F1);
+            yield return Press(Key.Enter);
+            Assert.That(File.ReadAllText(path), Does.Contain("\"brightness\":90"));
+            for (int i = 0; i < 5; i++)
+            {
+                yield return Press(Key.Enter);
+            }
+
+            Assert.That(File.ReadAllText(path), Does.Contain("\"brightness\":100"));
+        }
+
         private IEnumerator Type(string value)
         {
             Assert.That(latch.Editing, Is.True);
